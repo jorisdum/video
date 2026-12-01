@@ -5,11 +5,11 @@ import ArticleAugmenteView from './ArticleAugmente.view';
 import './ArticleAugmente.css';
 
 const IM = {
-  hero: '/media/6f9237875b9b866f0c2fb275c27de6b8.jpg',
-  berlin: '/media/8615513cc3c892673db270b9b3b7c4b2.jpg',
-  eee: '/media/dace79c811179c0c482e8e54723abc4e.jpg',
-  lehman: '/media/86cc56fc67809b3da4e154edea96d2f6.jpg',
-  chart: '/media/1110ecb8f8af262834f893e546879fd7.jpg',
+  hero: 'media/6f9237875b9b866f0c2fb275c27de6b8.jpg',
+  berlin: 'media/8615513cc3c892673db270b9b3b7c4b2.jpg',
+  eee: 'media/dace79c811179c0c482e8e54723abc4e.jpg',
+  lehman: 'media/86cc56fc67809b3da4e154edea96d2f6.jpg',
+  chart: 'media/1110ecb8f8af262834f893e546879fd7.jpg',
 };
 const ART = {
   title:
@@ -354,48 +354,48 @@ const BANK = [
   {
     id: 'bk1',
     kind: 'vid',
-    src: '/media/4c6d97533b51536ac6f8004fe5ba3c10.mp4',
-    thumb: '/media/1a6afd13d6242ca310d2c4cdf96a4ce8.jpg',
+    src: 'media/4c6d97533b51536ac6f8004fe5ba3c10.mp4',
+    thumb: 'media/1a6afd13d6242ca310d2c4cdf96a4ce8.jpg',
     label: 'Motion · générations et retraite',
     dur: '2:34',
   },
   {
     id: 'bk2',
     kind: 'vid',
-    src: '/media/a82d51f1ae92bd520def6257ae12a0d4.mp4',
-    thumb: '/media/e40092ea45868645e17e1f916da23990.jpg',
+    src: 'media/a82d51f1ae92bd520def6257ae12a0d4.mp4',
+    thumb: 'media/e40092ea45868645e17e1f916da23990.jpg',
     label: 'Jeunes, téléphones et jeux',
     dur: '2:33',
   },
   {
     id: 'bk3',
     kind: 'vid',
-    src: '/media/b2534aa92bbfca8b2f910f7e4ecc7e97.mp4',
-    thumb: '/media/02e6f2aa7c6a06a1f57561374c93b681.jpg',
+    src: 'media/b2534aa92bbfca8b2f910f7e4ecc7e97.mp4',
+    thumb: 'media/02e6f2aa7c6a06a1f57561374c93b681.jpg',
     label: 'Travail et automatisation',
     dur: '3:04',
   },
   {
     id: 'bk4',
     kind: 'vid',
-    src: '/media/d28c577ea7db08be03e08fdffe691e07.mp4',
-    thumb: '/media/1a5b59f5eaa90a3e62af8ad25eba48e7.jpg',
+    src: 'media/d28c577ea7db08be03e08fdffe691e07.mp4',
+    thumb: 'media/1a5b59f5eaa90a3e62af8ad25eba48e7.jpg',
     label: 'Industrie du jeu vidéo',
     dur: '3:04',
   },
   {
     id: 'bk5',
     kind: 'vid',
-    src: '/media/04f338b64a738b587a308b1e3c0a3895.mp4',
-    thumb: '/media/5daf2b4b2033843d8b1833df929b5ed0.jpg',
+    src: 'media/04f338b64a738b587a308b1e3c0a3895.mp4',
+    thumb: 'media/5daf2b4b2033843d8b1833df929b5ed0.jpg',
     label: 'Histoire et société',
     dur: '4:50',
   },
   {
     id: 'bk6',
     kind: 'vid',
-    src: '/media/70d3efa75d877b82883c1679951f942e.mp4',
-    thumb: '/media/ea06113096ca3afcf6bfaa6044c46482.jpg',
+    src: 'media/70d3efa75d877b82883c1679951f942e.mp4',
+    thumb: 'media/ea06113096ca3afcf6bfaa6044c46482.jpg',
     label: 'Tech et IA',
     dur: '2:46',
   },
@@ -411,8 +411,8 @@ const PHOTOS = [
 const UPLOAD = {
   id: 'up1',
   kind: 'vid',
-  src: '/media/b5bf2c54a3a6f9e5e4bf42db731900fd.mp4',
-  thumb: '/media/936cef43b3ec67aadccf38bf2aa56e26.jpg',
+  src: 'media/b5bf2c54a3a6f9e5e4bf42db731900fd.mp4',
+  thumb: 'media/936cef43b3ec67aadccf38bf2aa56e26.jpg',
   label: 'interview_lausanne.mp4 · votre import',
   dur: '0:35',
 };

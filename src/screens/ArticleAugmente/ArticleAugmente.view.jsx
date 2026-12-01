@@ -243,7 +243,7 @@ export default function ArticleAugmenteView(v) {
                       }}
                     >
                       <img
-                        src="/media/6f9237875b9b866f0c2fb275c27de6b8.jpg"
+                        src="media/6f9237875b9b866f0c2fb275c27de6b8.jpg"
                         alt=""
                         style={{ position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover' }}
                       />
@@ -801,7 +801,7 @@ export default function ArticleAugmenteView(v) {
                       </div>
                       <div style={{ flex: '1', minHeight: '0', overflowY: 'auto', padding: '0 0 32px' }}>
                         <img
-                          src="/media/6f9237875b9b866f0c2fb275c27de6b8.jpg"
+                          src="media/6f9237875b9b866f0c2fb275c27de6b8.jpg"
                           alt=""
                           style={{ width: '100%', aspectRatio: '21 / 9', objectFit: 'cover', display: 'block' }}
                         />
@@ -1664,7 +1664,7 @@ export default function ArticleAugmenteView(v) {
                                 }}
                               >
                                 <img
-                                  src="/media/6f9237875b9b866f0c2fb275c27de6b8.jpg"
+                                  src="media/6f9237875b9b866f0c2fb275c27de6b8.jpg"
                                   alt=""
                                   style={{
                                     width: '100%',
@@ -2505,7 +2505,7 @@ export default function ArticleAugmenteView(v) {
                                         </h2>
                                         <div style={{ position: 'relative' }}>
                                           <img
-                                            src="/media/1110ecb8f8af262834f893e546879fd7.jpg"
+                                            src="media/1110ecb8f8af262834f893e546879fd7.jpg"
                                             alt="Taux de chômage des jeunes depuis les années 1990, chiffres du BIT et du SECO"
                                             style={{ width: '100%', display: 'block' }}
                                           />
@@ -2616,7 +2616,7 @@ export default function ArticleAugmenteView(v) {
                                         style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '4px' }}
                                       >
                                         <img
-                                          src="/media/1110ecb8f8af262834f893e546879fd7.jpg"
+                                          src="media/1110ecb8f8af262834f893e546879fd7.jpg"
                                           alt=""
                                           style={{ width: '100%', display: 'block' }}
                                         />
@@ -4155,7 +4155,7 @@ export default function ArticleAugmenteView(v) {
                                     }}
                                   >
                                     <img
-                                      src="/media/8615513cc3c892673db270b9b3b7c4b2.jpg"
+                                      src="media/8615513cc3c892673db270b9b3b7c4b2.jpg"
                                       alt=""
                                       style={{
                                         position: 'absolute',

@@ -300,7 +300,7 @@ export default function PlaceVideoView(v) {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <img
-                          src="/media/daa83a36bd4b2e064404085c2a28ae9b.svg"
+                          src="media/daa83a36bd4b2e064404085c2a28ae9b.svg"
                           alt="Le Temps"
                           style={{ height: '18px', width: 'auto' }}
                         />
@@ -325,7 +325,7 @@ export default function PlaceVideoView(v) {
                           }}
                         >
                           <img
-                            src="/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
+                            src="media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
                             alt=""
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
@@ -344,7 +344,7 @@ export default function PlaceVideoView(v) {
                           }}
                         >
                           <img
-                            src="/media/e7280d0de0ce3292c702e98040071a69.jpg"
+                            src="media/e7280d0de0ce3292c702e98040071a69.jpg"
                             alt=""
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
@@ -363,7 +363,7 @@ export default function PlaceVideoView(v) {
                           }}
                         >
                           <img
-                            src="/media/b1e939d80df68ceb26630ec945c6888d.jpg"
+                            src="media/b1e939d80df68ceb26630ec945c6888d.jpg"
                             alt=""
                             className="lt-kb"
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -469,7 +469,7 @@ export default function PlaceVideoView(v) {
                           }}
                         >
                           <img
-                            src="/media/daa83a36bd4b2e064404085c2a28ae9b.svg"
+                            src="media/daa83a36bd4b2e064404085c2a28ae9b.svg"
                             alt="Le Temps"
                             style={{ height: '20px', width: 'auto', display: 'block' }}
                           />
@@ -507,7 +507,7 @@ export default function PlaceVideoView(v) {
                         }}
                       >
                         <img
-                          src="/media/b1e939d80df68ceb26630ec945c6888d.jpg"
+                          src="media/b1e939d80df68ceb26630ec945c6888d.jpg"
                           alt=""
                           className="lt-kb"
                           style={{
@@ -777,7 +777,7 @@ export default function PlaceVideoView(v) {
                                         }}
                                       >
                                         <img
-                                          src="/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
+                                          src="media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
                                           alt=""
                                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                         />
@@ -835,12 +835,12 @@ export default function PlaceVideoView(v) {
                                         }}
                                       >
                                         <img
-                                          src="/media/c0dd326f944dbbec919b180ea119066e.jpg"
+                                          src="media/c0dd326f944dbbec919b180ea119066e.jpg"
                                           alt=""
                                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                         />
                                         <img
-                                          src="/media/be162eb8fb790be0a8ab2e5748ae7c29.jpg"
+                                          src="media/be162eb8fb790be0a8ab2e5748ae7c29.jpg"
                                           alt=""
                                           className="lt-gif"
                                           style={{
@@ -883,7 +883,7 @@ export default function PlaceVideoView(v) {
                                     >
                                       <div style={{ aspectRatio: '3 / 2', borderRadius: '6px', overflow: 'hidden' }}>
                                         <img
-                                          src="/media/78fea5d67f7f180712c952fd05ca9af2.jpg"
+                                          src="media/78fea5d67f7f180712c952fd05ca9af2.jpg"
                                           alt=""
                                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                         />
@@ -972,7 +972,7 @@ export default function PlaceVideoView(v) {
                                         }}
                                       >
                                         <img
-                                          src="/media/fafd1e1e2674613510314864f4bf9f7d.jpg"
+                                          src="media/fafd1e1e2674613510314864f4bf9f7d.jpg"
                                           alt=""
                                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                         />
@@ -1049,7 +1049,7 @@ export default function PlaceVideoView(v) {
                                         }}
                                       >
                                         <img
-                                          src="/media/184fbb6fe272bfdf6531d8a5eb06655f.jpg"
+                                          src="media/184fbb6fe272bfdf6531d8a5eb06655f.jpg"
                                           alt=""
                                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                         />
@@ -1107,7 +1107,7 @@ export default function PlaceVideoView(v) {
                                         }}
                                       >
                                         <img
-                                          src="/media/b395bac1bfc10e3726d8608a683e4e29.jpg"
+                                          src="media/b395bac1bfc10e3726d8608a683e4e29.jpg"
                                           alt=""
                                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                         />
@@ -1424,7 +1424,7 @@ export default function PlaceVideoView(v) {
                         {v.noChip ? (
                           <>
                             <img
-                              src="/media/22e42b7b5ca5601794b4bdc1ecc7909f.svg"
+                              src="media/22e42b7b5ca5601794b4bdc1ecc7909f.svg"
                               alt="Le Temps"
                               style={{ height: '16px', width: 'auto', marginLeft: '8px' }}
                             />

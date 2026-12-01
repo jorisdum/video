@@ -185,11 +185,11 @@ export default class VideoPrototype extends DCLogic {
       return base + src.slice('ds/letempsdesignsystem_96fa2c/'.length);
     if (/^https?:\/\/(images\.unsplash\.com|picsum\.photos)/.test(src)) {
       const F = [
-        '/media/b1e939d80df68ceb26630ec945c6888d.jpg',
-        '/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
-        '/media/78fea5d67f7f180712c952fd05ca9af2.jpg',
-        '/media/c0dd326f944dbbec919b180ea119066e.jpg',
-        '/media/b395bac1bfc10e3726d8608a683e4e29.jpg',
+        'media/b1e939d80df68ceb26630ec945c6888d.jpg',
+        'media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
+        'media/78fea5d67f7f180712c952fd05ca9af2.jpg',
+        'media/c0dd326f944dbbec919b180ea119066e.jpg',
+        'media/b395bac1bfc10e3726d8608a683e4e29.jpg',
       ];
       let h = 0;
       for (let i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) | 0;
@@ -227,14 +227,14 @@ export default class VideoPrototype extends DCLogic {
   d() {
     if (this._d) return this._d;
     const IMG = {
-      glacier: '/media/b1e939d80df68ceb26630ec945c6888d.jpg',
-      finance: '/media/184fbb6fe272bfdf6531d8a5eb06655f.jpg',
-      lake: '/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
-      lights: '/media/e7280d0de0ce3292c702e98040071a69.jpg',
-      pylons: '/media/b395bac1bfc10e3726d8608a683e4e29.jpg',
-      vines: '/media/78fea5d67f7f180712c952fd05ca9af2.jpg',
-      train: '/media/c0dd326f944dbbec919b180ea119066e.jpg',
-      port: '/media/fafd1e1e2674613510314864f4bf9f7d.jpg',
+      glacier: 'media/b1e939d80df68ceb26630ec945c6888d.jpg',
+      finance: 'media/184fbb6fe272bfdf6531d8a5eb06655f.jpg',
+      lake: 'media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
+      lights: 'media/e7280d0de0ce3292c702e98040071a69.jpg',
+      pylons: 'media/b395bac1bfc10e3726d8608a683e4e29.jpg',
+      vines: 'media/78fea5d67f7f180712c952fd05ca9af2.jpg',
+      train: 'media/c0dd326f944dbbec919b180ea119066e.jpg',
+      port: 'media/fafd1e1e2674613510314864f4bf9f7d.jpg',
     };
     const VIDEOS = [
       {
@@ -318,7 +318,7 @@ export default class VideoPrototype extends DCLogic {
         rub: 'ALIMENTATION',
         fmt: 'VIDÉO',
         dur: '4:50',
-        img: '/media/993c1a3f1f33cca2263962201a3fa16e.jpg',
+        img: 'media/993c1a3f1f33cca2263962201a3fa16e.jpg',
         long: null,
         title: 'D’Hippocrate à nos assiettes, la longue histoire des régimes',
         subs: [],
@@ -453,28 +453,28 @@ export default class VideoPrototype extends DCLogic {
     ];
     const CLIP = {
       diet: {
-        h: '/media/7337c15a19f9d9ea85412c25ea26087e.mp4',
-        v: '/media/04f338b64a738b587a308b1e3c0a3895.mp4',
-        hi: '/media/993c1a3f1f33cca2263962201a3fa16e.jpg',
-        vi: '/media/5daf2b4b2033843d8b1833df929b5ed0.jpg',
+        h: 'media/7337c15a19f9d9ea85412c25ea26087e.mp4',
+        v: 'media/04f338b64a738b587a308b1e3c0a3895.mp4',
+        hi: 'media/993c1a3f1f33cca2263962201a3fa16e.jpg',
+        vi: 'media/5daf2b4b2033843d8b1833df929b5ed0.jpg',
       },
       ladyo: {
-        h: '/media/0dee7a90c668e93baed83e5784830d9e.mp4',
-        v: '/media/b5bf2c54a3a6f9e5e4bf42db731900fd.mp4',
-        hi: '/media/5654ddebd9c329ea36a88663e90e3604.jpg',
-        vi: '/media/936cef43b3ec67aadccf38bf2aa56e26.jpg',
+        h: 'media/0dee7a90c668e93baed83e5784830d9e.mp4',
+        v: 'media/b5bf2c54a3a6f9e5e4bf42db731900fd.mp4',
+        hi: 'media/5654ddebd9c329ea36a88663e90e3604.jpg',
+        vi: 'media/936cef43b3ec67aadccf38bf2aa56e26.jpg',
       },
       india: {
-        h: '/media/75fb1c3e18db656d95c88587ba000d98.mp4',
-        v: '/media/b2534aa92bbfca8b2f910f7e4ecc7e97.mp4',
-        hi: '/media/f3a564de1fee8799c4eefba6bf43e7d0.jpg',
-        vi: '/media/02e6f2aa7c6a06a1f57561374c93b681.jpg',
+        h: 'media/75fb1c3e18db656d95c88587ba000d98.mp4',
+        v: 'media/b2534aa92bbfca8b2f910f7e4ecc7e97.mp4',
+        hi: 'media/f3a564de1fee8799c4eefba6bf43e7d0.jpg',
+        vi: 'media/02e6f2aa7c6a06a1f57561374c93b681.jpg',
       },
       gta: {
-        h: '/media/ddcdad21e6bb6825060e797781047cbe.mp4',
-        v: '/media/d28c577ea7db08be03e08fdffe691e07.mp4',
-        hi: '/media/ae002231fa209721361e6c43350bd07c.jpg',
-        vi: '/media/1a5b59f5eaa90a3e62af8ad25eba48e7.jpg',
+        h: 'media/ddcdad21e6bb6825060e797781047cbe.mp4',
+        v: 'media/d28c577ea7db08be03e08fdffe691e07.mp4',
+        hi: 'media/ae002231fa209721361e6c43350bd07c.jpg',
+        vi: 'media/1a5b59f5eaa90a3e62af8ad25eba48e7.jpg',
       },
     };
     const CATDATA = [
@@ -996,38 +996,38 @@ export default class VideoPrototype extends DCLogic {
       ],
     ];
     const HZ = [
-      '/media/3d09cd2da986ad044690850398d38208.jpg',
-      '/media/c484d98df38dd22252a908816d6bbb64.jpg',
-      '/media/f67e85913da66756eb8884418267c3b7.jpg',
-      '/media/e1d3d77aaeaa9d1ac722f91ca8a6fddc.jpg',
-      '/media/f86c805f94d6de21b9ce6a225fdf2d74.jpg',
-      '/media/bffedb67235c807c1650f9985722885c.jpg',
-      '/media/830d271f6a4b2f86b1d19349191c9e02.jpg',
-      '/media/716c0e16c01bd47aafef8fe44c536661.jpg',
-      '/media/e872c9a78673836a9117a3e5a754a7da.jpg',
-      '/media/feb4f8c87371bab10332cfd13e1f68a5.jpg',
+      'media/3d09cd2da986ad044690850398d38208.jpg',
+      'media/c484d98df38dd22252a908816d6bbb64.jpg',
+      'media/f67e85913da66756eb8884418267c3b7.jpg',
+      'media/e1d3d77aaeaa9d1ac722f91ca8a6fddc.jpg',
+      'media/f86c805f94d6de21b9ce6a225fdf2d74.jpg',
+      'media/bffedb67235c807c1650f9985722885c.jpg',
+      'media/830d271f6a4b2f86b1d19349191c9e02.jpg',
+      'media/716c0e16c01bd47aafef8fe44c536661.jpg',
+      'media/e872c9a78673836a9117a3e5a754a7da.jpg',
+      'media/feb4f8c87371bab10332cfd13e1f68a5.jpg',
     ];
     const VERT = [
-      '/media/dab2fa6d6eeb42d00dc3c2996106bd0b.jpg',
-      '/media/f41e500d67d9f45997d62b222ac8732c.jpg',
-      '/media/3464acc152190ccf485ef1d3b3b20f73.jpg',
-      '/media/dc3f7a21541996cc7dfdbc3d9241a942.jpg',
-      '/media/79b9ef420d7f72e74c521b3401d779d4.jpg',
-      '/media/78ec6c324ca9a7e52b3cd8ba60c300f6.jpg',
-      '/media/7a3ae72f9e6afaef6f295cad6759df33.jpg',
-      '/media/d4fe9fdd914fc498effbdcc416271c6a.jpg',
-      '/media/03665bef974a15c3abdd0a2de539acbd.jpg',
-      '/media/2b0e267b782fb712fbcf44e514e0bcfe.jpg',
-      '/media/9c5a112e6a9fcbda18458aab89f2ae6c.jpg',
-      '/media/d104cfc9980693bf8445bb28f82ed2f5.jpg',
-      '/media/86600aec60136cda068a03b4001283b1.jpg',
-      '/media/ef485d7e6a36a6bf7d680aef8a512ba7.jpg',
-      '/media/42a589f398c76936dfdf19d5760b84df.jpg',
-      '/media/f6ec60c867ab6d52d97a158b0e28fa9b.jpg',
-      '/media/b0691594aa569d3aa5bf61ae2bed65ed.jpg',
-      '/media/680a87b680d239382b71ea6bb9b085bc.jpg',
-      '/media/ffae9ef9e4e7e180e6f3c5dcd3ebb6f7.jpg',
-      '/media/2028a2fa5d31928179a4d61f9cfc8dc3.jpg',
+      'media/dab2fa6d6eeb42d00dc3c2996106bd0b.jpg',
+      'media/f41e500d67d9f45997d62b222ac8732c.jpg',
+      'media/3464acc152190ccf485ef1d3b3b20f73.jpg',
+      'media/dc3f7a21541996cc7dfdbc3d9241a942.jpg',
+      'media/79b9ef420d7f72e74c521b3401d779d4.jpg',
+      'media/78ec6c324ca9a7e52b3cd8ba60c300f6.jpg',
+      'media/7a3ae72f9e6afaef6f295cad6759df33.jpg',
+      'media/d4fe9fdd914fc498effbdcc416271c6a.jpg',
+      'media/03665bef974a15c3abdd0a2de539acbd.jpg',
+      'media/2b0e267b782fb712fbcf44e514e0bcfe.jpg',
+      'media/9c5a112e6a9fcbda18458aab89f2ae6c.jpg',
+      'media/d104cfc9980693bf8445bb28f82ed2f5.jpg',
+      'media/86600aec60136cda068a03b4001283b1.jpg',
+      'media/ef485d7e6a36a6bf7d680aef8a512ba7.jpg',
+      'media/42a589f398c76936dfdf19d5760b84df.jpg',
+      'media/f6ec60c867ab6d52d97a158b0e28fa9b.jpg',
+      'media/b0691594aa569d3aa5bf61ae2bed65ed.jpg',
+      'media/680a87b680d239382b71ea6bb9b085bc.jpg',
+      'media/ffae9ef9e4e7e180e6f3c5dcd3ebb6f7.jpg',
+      'media/2028a2fa5d31928179a4d61f9cfc8dc3.jpg',
     ];
     LONGS.peace = {
       title: 'The Peacemakers',
@@ -1035,7 +1035,7 @@ export default class VideoPrototype extends DCLogic {
       dur: '47 MIN.',
       total: '47:37',
       secs: 2857,
-      img: '/media/7a3ae72f9e6afaef6f295cad6759df33.jpg',
+      img: 'media/7a3ae72f9e6afaef6f295cad6759df33.jpg',
       desc: 'Un documentaire au cœur des négociations de paix en Colombie : faut-il discuter avec les héritiers des cartels pour sortir de la violence ?',
       chapters: [
         { t: '00:00', label: 'Medellín, trente ans après' },
@@ -1054,8 +1054,8 @@ export default class VideoPrototype extends DCLogic {
       dur: '5 MIN.',
       total: '05:02',
       secs: 302,
-      img: '/media/5654ddebd9c329ea36a88663e90e3604.jpg',
-      clip: '/media/0dee7a90c668e93baed83e5784830d9e.mp4',
+      img: 'media/5654ddebd9c329ea36a88663e90e3604.jpg',
+      clip: 'media/0dee7a90c668e93baed83e5784830d9e.mp4',
       desc: 'La chanteuse lausannoise, gagnante de The Voice, était l’invitée du Forum des 100 : rencontre avec une artiste qui change de dimension.',
       chapters: [
         { t: '00:00', label: 'Sur la scène du Forum' },
@@ -1074,7 +1074,7 @@ export default class VideoPrototype extends DCLogic {
       dur: '13 MIN.',
       total: '12:46',
       secs: 766,
-      img: '/media/680a87b680d239382b71ea6bb9b085bc.jpg',
+      img: 'media/680a87b680d239382b71ea6bb9b085bc.jpg',
       desc: 'Images inédites, témoignages et reconstitution : comment des centaines de manifestants se sont retrouvés encerclés pendant des heures.',
       chapters: [
         { t: '00:00', label: 'Le cortège' },
@@ -1114,127 +1114,127 @@ export default class VideoPrototype extends DCLogic {
         r = s % 60;
       return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
     };
-    const SPRITE = '/media/ae99020f1aa1bc7801dcf366024d9de2.jpg';
+    const SPRITE = 'media/ae99020f1aa1bc7801dcf366024d9de2.jpg';
     const CVERT = [
       [
-        '/media/dab2fa6d6eeb42d00dc3c2996106bd0b.jpg',
-        '/media/f41e500d67d9f45997d62b222ac8732c.jpg',
-        '/media/3464acc152190ccf485ef1d3b3b20f73.jpg',
-        '/media/79b9ef420d7f72e74c521b3401d779d4.jpg',
+        'media/dab2fa6d6eeb42d00dc3c2996106bd0b.jpg',
+        'media/f41e500d67d9f45997d62b222ac8732c.jpg',
+        'media/3464acc152190ccf485ef1d3b3b20f73.jpg',
+        'media/79b9ef420d7f72e74c521b3401d779d4.jpg',
       ],
       [
-        '/media/dc3f7a21541996cc7dfdbc3d9241a942.jpg',
-        '/media/a5a5e7cf6a20feadb41baef5381972c2.jpg',
-        '/media/3280ebe7923599f503acaabcb875a664.jpg',
-        '/media/e076bf605b514fc745e799f22a9d4961.jpg',
+        'media/dc3f7a21541996cc7dfdbc3d9241a942.jpg',
+        'media/a5a5e7cf6a20feadb41baef5381972c2.jpg',
+        'media/3280ebe7923599f503acaabcb875a664.jpg',
+        'media/e076bf605b514fc745e799f22a9d4961.jpg',
       ],
       [
-        '/media/f6ec60c867ab6d52d97a158b0e28fa9b.jpg',
-        '/media/73bd7c58c3a810e469a29b0f932aec6a.jpg',
-        '/media/78f7aedbbba191a6dd9051ec2206132c.jpg',
-        '/media/d13c78d616e0bacc363981b7231d8e88.jpg',
+        'media/f6ec60c867ab6d52d97a158b0e28fa9b.jpg',
+        'media/73bd7c58c3a810e469a29b0f932aec6a.jpg',
+        'media/78f7aedbbba191a6dd9051ec2206132c.jpg',
+        'media/d13c78d616e0bacc363981b7231d8e88.jpg',
       ],
       [
-        '/media/2f8454340e87f4a7675a6164ef177eea.jpg',
-        '/media/d310b14a51d8c843906f1b3bbd9a8cce.jpg',
-        '/media/51ade081f37ee79bcc68023df68e4455.jpg',
-        '/media/844a0ecff358a8fbd6b4906aacea48b6.jpg',
+        'media/2f8454340e87f4a7675a6164ef177eea.jpg',
+        'media/d310b14a51d8c843906f1b3bbd9a8cce.jpg',
+        'media/51ade081f37ee79bcc68023df68e4455.jpg',
+        'media/844a0ecff358a8fbd6b4906aacea48b6.jpg',
       ],
       [
-        '/media/7bb73044cc49fd717cea2d74aeca0e3b.jpg',
-        '/media/4bc3e46c9ae23876755607fc5208b198.jpg',
-        '/media/05c888c9d20109e4b9ff37316813fbaf.jpg',
-        '/media/eae396167e36bab4cb6319ec7c0159d5.jpg',
+        'media/7bb73044cc49fd717cea2d74aeca0e3b.jpg',
+        'media/4bc3e46c9ae23876755607fc5208b198.jpg',
+        'media/05c888c9d20109e4b9ff37316813fbaf.jpg',
+        'media/eae396167e36bab4cb6319ec7c0159d5.jpg',
       ],
       [
-        '/media/ae0df7b7e42457265a97d3415933ea4d.jpg',
-        '/media/510c5a1301969717900217269515d630.jpg',
-        '/media/9b54bba07a1c8f4ec02593f97ebe5806.jpg',
-        '/media/90d04c6657fa4da7f7ea774cb8e2538c.jpg',
+        'media/ae0df7b7e42457265a97d3415933ea4d.jpg',
+        'media/510c5a1301969717900217269515d630.jpg',
+        'media/9b54bba07a1c8f4ec02593f97ebe5806.jpg',
+        'media/90d04c6657fa4da7f7ea774cb8e2538c.jpg',
       ],
       [
-        '/media/c7816ceb9c1319b703c69e5d080ac167.jpg',
-        '/media/b8352a373cbeb33be9e9d3cea991a135.jpg',
-        '/media/59b612761ffdb262e964e7f57a478dc8.jpg',
-        '/media/340d25bb20193235f2d2d7e437f90494.jpg',
+        'media/c7816ceb9c1319b703c69e5d080ac167.jpg',
+        'media/b8352a373cbeb33be9e9d3cea991a135.jpg',
+        'media/59b612761ffdb262e964e7f57a478dc8.jpg',
+        'media/340d25bb20193235f2d2d7e437f90494.jpg',
       ],
       [
-        '/media/c765cc362659e730843b0ca6c8d531c7.jpg',
-        '/media/eff4ea526fd5ae5783bd2f7e354b0de2.jpg',
-        '/media/b4f9cee8082df53f920f9639cc89d013.jpg',
-        '/media/16c124f411e50e1df2a6e93c60d1b04d.jpg',
+        'media/c765cc362659e730843b0ca6c8d531c7.jpg',
+        'media/eff4ea526fd5ae5783bd2f7e354b0de2.jpg',
+        'media/b4f9cee8082df53f920f9639cc89d013.jpg',
+        'media/16c124f411e50e1df2a6e93c60d1b04d.jpg',
       ],
       [
-        '/media/d289dfcc64d3170e6d29d79c715ae75a.jpg',
-        '/media/808ab54b5b4b9a557d01a92a35a8a2fd.jpg',
-        '/media/007e2724282758cc334eab0521f6777d.jpg',
-        '/media/bd7980cf0d50de4aa3cc12fa8b2ddc82.jpg',
+        'media/d289dfcc64d3170e6d29d79c715ae75a.jpg',
+        'media/808ab54b5b4b9a557d01a92a35a8a2fd.jpg',
+        'media/007e2724282758cc334eab0521f6777d.jpg',
+        'media/bd7980cf0d50de4aa3cc12fa8b2ddc82.jpg',
       ],
       [
-        '/media/e5ccb375d93c4da13f06ff946cdb4337.jpg',
-        '/media/a638b93d1f8140c7530450c697c66270.jpg',
-        '/media/4e55cb287eb81733709241bca3f9e075.jpg',
-        '/media/c72928911a5fc820110ec5118101e923.jpg',
+        'media/e5ccb375d93c4da13f06ff946cdb4337.jpg',
+        'media/a638b93d1f8140c7530450c697c66270.jpg',
+        'media/4e55cb287eb81733709241bca3f9e075.jpg',
+        'media/c72928911a5fc820110ec5118101e923.jpg',
       ],
       [
-        '/media/0645ed8721ac34bb03e67b347ddc0d36.jpg',
-        '/media/dc11d4ee9ded84b1a6cfaf4e30257cec.jpg',
-        '/media/d5b7248699de65feeaad048e1e2d69fd.jpg',
-        '/media/2d417419f18723e95e39a5ba8659e985.jpg',
+        'media/0645ed8721ac34bb03e67b347ddc0d36.jpg',
+        'media/dc11d4ee9ded84b1a6cfaf4e30257cec.jpg',
+        'media/d5b7248699de65feeaad048e1e2d69fd.jpg',
+        'media/2d417419f18723e95e39a5ba8659e985.jpg',
       ],
       [
-        '/media/831d227610759a44e81ca0d53c3e630a.jpg',
-        '/media/db4c088785237fa2a8d56f680fb9851b.jpg',
-        '/media/19129d015b4ca06e6f41f290ff37cd89.jpg',
-        '/media/c37676def80eba91ecb8d9870c384892.jpg',
+        'media/831d227610759a44e81ca0d53c3e630a.jpg',
+        'media/db4c088785237fa2a8d56f680fb9851b.jpg',
+        'media/19129d015b4ca06e6f41f290ff37cd89.jpg',
+        'media/c37676def80eba91ecb8d9870c384892.jpg',
       ],
       [
-        '/media/22c079faa7de5de3d98e2d7c456027de.jpg',
-        '/media/2f5075466e2eb9b20602035fb0d642d5.jpg',
-        '/media/2cc60adb1499f28109d0ad10d30498bc.jpg',
-        '/media/0ba3be058e54732f129a6acf63c05b38.jpg',
+        'media/22c079faa7de5de3d98e2d7c456027de.jpg',
+        'media/2f5075466e2eb9b20602035fb0d642d5.jpg',
+        'media/2cc60adb1499f28109d0ad10d30498bc.jpg',
+        'media/0ba3be058e54732f129a6acf63c05b38.jpg',
       ],
       [
-        '/media/fce202b7701334c7cb5804600aee4f3f.jpg',
-        '/media/6ba57b80d6e09448a938b7e6786a0592.jpg',
-        '/media/8789e9b01d734ca873e75339703c5921.jpg',
-        '/media/995266347aae478c11cf27cee9185751.jpg',
+        'media/fce202b7701334c7cb5804600aee4f3f.jpg',
+        'media/6ba57b80d6e09448a938b7e6786a0592.jpg',
+        'media/8789e9b01d734ca873e75339703c5921.jpg',
+        'media/995266347aae478c11cf27cee9185751.jpg',
       ],
       [
-        '/media/c1f9f985107f6098dcf8a77a715a50df.jpg',
-        '/media/2e59beea9798c735a8fb11c26edd7b2d.jpg',
-        '/media/bd87de96f06491b4fc13bb15b7b8fdbe.jpg',
-        '/media/3c190c17a27a28726aa5da75031b209c.jpg',
+        'media/c1f9f985107f6098dcf8a77a715a50df.jpg',
+        'media/2e59beea9798c735a8fb11c26edd7b2d.jpg',
+        'media/bd87de96f06491b4fc13bb15b7b8fdbe.jpg',
+        'media/3c190c17a27a28726aa5da75031b209c.jpg',
       ],
       [
-        '/media/8b7e76a9bc2306b629a58fa165bab739.jpg',
-        '/media/4fb128702dbdc6a4b64a824451a69cee.jpg',
-        '/media/a87c7a17e7903980fdc959ec516d4fa3.jpg',
-        '/media/a4f3266f6472fa9255cd64a847c51bd7.jpg',
+        'media/8b7e76a9bc2306b629a58fa165bab739.jpg',
+        'media/4fb128702dbdc6a4b64a824451a69cee.jpg',
+        'media/a87c7a17e7903980fdc959ec516d4fa3.jpg',
+        'media/a4f3266f6472fa9255cd64a847c51bd7.jpg',
       ],
       [
-        '/media/0df122c1838bb5e79820f3ed940ea0e7.jpg',
-        '/media/068abc0fc491823f347759b5805cbcc4.jpg',
-        '/media/a546e55048780c10f5df5b7fcc02da6e.jpg',
-        '/media/056b53d642b534a9c164ea3243f8dc20.jpg',
+        'media/0df122c1838bb5e79820f3ed940ea0e7.jpg',
+        'media/068abc0fc491823f347759b5805cbcc4.jpg',
+        'media/a546e55048780c10f5df5b7fcc02da6e.jpg',
+        'media/056b53d642b534a9c164ea3243f8dc20.jpg',
       ],
       [
-        '/media/3be6daa5f6a3fa266aa7008e21b042cd.jpg',
-        '/media/c431440edbf8382071a9e67a64aa2ef9.jpg',
-        '/media/796850685fcd663b4eb7ef6fb9df95ab.jpg',
-        '/media/b9418f5fd7310212aa80339aa042d20f.jpg',
+        'media/3be6daa5f6a3fa266aa7008e21b042cd.jpg',
+        'media/c431440edbf8382071a9e67a64aa2ef9.jpg',
+        'media/796850685fcd663b4eb7ef6fb9df95ab.jpg',
+        'media/b9418f5fd7310212aa80339aa042d20f.jpg',
       ],
       [
-        '/media/a6db18cc4affaed9f4d756b1d62d1a23.jpg',
-        '/media/c6afa2c56006247feed42fa4fad88650.jpg',
-        '/media/8c89fdcb0843db0df13e270b8e0ae9c1.jpg',
-        '/media/c2e9a56d85fb44f0d9a2117a98143b06.jpg',
+        'media/a6db18cc4affaed9f4d756b1d62d1a23.jpg',
+        'media/c6afa2c56006247feed42fa4fad88650.jpg',
+        'media/8c89fdcb0843db0df13e270b8e0ae9c1.jpg',
+        'media/c2e9a56d85fb44f0d9a2117a98143b06.jpg',
       ],
       [
-        '/media/61a69d413f055ad02b28d2a2287c7347.jpg',
-        '/media/8b3dde225c968f2e4a2e13ab7032e4cd.jpg',
-        '/media/c14b2f1b0f44d5c104e020aaedca8b03.jpg',
-        '/media/b5dc06bfb7229f0d655f055312e69dcc.jpg',
+        'media/61a69d413f055ad02b28d2a2287c7347.jpg',
+        'media/8b3dde225c968f2e4a2e13ab7032e4cd.jpg',
+        'media/c14b2f1b0f44d5c104e020aaedca8b03.jpg',
+        'media/b5dc06bfb7229f0d655f055312e69dcc.jpg',
       ],
     ];
     const CATS = [{ id: 'latest', name: 'Nos dernières vidéos', items: PAGE }].concat(
@@ -1269,9 +1269,9 @@ export default class VideoPrototype extends DCLogic {
       if (ca) ca.items = [pk('diet'), pk('india')].map((x) => Object.assign(x, { rub: 'ACTUALITÉ' }));
       const cd = CATS.find((c) => c.name === 'Décryptages');
       const ret = {
-        img: '/media/1a6afd13d6242ca310d2c4cdf96a4ce8.jpg',
-        thumb: '/media/0aeb404b7d13bf3e4c375c6b084ed7fc.jpg',
-        himg: '/media/0aeb404b7d13bf3e4c375c6b084ed7fc.jpg',
+        img: 'media/1a6afd13d6242ca310d2c4cdf96a4ce8.jpg',
+        thumb: 'media/0aeb404b7d13bf3e4c375c6b084ed7fc.jpg',
+        himg: 'media/0aeb404b7d13bf3e4c375c6b084ed7fc.jpg',
         drawn: false,
         tag1: 'Sondage',
         tag2: 'Prévoyance',
@@ -1289,7 +1289,7 @@ export default class VideoPrototype extends DCLogic {
         fmt: 'VIDÉO',
         long: null,
         wide: false,
-        clipH: '/media/4c6d97533b51536ac6f8004fe5ba3c10.mp4',
+        clipH: 'media/4c6d97533b51536ac6f8004fe5ba3c10.mp4',
         clipV: null,
         key: 'retraite',
       };
@@ -1300,9 +1300,9 @@ export default class VideoPrototype extends DCLogic {
       if (cl)
         cl.items = [
           {
-            img: '/media/ea06113096ca3afcf6bfaa6044c46482.jpg',
-            thumb: '/media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
-            himg: '/media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
+            img: 'media/ea06113096ca3afcf6bfaa6044c46482.jpg',
+            thumb: 'media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
+            himg: 'media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
             drawn: false,
             tag1: 'Little Sister',
             tag2: 'Intelligence artificielle',
@@ -1320,15 +1320,15 @@ export default class VideoPrototype extends DCLogic {
             fmt: 'VIDÉO',
             long: null,
             wide: false,
-            clipH: '/media/7f75b0d5272ccd67979206480d81e049.mp4',
-            clipV: '/media/70d3efa75d877b82883c1679951f942e.mp4',
+            clipH: 'media/7f75b0d5272ccd67979206480d81e049.mp4',
+            clipV: 'media/70d3efa75d877b82883c1679951f942e.mp4',
             key: 'muse',
             rub: 'LITTLE SISTER',
           },
           {
-            img: '/media/e40092ea45868645e17e1f916da23990.jpg',
-            thumb: '/media/28cf2125fe82dac8115a8be931eff894.jpg',
-            himg: '/media/28cf2125fe82dac8115a8be931eff894.jpg',
+            img: 'media/e40092ea45868645e17e1f916da23990.jpg',
+            thumb: 'media/28cf2125fe82dac8115a8be931eff894.jpg',
+            himg: 'media/28cf2125fe82dac8115a8be931eff894.jpg',
             drawn: false,
             tag1: 'Little Sister',
             tag2: 'Données',
@@ -1346,8 +1346,8 @@ export default class VideoPrototype extends DCLogic {
             fmt: 'VIDÉO',
             long: null,
             wide: false,
-            clipH: '/media/4204180b59feece82e26da49f30bd9f5.mp4',
-            clipV: '/media/a82d51f1ae92bd520def6257ae12a0d4.mp4',
+            clipH: 'media/4204180b59feece82e26da49f30bd9f5.mp4',
+            clipV: 'media/a82d51f1ae92bd520def6257ae12a0d4.mp4',
             key: 'pogo',
             rub: 'LITTLE SISTER',
           },
@@ -1592,20 +1592,20 @@ export default class VideoPrototype extends DCLogic {
       vb_sport_2: [['sport-nati.jpg'], 'sun'],
     };
     const GIFV = {
-      vb_fort_0: '/media/cd4b83736be04d0bc5e8690988c33880.mp4',
-      vb_monde_0: '/media/4471e6e77f518e34a7bb0959115dec86.mp4',
-      vb_monde_1: '/media/cc222c4533c2331447a7ffc97e5c9a25.mp4',
-      vb_suisse_0: '/media/95d1f626603f918e23c8779f45711028.mp4',
-      vb_suisse_1: '/media/150bdedb2b67ca648ee61d6dbd443dce.mp4',
-      vb_economie_0: '/media/e926817e42c54d9d2e3809e4dcfec694.mp4',
-      vb_economie_1: '/media/bf3070fe398de3fecd9ea328c9addaaa.mp4',
-      vb_sciences_0: '/media/b94377db5eea81fbcc767002952cbbd8.mp4',
-      vb_sciences_1: '/media/c4c77c8cec3f497095fe9759d54bba8d.mp4',
-      vb_culture_0: '/media/bd0c5aeaeeeba95b11f20f1b1be437d5.mp4',
-      vb_sport_0: '/media/3862f2471d9475a23d562b40b7b7d37d.mp4',
-      vb_sport_1: '/media/fe50195295b15792fa6ddc9b52c0e9f4.mp4',
-      vb_regions_0: '/media/c572a9240e04fd016b9fa1b204a046f2.mp4',
-      vb_dossier_0: '/media/f5c056c7206049ea95a4a35ac51fb9e1.mp4',
+      vb_fort_0: 'media/cd4b83736be04d0bc5e8690988c33880.mp4',
+      vb_monde_0: 'media/4471e6e77f518e34a7bb0959115dec86.mp4',
+      vb_monde_1: 'media/cc222c4533c2331447a7ffc97e5c9a25.mp4',
+      vb_suisse_0: 'media/95d1f626603f918e23c8779f45711028.mp4',
+      vb_suisse_1: 'media/150bdedb2b67ca648ee61d6dbd443dce.mp4',
+      vb_economie_0: 'media/e926817e42c54d9d2e3809e4dcfec694.mp4',
+      vb_economie_1: 'media/bf3070fe398de3fecd9ea328c9addaaa.mp4',
+      vb_sciences_0: 'media/b94377db5eea81fbcc767002952cbbd8.mp4',
+      vb_sciences_1: 'media/c4c77c8cec3f497095fe9759d54bba8d.mp4',
+      vb_culture_0: 'media/bd0c5aeaeeeba95b11f20f1b1be437d5.mp4',
+      vb_sport_0: 'media/3862f2471d9475a23d562b40b7b7d37d.mp4',
+      vb_sport_1: 'media/fe50195295b15792fa6ddc9b52c0e9f4.mp4',
+      vb_regions_0: 'media/c572a9240e04fd016b9fa1b204a046f2.mp4',
+      vb_dossier_0: 'media/f5c056c7206049ea95a4a35ac51fb9e1.mp4',
     };
     const VB = {};
     Object.keys(SEC).forEach((k) => {
@@ -1969,13 +1969,13 @@ export default class VideoPrototype extends DCLogic {
       VideoPrototype._base = null;
       const again = VideoPrototype.fixSrc(img.getAttribute('src'));
       const F = [
-        '/media/b1e939d80df68ceb26630ec945c6888d.jpg',
-        '/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
-        '/media/78fea5d67f7f180712c952fd05ca9af2.jpg',
-        '/media/c0dd326f944dbbec919b180ea119066e.jpg',
-        '/media/b395bac1bfc10e3726d8608a683e4e29.jpg',
-        '/media/fafd1e1e2674613510314864f4bf9f7d.jpg',
-        '/media/184fbb6fe272bfdf6531d8a5eb06655f.jpg',
+        'media/b1e939d80df68ceb26630ec945c6888d.jpg',
+        'media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
+        'media/78fea5d67f7f180712c952fd05ca9af2.jpg',
+        'media/c0dd326f944dbbec919b180ea119066e.jpg',
+        'media/b395bac1bfc10e3726d8608a683e4e29.jpg',
+        'media/fafd1e1e2674613510314864f4bf9f7d.jpg',
+        'media/184fbb6fe272bfdf6531d8a5eb06655f.jpg',
       ];
       const src = img.getAttribute('src') || '';
       let h = 0;
@@ -1989,7 +1989,7 @@ export default class VideoPrototype extends DCLogic {
       const t = e.target;
       if (!feed || !t || !feed.contains(t) || this.state.screen !== 'home') return;
       {
-        const ti = feed.querySelector('img[src="/media/993c1a3f1f33cca2263962201a3fa16e.jpg"]');
+        const ti = feed.querySelector('img[src="media/993c1a3f1f33cca2263962201a3fa16e.jpg"]');
         let c = ti;
         while (c && c.parentElement && !(c.parentElement.style && c.parentElement.style.overflowX === 'auto'))
           c = c.parentElement;
@@ -2106,7 +2106,7 @@ export default class VideoPrototype extends DCLogic {
           el.style &&
           el.style.cursor === 'pointer' &&
           el.querySelector &&
-          el.querySelector('img[src="/media/993c1a3f1f33cca2263962201a3fa16e.jpg"]')
+          el.querySelector('img[src="media/993c1a3f1f33cca2263962201a3fa16e.jpg"]')
         ) {
           this.setState({ cat: 'latest' });
           this.openReader(0, false, 'page');
@@ -2237,8 +2237,8 @@ export default class VideoPrototype extends DCLogic {
           vv.playsInline = true;
           vv.autoplay = true;
           vv.src =
-            (window.__ltRes && window.__ltRes('/media/7337c15a19f9d9ea85412c25ea26087e.mp4')) ||
-            '/media/7337c15a19f9d9ea85412c25ea26087e.mp4';
+            (window.__ltRes && window.__ltRes('media/7337c15a19f9d9ea85412c25ea26087e.mp4')) ||
+            'media/7337c15a19f9d9ea85412c25ea26087e.mp4';
           const pr0 = im.parentElement;
           if (getComputedStyle(pr0).position === 'static') pr0.style.position = 'relative';
           vv.style.cssText =
@@ -2458,8 +2458,8 @@ export default class VideoPrototype extends DCLogic {
     const sr = sc.getBoundingClientRect();
     const k = fr.width / (feed.offsetWidth || fr.width) || 1;
     [
-      ['sugg-societes-chocs.jpg', '/media/e11f1d11891eb3f24dbe95a4fefbd807.mp4'],
-      ['mostread-permis.jpg', '/media/303020795276c633d931849ddaf82268.mp4'],
+      ['sugg-societes-chocs.jpg', 'media/e11f1d11891eb3f24dbe95a4fefbd807.mp4'],
+      ['mostread-permis.jpg', 'media/303020795276c633d931849ddaf82268.mp4'],
     ].forEach(([f, gv]) => {
       const im = feed.querySelector('img[src$="' + f + '"]');
       if (!im || im.getAttribute('data-railgif')) return;
@@ -2491,7 +2491,7 @@ export default class VideoPrototype extends DCLogic {
       });
       par.appendChild(m);
     });
-    const T = [['top2', 'img[src="/media/993c1a3f1f33cca2263962201a3fa16e.jpg"]:not([data-ov])']];
+    const T = [['top2', 'img[src="media/993c1a3f1f33cca2263962201a3fa16e.jpg"]:not([data-ov])']];
     const ov = {};
     T.forEach(([key, sel]) => {
       const img = feed.querySelector(sel);
@@ -3283,7 +3283,7 @@ export default class VideoPrototype extends DCLogic {
           artFx: s.artData ? s.artData.fx || 'lt-fx-none' : 'lt-fx-war',
         };
       })(),
-      artGif: s.artData && s.artData.gif ? s.artData.gif : '/media/cd4b83736be04d0bc5e8690988c33880.mp4',
+      artGif: s.artData && s.artData.gif ? s.artData.gif : 'media/cd4b83736be04d0bc5e8690988c33880.mp4',
       kievImg: s.artData ? s.artData.img : VideoPrototype.fixSrc(VIDEOS[0].img) || VIDEOS[0].img,
       kievSub: s.artData
         ? (() => {
@@ -3488,9 +3488,9 @@ export default class VideoPrototype extends DCLogic {
         const okScreen =
           a && ((a.kind === 'short' && s.screen === 'reader') || (a.kind === 'video' && s.screen === 'horiz'));
         const ADS = [
-          ['/media/7bb73044cc49fd717cea2d74aeca0e3b.jpg', 'Maison Aurèle · annonce fictive', 'Le temps, à votre poignet.'],
-          ['/media/c1f9f985107f6098dcf8a77a715a50df.jpg', 'Rail Alpin · annonce fictive', 'Traversez les Alpes cet hiver.'],
-          ['/media/0645ed8721ac34bb03e67b347ddc0d36.jpg', 'Festival du Lac · annonce fictive', 'Billetterie ouverte.'],
+          ['media/7bb73044cc49fd717cea2d74aeca0e3b.jpg', 'Maison Aurèle · annonce fictive', 'Le temps, à votre poignet.'],
+          ['media/c1f9f985107f6098dcf8a77a715a50df.jpg', 'Rail Alpin · annonce fictive', 'Traversez les Alpes cet hiver.'],
+          ['media/0645ed8721ac34bb03e67b347ddc0d36.jpg', 'Festival du Lac · annonce fictive', 'Billetterie ouverte.'],
         ];
         const A = ADS[(a ? a.n : 0) % ADS.length];
         const lft = a ? Math.max(0, a.left) : 0;
@@ -3677,7 +3677,7 @@ export default class VideoPrototype extends DCLogic {
         {
           title: 'D’Hippocrate à nos assiettes, la longue histoire des régimes',
           time: 'Vidéo · 4:50',
-          image: '/media/993c1a3f1f33cca2263962201a3fa16e.jpg',
+          image: 'media/993c1a3f1f33cca2263962201a3fa16e.jpg',
         },
         {
           title: 'Suivez la BNS en direct : le taux directeur maintenu, la conférence commence',

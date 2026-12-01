@@ -28,3 +28,9 @@ Open the index page to pick a screen, or go to one directly with `?screen=<id>`:
 
 Links between screens in the design (`href="PlaceVideo.dc.html"`) are mapped to `?screen=` routes in `src/App.tsx`.
 Fixed-size screens shrink to fit the window.
+
+## Deploying to GitHub Pages
+
+`.github/workflows/pages.yml` builds and deploys on every push. In the repository's
+**Settings → Pages**, set **Source** to **GitHub Actions** (once). The site is then at
+`https://<owner>.github.io/<repo>/`. The build uses a relative base, so any path works.

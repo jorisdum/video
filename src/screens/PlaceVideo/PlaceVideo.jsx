@@ -5,20 +5,20 @@ import PlaceVideoView from './PlaceVideo.view';
 import './PlaceVideo.css';
 
 const IMG = {
-  glacier: '/media/b1e939d80df68ceb26630ec945c6888d.jpg',
-  finance: '/media/184fbb6fe272bfdf6531d8a5eb06655f.jpg',
-  lake: '/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
-  lights: '/media/e7280d0de0ce3292c702e98040071a69.jpg',
-  lights1: '/media/b627999963c6df8ba8b9a866a32ecec8.jpg',
-  pylons: '/media/b395bac1bfc10e3726d8608a683e4e29.jpg',
-  vines: '/media/78fea5d67f7f180712c952fd05ca9af2.jpg',
-  train: '/media/c0dd326f944dbbec919b180ea119066e.jpg',
-  train1: '/media/be162eb8fb790be0a8ab2e5748ae7c29.jpg',
-  port: '/media/fafd1e1e2674613510314864f4bf9f7d.jpg',
-  street: '/media/f4d6c783bbfee5781f97ef2911e0bf86.jpg',
-  building: '/media/a0b9cb1c3b50b9429f5e94abebf9acf0.jpg',
-  runway: '/media/c893846c54fa5617d21a87e712b170b6.jpg',
-  snow: '/media/c8cacd765b4f0956e9cc9b34456a1e41.jpg',
+  glacier: 'media/b1e939d80df68ceb26630ec945c6888d.jpg',
+  finance: 'media/184fbb6fe272bfdf6531d8a5eb06655f.jpg',
+  lake: 'media/fab4ded07030c93dc6efd6ef2bfded0a.jpg',
+  lights: 'media/e7280d0de0ce3292c702e98040071a69.jpg',
+  lights1: 'media/b627999963c6df8ba8b9a866a32ecec8.jpg',
+  pylons: 'media/b395bac1bfc10e3726d8608a683e4e29.jpg',
+  vines: 'media/78fea5d67f7f180712c952fd05ca9af2.jpg',
+  train: 'media/c0dd326f944dbbec919b180ea119066e.jpg',
+  train1: 'media/be162eb8fb790be0a8ab2e5748ae7c29.jpg',
+  port: 'media/fafd1e1e2674613510314864f4bf9f7d.jpg',
+  street: 'media/f4d6c783bbfee5781f97ef2911e0bf86.jpg',
+  building: 'media/a0b9cb1c3b50b9429f5e94abebf9acf0.jpg',
+  runway: 'media/c893846c54fa5617d21a87e712b170b6.jpg',
+  snow: 'media/c8cacd765b4f0956e9cc9b34456a1e41.jpg',
 };
 const VIDEOS = [
   {

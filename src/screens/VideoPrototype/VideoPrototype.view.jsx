@@ -516,7 +516,7 @@ export default function VideoPrototypeView(v) {
                           >
                             <div style={{ flex: '1', display: 'flex', justifyContent: 'flex-start' }}>
                               <img
-                                src="/media/daa83a36bd4b2e064404085c2a28ae9b.svg"
+                                src="media/daa83a36bd4b2e064404085c2a28ae9b.svg"
                                 alt="Le Temps"
                                 style={{
                                   width: '136px',
@@ -6453,7 +6453,7 @@ export default function VideoPrototypeView(v) {
                       }}
                     >
                       <img
-                        src="/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
+                        src="media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
                         alt=""
                         style={{
                           position: 'absolute',
@@ -6572,7 +6572,7 @@ export default function VideoPrototypeView(v) {
                           }}
                         >
                           <img
-                            src="/media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
+                            src="media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
                             alt=""
                             className="lt-kb"
                             style={{
