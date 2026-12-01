@@ -16,14 +16,14 @@ export const screenHref = (id: string, go?: string | null) =>
   `?screen=${encodeURIComponent(id)}${go ? `&go=${encodeURIComponent(go)}` : ''}`;
 
 /** Links between artboards (`<a href="PlaceVideo.dc.html">`) become links between screens. */
-function useBoardLinks(current: Screen | null) {
+function useBoardLinks(current: Screen) {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href$=".dc.html"]');
       if (!a) return;
       e.preventDefault();
       const target = screenByBoard(a.getAttribute('href')!.split('/').pop()!);
-      if (!target || target.id === current?.id) return;
+      if (!target || target.id === current.id) return;
       // Let the screen's own click handler run first: it may set the view to open there.
       setTimeout(() => {
         const go = window.__ltGoKey;
@@ -68,53 +68,10 @@ function ScreenView({ screen, go }: { screen: Screen; go: string | null }) {
   return <Suspense fallback={null}>{screen.selfFit ? body : <Fit width={screen.width} height={screen.height}>{body}</Fit>}</Suspense>;
 }
 
-function Index() {
-  useEffect(() => {
-    document.title = 'Le Temps — prototype vidéo';
-  }, []);
-  return (
-    <main className="index">
-      <header>
-        <p className="index-kicker">Le Temps</p>
-        <h1>Prototype vidéo</h1>
-      </header>
-      <section aria-labelledby="proto">
-        <h2 id="proto">Home et expérience vidéo</h2>
-        <ul>
-          {SCREENS.filter((s) => s.selfFit).map((s) => (
-            <ScreenLink key={s.id} screen={s} />
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="explo">
-        <h2 id="explo">Explorations</h2>
-        <ul>
-          {SCREENS.filter((s) => !s.selfFit).map((s) => (
-            <ScreenLink key={s.id} screen={s} />
-          ))}
-        </ul>
-      </section>
-    </main>
-  );
-}
-
-function ScreenLink({ screen }: { screen: Screen }) {
-  return (
-    <li>
-      <a href={screenHref(screen.id)}>
-        <span className="index-title">{screen.title}</span>
-        <span className="index-desc">{screen.description}</span>
-      </a>
-    </li>
-  );
-}
-
 export default function App() {
   const params = new URLSearchParams(window.location.search);
-  const screen = SCREENS.find((s) => s.id === params.get('screen')) ?? null;
+  // No intro page: the iPhone prototype is the entry point.
+  const screen = SCREENS.find((s) => s.id === params.get('screen')) ?? SCREENS[0];
   useBoardLinks(screen);
-  useEffect(() => {
-    document.documentElement.classList.toggle('is-screen', !!screen);
-  }, [screen]);
-  return screen ? <ScreenView screen={screen} go={params.get('go')} /> : <Index />;
+  return <ScreenView screen={screen} go={params.get('go')} />;
 }

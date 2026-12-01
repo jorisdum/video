@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-Open the index page to pick a screen, or go to one directly with `?screen=<id>`:
+The app opens on the iPhone prototype; other screens are at `?screen=<id>` (also reachable from the prototype's menu):
 
 | id | Screen |
 | --- | --- |
