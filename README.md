@@ -1,0 +1,30 @@
+# Le Temps — prototype vidéo
+
+A Vite + React + TypeScript implementation of the "Le Temps — prototype vidéo" design canvas.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the index page to pick a screen, or go to one directly with `?screen=<id>`:
+
+| id | Screen |
+| --- | --- |
+| `iphone`, `ipad`, `desktop` | Home and video experience (one component, `device` prop) |
+| `article-augmente` | Article augmenté — studio de publication |
+| `place-video` | Place de la vidéo |
+| `desk-short` | Miniature vidéo · outil du desk |
+
+## Layout
+
+- `src/screens/<Screen>/<Screen>.jsx`: state and behaviour (a class component; `renderVals()` returns what the view needs).
+- `src/screens/<Screen>/<Screen>.view.jsx`: the markup, a function of those values.
+- `src/screens/<Screen>/<Screen>.css`: page-level styles and animations.
+- `src/lib/dc.js`: the small base class and style helpers the screens share.
+- `src/design-system/ds.ts`: loads the Le Temps design system bundle and exposes its components as `DS.Button`, `DS.Glyph`, …
+- `public/ds/letempsdesignsystem_96fa2c/`: the design system (tokens, fonts, component bundle, sample images).
+- `public/media/`: images and videos used by the prototype.
+
+Links between screens in the design (`href="PlaceVideo.dc.html"`) are mapped to `?screen=` routes in `src/App.tsx`.
+Fixed-size screens shrink to fit the window.
