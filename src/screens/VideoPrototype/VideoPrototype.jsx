@@ -2642,7 +2642,7 @@ export default class VideoPrototype extends DCLogic {
         const vw = Math.max(0, Math.min(ir.right, R) - Math.max(ir.left, L));
         const vh = Math.max(0, Math.min(ir.bottom, sr.bottom - 96 * k) - Math.max(ir.top, sr.top + 104 * k));
         let r = Math.round(((vw * vh) / (ir.width * ir.height)) * 10) / 10;
-        if (VideoPrototype.DEV === 'desktop') {
+        if ((this.props.device || 'phone') === 'desktop') {
           if (this.hvHover !== cell) return;
           r = 5;
         }
@@ -2777,7 +2777,7 @@ export default class VideoPrototype extends DCLogic {
       closing: false,
       readerFrom: this.state.screen === 'reader' ? this.state.readerFrom : this.state.screen,
     });
-    if (VideoPrototype.DEV === 'desktop' && fromCat) {
+    if ((this.props.device || 'phone') === 'desktop' && fromCat) {
       const { CATS } = this.d();
       const cat = CATS.find((c) => c.id === (this.state.cat || 'latest')) || CATS[0];
       const it = cat.items[idx];
@@ -2785,7 +2785,7 @@ export default class VideoPrototype extends DCLogic {
     }
   }
   openVideoPage() {
-    if (VideoPrototype.DEV === 'desktop') {
+    if ((this.props.device || 'phone') === 'desktop') {
       this.setState({ cat: 'latest' });
       this.state.cat = 'latest';
       return this.openMosaic();
@@ -2917,7 +2917,7 @@ export default class VideoPrototype extends DCLogic {
             ? [this.d().VIDEOS[this.state.lead]]
             : [];
       const it = L0.concat(cat.items)[k];
-      const toShort = VideoPrototype.DEV !== 'desktop' && this.state.screen === 'horiz' && it && !!it.clipV;
+      const toShort = (this.props.device || 'phone') !== 'desktop' && this.state.screen === 'horiz' && it && !!it.clipV;
       this.setState(
         Object.assign(
           { hzDir: d > 0 ? 'up' : 'dn', idx: k, adShow: null },
@@ -2956,18 +2956,18 @@ export default class VideoPrototype extends DCLogic {
         'Push',
         'push',
         () =>
-          VideoPrototype.DEV === 'desktop'
+          (this.props.device || 'phone') === 'desktop'
             ? this.go({ screen: 'home', deskPush: Date.now(), searching: false })
             : this.go({ screen: 'push', pushOS: 'ios', pushExp: false }),
       ],
     ].concat(
-      VideoPrototype.DEV === 'phone'
+      (this.props.device || 'phone') === 'phone'
         ? [['Push Android', 'pushA', () => this.go({ screen: 'push', pushOS: 'android', pushExp: false })]]
         : [],
     );
     const VSCR = ['reader', 'horiz', 'long', 'mosaic', 'catalog', 'videos'];
     const cur =
-      VideoPrototype.DEV === 'desktop' && s.deskPush && s.screen === 'home'
+      (this.props.device || 'phone') === 'desktop' && s.deskPush && s.screen === 'home'
         ? 'push'
         : s.screen === 'revue'
           ? 'home'

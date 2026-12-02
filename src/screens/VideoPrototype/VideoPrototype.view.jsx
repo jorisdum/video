@@ -5,6 +5,7 @@ import { DS } from '../../design-system/ds';
 import { css, hostStyle, s, t } from '../../lib/dc';
 
 const DEVICE_FRAME_CLASS = { tablet: 'lt-wide lt-tab', desktop: 'lt-wide lt-desk' };
+const SELF_BOARD = { tablet: 'Tablet.dc.html', desktop: 'Desktop.dc.html' };
 
 export default function VideoPrototypeView(v) {
   return (
@@ -52,7 +53,7 @@ export default function VideoPrototypeView(v) {
           </p>
           {(v.protoMenu || []).map((pm1, i1) => (
             <Fragment key={i1}>
-              <a href="Main.dc.html" onClick={pm1?.go} aria-current={pm1?.cur} style={css(pm1?.style)}>
+              <a href={SELF_BOARD[v.$props?.device] || "Main.dc.html"} onClick={pm1?.go} aria-current={pm1?.cur} style={css(pm1?.style)}>
                 {t(pm1?.label)}
               </a>
             </Fragment>
