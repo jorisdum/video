@@ -2,7 +2,7 @@
 import React from 'react';
 import { DCLogic } from '../../lib/dc';
 import ArticleAugmenteView from './ArticleAugmente.view';
-import './ArticleAugmente.css';
+import styles from './ArticleAugmente.css?inline';
 
 const IM = {
   hero: 'media/6f9237875b9b866f0c2fb275c27de6b8.jpg',
@@ -602,6 +602,7 @@ const INIT = () => ({
 
 export default class ArticleAugmente extends DCLogic {
   static View = ArticleAugmenteView;
+  static styles = styles;
   // Export autonome : résout images, polices et liens entre artboards quand le canvas est exporté en un seul fichier HTML.
   static {
     try {

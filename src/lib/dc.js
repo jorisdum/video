@@ -5,6 +5,18 @@
 import React from 'react';
 
 export class DCLogic extends React.Component {
+  constructor(props) {
+    super(props);
+    // Page-level styles are added when the screen opens, so screens never share a page's styles.
+    const css = this.constructor.styles;
+    if (css && !document.querySelector(`style[data-screen="${this.constructor.name}"]`)) {
+      const el = document.createElement('style');
+      el.dataset.screen = this.constructor.name;
+      el.textContent = css;
+      document.head.appendChild(el);
+    }
+  }
+
   render() {
     const View = this.constructor.View;
     // `$props` lets the markup read the component's props (e.g. the device) directly.

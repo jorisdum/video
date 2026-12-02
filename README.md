@@ -34,3 +34,13 @@ Fixed-size screens shrink to fit the window.
 `.github/workflows/pages.yml` builds and deploys on every push. In the repository's
 **Settings → Pages**, set **Source** to **GitHub Actions** (once). The site is then at
 `https://<owner>.github.io/<repo>/`. The build uses a relative base, so any path works.
+
+## Offline archive
+
+```bash
+npm run build:offline
+```
+
+Writes `dist-offline/`: a folder that opens by double-clicking `index.html` (no server, no internet).
+Everything is bundled into one classic script because browsers refuse JavaScript modules on `file://` pages.
+Zip the folder to archive it.

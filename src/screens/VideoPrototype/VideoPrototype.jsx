@@ -2,10 +2,11 @@
 import React from 'react';
 import { DCLogic } from '../../lib/dc';
 import VideoPrototypeView from './VideoPrototype.view';
-import './VideoPrototype.css';
+import styles from './VideoPrototype.css?inline';
 
 export default class VideoPrototype extends DCLogic {
   static View = VideoPrototypeView;
+  static styles = styles;
   // Export autonome : résout images, polices et liens entre artboards quand le canvas est exporté en un seul fichier HTML.
   static {
     try {

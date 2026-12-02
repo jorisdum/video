@@ -2,7 +2,7 @@
 import React from 'react';
 import { DCLogic } from '../../lib/dc';
 import DeskShortView from './DeskShort.view';
-import './DeskShort.css';
+import styles from './DeskShort.css?inline';
 
 const P = (f) => DeskShort.dsBase() + 'assets/images/' + f;
 const PHOTOS = [
@@ -169,6 +169,7 @@ const mont = (srcs, fx) => {
 };
 export default class DeskShort extends DCLogic {
   static View = DeskShortView;
+  static styles = styles;
   // Export autonome : résout images, polices et liens entre artboards quand le canvas est exporté en un seul fichier HTML.
   static {
     try {

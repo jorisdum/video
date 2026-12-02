@@ -2,7 +2,7 @@
 import React from 'react';
 import { DCLogic } from '../../lib/dc';
 import PlaceVideoView from './PlaceVideo.view';
-import './PlaceVideo.css';
+import styles from './PlaceVideo.css?inline';
 
 const IMG = {
   glacier: 'media/b1e939d80df68ceb26630ec945c6888d.jpg',
@@ -94,6 +94,7 @@ const VIDEOS = [
 
 export default class PlaceVideo extends DCLogic {
   static View = PlaceVideoView;
+  static styles = styles;
   // Export autonome : résout images, polices et liens entre artboards quand le canvas est exporté en un seul fichier HTML.
   static {
     try {
