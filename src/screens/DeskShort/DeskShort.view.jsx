@@ -84,25 +84,6 @@ export default function DeskShortView(v) {
             Article augmenté
           </a>
           <a
-            href="PlaceVideo.dc.html"
-            aria-current="false"
-            style={{
-              height: '32px',
-              padding: '0 12px',
-              borderRadius: '9999px',
-              display: 'flex',
-              alignItems: 'center',
-              fontSize: '14px',
-              textDecoration: 'none',
-              fontFamily: 'var(--font-sans)',
-              background: 'transparent',
-              color: 'var(--content-base-enable)',
-              fontWeight: '500',
-            }}
-          >
-            Place de la vidéo
-          </a>
-          <a
             href="DeskShort.dc.html"
             aria-current="page"
             style={{
@@ -120,6 +101,38 @@ export default function DeskShortView(v) {
             }}
           >
             Miniature vidéo · Outil du desk
+          </a>
+          <p
+            style={{
+              margin: '14px 0 6px 12px',
+              fontSize: '11px',
+              lineHeight: '16px',
+              fontWeight: '600',
+              letterSpacing: '.06em',
+              textTransform: 'uppercase',
+              color: 'var(--content-secondary-enable)',
+            }}
+          >
+            Archives
+          </p>
+          <a
+            href="PlaceVideo.dc.html"
+            aria-current="false"
+            style={{
+              height: '32px',
+              padding: '0 12px',
+              borderRadius: '9999px',
+              display: 'flex',
+              alignItems: 'center',
+              fontSize: '14px',
+              textDecoration: 'none',
+              fontFamily: 'var(--font-sans)',
+              background: 'transparent',
+              color: 'var(--content-base-enable)',
+              fontWeight: '500',
+            }}
+          >
+            Place de la vidéo
           </a>
           <div
             style={{

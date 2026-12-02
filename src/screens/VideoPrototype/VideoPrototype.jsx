@@ -2962,7 +2962,7 @@ export default class VideoPrototype extends DCLogic {
       ],
     ].concat(
       (this.props.device || 'phone') === 'phone'
-        ? [['Push Android', 'pushA', () => this.go({ screen: 'push', pushOS: 'android', pushExp: false })]]
+        ? [['Push Android', 'pushA', () => this.go({ screen: 'push', pushOS: 'android', pushExp: true })]]
         : [],
     );
     const VSCR = ['reader', 'horiz', 'long', 'mosaic', 'catalog', 'videos'];
@@ -4836,9 +4836,14 @@ export default class VideoPrototype extends DCLogic {
           chev: exp ? 'ChevronUp' : 'ChevronDown',
           toggleLabel: exp ? 'Réduire' : 'Développer',
           gifCls: gif ? 'lt-kb' : '',
-          andBadge: gif ? 'Image animée' : 'Image fixe',
-          andHint:
-            'Android : pas de lecteur vidéo dans la notification. Grande image dépliable ; une image animée reste possible selon la version et le fabricant.',
+          andAnim: gif && !!(v.clipH || v.clipV),
+          andStill: !(gif && !!(v.clipH || v.clipV)),
+          andBadge: gif ? 'Aperçu animé · sans son' : 'Image fixe',
+          andDur: '1 min · sous-titrée',
+          andHint: gif
+            ? 'Android 12+ : la notification dépliée joue un aperçu animé muet, sous-titres incrustés dans la vidéo. Un tap ouvre directement le lecteur vertical, la vidéo démarre.'
+            : 'Android 11 et moins : grande image fixe + boutons d’action. Un tap ouvre directement le lecteur vertical.',
+          later: () => this.setState({ screen: 'home', active: 'une', pushExp: false }),
           down: () => {
             this.pushLP = false;
             clearTimeout(this.pushT);
@@ -4871,6 +4876,20 @@ export default class VideoPrototype extends DCLogic {
           },
         };
       })(),
+      onPushAnd: s.screen === 'push' && s.pushOS === 'android',
+      pushAndModes: [
+        ['gif', 'Animé (12+)'],
+        ['still', 'Fixe (≤ 11)'],
+      ].map(([k, l]) => ({
+        label: l,
+        on: (s.pushAnd || 'gif') === k ? 'true' : 'false',
+        go: () => this.setState({ pushAnd: k, pushExp: true }),
+        style:
+          'height: 32px; padding: 0 12px; border: 0; border-radius: 9999px; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 500; cursor: pointer; white-space: nowrap; ' +
+          ((s.pushAnd || 'gif') === k
+            ? 'background: var(--background-base-enable); color: var(--content-base-enable);'
+            : 'background: transparent; color: var(--content-secondary-enable);'),
+      })),
       onPushScr: s.screen === 'push',
       pushOSModes: [
         ['ios', 'iOS'],
@@ -4878,7 +4897,7 @@ export default class VideoPrototype extends DCLogic {
       ].map(([k, l]) => ({
         label: l,
         on: (s.pushOS || 'ios') === k ? 'true' : 'false',
-        go: () => this.setState({ pushOS: k, pushExp: false }),
+        go: () => this.setState({ pushOS: k, pushExp: k === 'android' }),
         style:
           'height: 32px; padding: 0 12px; border: 0; border-radius: 9999px; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 500; cursor: pointer; ' +
           ((s.pushOS || 'ios') === k
