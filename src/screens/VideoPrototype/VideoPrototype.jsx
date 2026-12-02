@@ -1632,10 +1632,12 @@ export default class VideoPrototype extends DCLogic {
           dur,
           lead: !!lead,
           kiev: k === 'fort' && vi === 0,
+          vi,
         };
       };
       const all = picks.map(mk);
       VB[k] = {
+        items,
         rest: items.filter((_, i) => idx.indexOf(i) < 0),
         videos: all.filter((v) => !v.lead),
         leads: all.filter((v) => v.lead),
@@ -1648,7 +1650,7 @@ export default class VideoPrototype extends DCLogic {
           VB.__all[v.key] = v;
         });
     });
-    this._d = { IMG, VIDEOS, LONGS, CAR, fmtT, PAGE, CATS, VB };
+    this._d = { IMG, VIDEOS, LONGS, CAR, fmtT, PAGE, CATS, VB, VPICK };
     return this._d;
   }
   state = {
@@ -1690,6 +1692,10 @@ export default class VideoPrototype extends DCLogic {
     this.fitRoot();
     window.addEventListener('resize', this.fitRoot);
     this.onKey = (e) => {
+      if (e.key === 'Escape' && this.state.fs) {
+        this.setState({ fs: false });
+        return;
+      }
       const sc = this.state.screen;
       if (sc !== 'reader' && sc !== 'horiz') return;
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
@@ -1703,8 +1709,75 @@ export default class VideoPrototype extends DCLogic {
       }
     };
     window.addEventListener('keydown', this.onKey);
+    this.avApply = () => {
+      const h = this.state.avHover;
+      document.querySelectorAll('[data-artvids] video[data-av]').forEach((x) => {
+        const k = x.getAttribute('data-av');
+        const on = h != null && String(h) === k;
+        const m = x.closest('[data-hvmedia]');
+        if (m) {
+          m.classList.toggle('lt-hvplay', on);
+          const snd = on && this.hvSnd === 'a' + k;
+          m.classList.toggle('lt-hvsnd', snd);
+          const pb = m.querySelector('[data-hvprog]');
+          if (pb) {
+            const op = on ? '1' : '0';
+            if (pb.style.opacity !== op) pb.style.opacity = op;
+            const fl = pb.querySelector('[data-fill]');
+            if (fl && x.duration && !pb.classList.contains('lt-scrubbing')) {
+              const w = ((x.currentTime / x.duration) * 100).toFixed(1) + '%';
+              if (fl.style.width !== w) fl.style.width = w;
+            }
+          }
+        }
+        x.muted = !(on && this.hvSnd === 'a' + k);
+        if (on && x.paused) {
+          const pr = x.play();
+          if (pr && pr.catch) pr.catch(() => {});
+        }
+        if (!on && !x.paused) x.pause();
+      });
+    };
+    this.onMosOver = (e) => {
+      {
+        const ac = e.target && e.target.closest ? e.target.closest('[data-artvids] [data-avi]') : null;
+        const ai = ac ? +ac.getAttribute('data-avi') : null;
+        if (ai !== (this.state.avHover == null ? null : this.state.avHover))
+          this.setState({ avHover: ai }, () => this.avApply());
+      }
+      {
+        const hc = e.target && e.target.closest ? e.target.closest('[data-home-vids] [role=link]') : null;
+        if (hc !== this.hvHover) {
+          this.hvHover = hc;
+          this.measureKiev();
+        }
+      }
+      const t = e.target && e.target.closest ? e.target.closest('[data-mostile]') : null;
+      if (t === this.mosHov) return;
+      if (this.mosHov) {
+        this.mosHov.classList.remove('lt-hov');
+        const ov = this.mosHov.querySelector('video[data-mosv]');
+        if (ov) ov.pause();
+      }
+      this.mosHov = t;
+      if (t) {
+        t.classList.add('lt-hov');
+        const v = t.querySelector('video[data-mosv]');
+        if (v) {
+          v.muted = true;
+          if (v.preload === 'none') v.preload = 'auto';
+          const pr = v.play();
+          if (pr && pr.catch) pr.catch(() => {});
+        }
+      }
+    };
+    window.addEventListener('mouseover', this.onMosOver, true);
     {
       const vOf = (z) => {
+        if (z.hasAttribute('data-dbar'))
+          return this.state.screen === 'reader'
+            ? document.querySelector('[data-rdr] video[data-short][data-on="1"]')
+            : document.querySelector('[data-hzroot] video[data-hz]');
         const m = z.closest('[data-hvmedia]');
         if (m) return m.querySelector('video');
         const sl = z.closest('[data-slide]');
@@ -1770,8 +1843,26 @@ export default class VideoPrototype extends DCLogic {
     }
     {
       const act = () => document.querySelector('[data-rdr] video[data-short][data-on="1"]');
+      const fmt = (t) => {
+        t = Math.max(0, Math.floor(t || 0));
+        return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+      };
       this.progT = setInterval(() => {
         const st = this.state;
+        if (st.screen === 'article' && this.avApply) this.avApply();
+        {
+          const bar = document.querySelector('[data-dbar] [data-fill]');
+          if (bar && !bar.closest('.lt-scrubbing')) {
+            const v = st.screen === 'reader' ? act() : document.querySelector('[data-hzroot] video[data-hz]');
+            if (v && v.duration) {
+              const w = ((v.currentTime / v.duration) * 100).toFixed(1) + '%';
+              if (bar.style.width !== w) bar.style.width = w;
+              const tt = document.querySelector('[data-dtime]');
+              const txt = fmt(v.currentTime) + ' / ' + fmt(v.duration);
+              if (tt && tt.textContent !== txt) tt.textContent = txt;
+            }
+          }
+        }
         if (st.screen !== 'reader') {
           if (st.x2) this.setState({ x2: false, x2Lock: false });
           return;
@@ -2196,7 +2287,7 @@ export default class VideoPrototype extends DCLogic {
     window.addEventListener('pointerdown', this.onPlayDown, true);
     this.onHvMute = (e) => {
       const b = e.target && e.target.closest ? e.target.closest('[data-hvmute]') : null;
-      if (!b) return;
+      if (!b || b.closest('[data-artvids]')) return;
       e.preventDefault();
       e.stopPropagation();
       if (e.stopImmediatePropagation) e.stopImmediatePropagation();
@@ -2207,6 +2298,20 @@ export default class VideoPrototype extends DCLogic {
       this.hvSnd = this.hvSnd === k ? null : k;
       this.measureKiev();
     };
+    this.onAvMute = (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-artvids] [data-hvmute]') : null;
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      const m = b.closest('[data-hvmedia]');
+      const v = m && m.querySelector('video[data-av]');
+      if (!v) return;
+      const k = 'a' + v.getAttribute('data-av');
+      this.hvSnd = this.hvSnd === k ? null : k;
+      this.avApply();
+    };
+    window.addEventListener('click', this.onAvMute, true);
     window.addEventListener('click', this.onHvMute, true);
     this.vidT = setInterval(() => {
       document.querySelectorAll('video[data-short]').forEach((v) => {
@@ -2536,7 +2641,11 @@ export default class VideoPrototype extends DCLogic {
           R = Math.min(sr.right, trr.right);
         const vw = Math.max(0, Math.min(ir.right, R) - Math.max(ir.left, L));
         const vh = Math.max(0, Math.min(ir.bottom, sr.bottom - 96 * k) - Math.max(ir.top, sr.top + 104 * k));
-        const r = Math.round(((vw * vh) / (ir.width * ir.height)) * 10) / 10;
+        let r = Math.round(((vw * vh) / (ir.width * ir.height)) * 10) / 10;
+        if (VideoPrototype.DEV === 'desktop') {
+          if (this.hvHover !== cell) return;
+          r = 5;
+        }
         if (r < 0.3) return;
         ov['v' + i] = {
           x: Math.round((ir.left - fr.left) / k),
@@ -2668,8 +2777,19 @@ export default class VideoPrototype extends DCLogic {
       closing: false,
       readerFrom: this.state.screen === 'reader' ? this.state.readerFrom : this.state.screen,
     });
+    if (VideoPrototype.DEV === 'desktop' && fromCat) {
+      const { CATS } = this.d();
+      const cat = CATS.find((c) => c.id === (this.state.cat || 'latest')) || CATS[0];
+      const it = cat.items[idx];
+      if (it && !it.clipV && it.clipH) this.setState({ screen: 'horiz', hzIn: false, hzCtrl: false, hzDir: null });
+    }
   }
   openVideoPage() {
+    if (VideoPrototype.DEV === 'desktop') {
+      this.setState({ cat: 'latest' });
+      this.state.cat = 'latest';
+      return this.openMosaic();
+    }
     this.setState({ cat: 'latest' });
     this.state.cat = 'latest';
     this.openReader(0, true, 'page');
@@ -2751,7 +2871,7 @@ export default class VideoPrototype extends DCLogic {
     if (this.state.screen === 'horiz' && this.state.readerFrom === 'article')
       return this.go({ screen: 'article', artIn: false, closing: false, hzIn: false });
     if (this.state.screen !== 'reader' || this.state.closing)
-      return this.go({ screen: 'home', active: 'une', closing: false });
+      return this.go({ screen: this.state.readerFrom === 'mosaic' ? 'mosaic' : 'home', active: 'une', closing: false });
     this.setState({ closing: true });
     clearTimeout(this.closeT);
     const back =
@@ -2797,7 +2917,7 @@ export default class VideoPrototype extends DCLogic {
             ? [this.d().VIDEOS[this.state.lead]]
             : [];
       const it = L0.concat(cat.items)[k];
-      const toShort = this.state.screen === 'horiz' && it && !!it.clipV;
+      const toShort = VideoPrototype.DEV !== 'desktop' && this.state.screen === 'horiz' && it && !!it.clipV;
       this.setState(
         Object.assign(
           { hzDir: d > 0 ? 'up' : 'dn', idx: k, adShow: null },
@@ -2821,7 +2941,7 @@ export default class VideoPrototype extends DCLogic {
     const fw = isDesk ? 1440 : isTab ? (land ? 1180 : 820) : land ? 852 : 393;
     const fh = isDesk ? 860 : isTab ? (land ? 820 : 1180) : land ? 393 : 852;
     const rdWide = isDesk || (isTab && land);
-    const colW = Math.round((fh * 9) / 16);
+    const colW = isDesk ? Math.round(((s.fs ? fh + 40 : 540) * 9) / 16) : Math.round((fh * 9) / 16);
     const hzLand = s.landscape || isDesk;
     const navShown = s.screen === 'catalog';
     const stopAnd = (fn) => (e) => {
@@ -2832,10 +2952,30 @@ export default class VideoPrototype extends DCLogic {
     const menuDefs = [
       ['Home', 'home', () => this.go({ screen: 'home', active: 'une' })],
       ['Vidéo', 'video', () => this.openVideoPage()],
-      ['Push', 'push', () => this.go({ screen: 'push' })],
-    ];
+      [
+        'Push',
+        'push',
+        () =>
+          VideoPrototype.DEV === 'desktop'
+            ? this.go({ screen: 'home', deskPush: Date.now(), searching: false })
+            : this.go({ screen: 'push', pushOS: 'ios', pushExp: false }),
+      ],
+    ].concat(
+      VideoPrototype.DEV === 'phone'
+        ? [['Push Android', 'pushA', () => this.go({ screen: 'push', pushOS: 'android', pushExp: false })]]
+        : [],
+    );
     const VSCR = ['reader', 'horiz', 'long', 'mosaic', 'catalog', 'videos'];
-    const cur = s.screen === 'revue' ? 'home' : VSCR.indexOf(s.screen) >= 0 ? 'video' : s.screen;
+    const cur =
+      VideoPrototype.DEV === 'desktop' && s.deskPush && s.screen === 'home'
+        ? 'push'
+        : s.screen === 'revue'
+          ? 'home'
+          : VSCR.indexOf(s.screen) >= 0
+            ? 'video'
+            : s.screen === 'push' && s.pushOS === 'android'
+              ? 'pushA'
+              : s.screen;
     this.menuFns = {};
     menuDefs.forEach(([l, k, fn]) => {
       this.menuFns[k] = fn;
@@ -3012,6 +3152,7 @@ export default class VideoPrototype extends DCLogic {
         weight: on ? '600' : '400',
         col: on ? 'var(--content-base-enable)' : 'var(--content-secondary-enable)',
         mark: on ? 'var(--background-primary-enable)' : 'transparent',
+        bgD: on ? 'color-mix(in srgb, var(--content-static-light) 10%, transparent)' : 'transparent',
       };
     });
 
@@ -3102,13 +3243,319 @@ export default class VideoPrototype extends DCLogic {
       };
     });
 
+    let avAll = [];
     return {
       menu,
       protoMenu,
       fw,
       fh,
       yes: true,
-      showIsland: !land && !wide,
+      artRub: 'Monde',
+      artAudio: '4:12',
+      artNext: (() => {
+        if (!isDesk) return [];
+        const { VB } = this.d();
+        const pick = [
+          ['suisse', 1],
+          ['economie', 3],
+          ['monde', 4],
+          ['sciences', 0],
+          ['culture', 3],
+          ['sport', 2],
+        ];
+        return pick.map(([k, i]) => {
+          const it = VB[k].items[i];
+          return {
+            title: it.title,
+            img: it.img,
+            meta: (it.readTime || '4') + ' min. de lecture',
+            read: () =>
+              this.openArticle({
+                title: it.title,
+                img: it.img,
+                dur: '0:20',
+                shots: [it.img, it.img, it.img],
+                fx: 'lt-fx-none',
+              }),
+          };
+        });
+      })(),
+      avVids: (avAll = CATS[0].items.map((v, i) => {
+        const on = (s.screen === 'article' || s.screen === 'mosaic') && s.avHover === i;
+        return {
+          i: String(i),
+          title: v.title,
+          dur: v.dur,
+          rub: v.tag2 || v.rub,
+          aria: 'Regarder la vidéo : ' + v.title,
+          poster: v.img || v.himg,
+          hasClip: !!(v.clipV || v.clipH),
+          clip: v.clipV || v.clipH || '',
+          smallDur: false,
+          bigPlay: !on,
+          subOn: on,
+          showTitle: !on,
+          sub: v.subs && v.subs.length ? v.subs[(s.tick + i) % v.subs.length] : '',
+          open: () => {
+            this.setState({ cat: 'latest', avHover: null });
+            this.openReader(i, false, 'page');
+          },
+        };
+      })),
+      mosDays: (() => {
+        if (!isDesk) return [];
+        const now = new Date();
+        const J = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+        const MO = [
+          'janvier',
+          'février',
+          'mars',
+          'avril',
+          'mai',
+          'juin',
+          'juillet',
+          'août',
+          'septembre',
+          'octobre',
+          'novembre',
+          'décembre',
+        ];
+        const out = [];
+        const by = {};
+        CATS[0].items.forEach((v, i) => {
+          const d = new Date(now.getTime() - (v.ageMin || 0) * 60000);
+          const key = d.toDateString();
+          if (!by[key]) {
+            by[key] = { label: J[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()], items: [] };
+            out.push(by[key]);
+          }
+          by[key].items.push(i);
+        });
+        return out.map((g) => ({
+          label: g.label,
+          count: g.items.length + (g.items.length > 1 ? ' vidéos' : ' vidéo'),
+          items: g.items.map((i) => avAll[i]),
+        }));
+      })(),
+      artAlso: (() => {
+        if (!isDesk) return [];
+        const { VB } = this.d();
+        const pick = [
+          ['economie', 0],
+          ['monde', 2],
+          ['suisse', 3],
+          ['sciences', 4],
+          ['culture', 4],
+          ['sport', 3],
+        ];
+        return pick.map(([k, i]) => {
+          const it = VB[k].items[i];
+          return {
+            title: it.title,
+            img: it.img,
+            meta: (it.readTime || '4') + ' min. de lecture',
+            read: () =>
+              this.openArticle({
+                title: it.title,
+                img: it.img,
+                dur: '0:20',
+                shots: [it.img, it.img, it.img],
+                fx: 'lt-fx-none',
+              }),
+          };
+        });
+      })(),
+      deskHome: isDesk,
+      tabHome: isTab,
+      notTabHome: !isTab,
+      notDeskHome: !isDesk,
+      notDesk: !isDesk,
+      no: false,
+      artPadTop: isDesk ? 32 : 50,
+      artPageBg: isDesk ? 'var(--background-page-base)' : 'transparent',
+      artMax: isDesk ? '1040px' : 'none',
+      artHeadMax: isDesk ? '1040px' : 'none',
+      artPubM: isDesk ? '4px 0 24px' : '4px -20px 24px',
+      artTxtMax: isDesk ? '820px' : 'none',
+      artWrapPad: isDesk ? '0 0 64px' : '0',
+      artCol: isDesk ? '720px' : 'none',
+      artInPad: isDesk ? '0' : '20px 20px 0',
+      artFigM: isDesk ? '12px 0 4px' : '4px -20px 0',
+      artBodyPad: isDesk ? '24px 0 0' : '16px 20px 0',
+      artBodyFs: isDesk ? 'var(--text-lg-font-size)' : 'var(--text-md-font-size)',
+      dh: (() => {
+        if (!isDesk && !isTab) return {};
+        const { VB, VPICK: VPICK_ } = this.d();
+        const A = (f) => VideoPrototype.dsBase() + 'assets/images/' + f;
+        const VI = {};
+        Object.keys(VB).forEach((k) => {
+          if (k === '__all') return;
+          (VB[k].videos || []).concat(VB[k].leads || []).forEach((v) => {
+            VI[k + ':' + v.vi] = v;
+          });
+        });
+        const T = (k, i, o) => {
+          o = o || {};
+          const it = VB[k] && VB[k].items[i];
+          if (!it) return null;
+          const v = VI[k + ':' + i];
+          const isVid = !!v && o.vid !== false && o.text !== true;
+          const chapo = o.chapo === false ? '' : it.lead || '';
+          return {
+            key: v ? v.key : '',
+            isVid,
+            isImg: !isVid && o.text !== true,
+            s1: v ? v.s1 : '',
+            s2: v ? v.s2 : '',
+            s3: v ? v.s3 : '',
+            fx: v ? v.fx : '',
+            img: it.img,
+            ar: o.ar || '3 / 2',
+            title: it.title,
+            live: !!it.live,
+            hasChapo: !!chapo && !!o.chapoOn,
+            chapo,
+            fs: o.fs || 'var(--text-lg-font-size)',
+            meta: (isVid ? 'Vidéo · ' + v.dur + ' · ' : '') + (it.readTime || '4') + ' min. de lecture',
+            read: (e) => {
+              if (e && e.target && e.target.closest && e.target.closest('button')) return;
+              if (v && v.kiev) this.openArticle();
+              else
+                this.openArticle({
+                  title: it.title,
+                  img: it.img,
+                  dur: v ? v.dur : '0:20',
+                  shots: v ? [v.s1, v.s2, v.s3] : [it.img, it.img, it.img],
+                  fx: v ? v.fx : 'lt-fx-none',
+                });
+            },
+          };
+        };
+        const L = (arr) => arr.filter(Boolean);
+        const sec = (name, k, big, cols, wide, extra) =>
+          Object.assign(
+            {
+              name,
+              wide: !!wide,
+              half: !wide,
+              big: L([T(k, big, { ar: wide ? '16 / 9' : '3 / 2', fs: 'var(--text-2xl-font-size)', chapoOn: true })]),
+              side: wide ? L(cols.map((i) => T(k, i, { ar: '3 / 2' }))) : [],
+              cols: wide
+                ? []
+                : [
+                    L([T(k, cols[0]), T(k, cols[2], { text: true })]),
+                    L([T(k, cols[1]), T(k, cols[3], { text: true })]),
+                  ].map((items) => ({ items })),
+              afterPlusLus: false,
+              afterChap: false,
+            },
+            extra || {},
+          );
+        const PL = [
+          'fort:3',
+          'suisse:1',
+          'economie:1',
+          'monde:3',
+          'sciences:3',
+          'suisse:2',
+          'economie:3',
+          'culture:1',
+        ].map((x, n) => {
+          const [k, i] = x.split(':');
+          const it = VB[k].items[+i];
+          return {
+            n: String(n + 1),
+            title: it.title,
+            read: () =>
+              this.openArticle({
+                title: it.title,
+                img: it.img,
+                dur: '0:20',
+                shots: [it.img, it.img, it.img],
+                fx: 'lt-fx-none',
+              }),
+          };
+        });
+        const TS = (k) => {
+          const vp = VPICK_[k] || [];
+          const lead = k === 'dossier' ? [0] : vp.find((p) => p[2]) || vp[0];
+          const sm = k === 'dossier' ? [2, 1] : vp.filter((p) => p !== lead).map((p) => p[0]);
+          const items = VB[k].items;
+          const used = [lead[0]].concat(sm);
+          while (sm.length < 2) {
+            const j = items.findIndex((_, x) => used.indexOf(x) < 0);
+            if (j < 0) break;
+            sm.push(j);
+            used.push(j);
+          }
+          const more = items
+            .map((_, x) => x)
+            .filter((x) => used.indexOf(x) < 0)
+            .slice(0, 3);
+          return [
+            {
+              big: L([T(k, lead[0], { ar: '16 / 9', fs: 'var(--text-2xl-font-size)', chapoOn: true })]),
+              side: L(sm.slice(0, 2).map((i) => T(k, i, { ar: '16 / 9', fs: 'var(--text-md-font-size)' }))),
+              more: L(more.map((i) => T(k, i, { text: true, fs: 'var(--text-md-font-size)' }))),
+              hasMore: more.length > 0,
+            },
+          ];
+        };
+        if (isTab) {
+          const o = { t_fort: L([1, 2, 3, 4].map((i) => T('fort', i, { vid: false }))) };
+          ['dossier', 'monde', 'suisse', 'economie', 'sciences', 'culture', 'sport'].forEach((k) => {
+            o['t_' + k] = TS(k);
+          });
+          return o;
+        }
+        return {
+          left: L([
+            T('fort', 1, { text: true, fs: 'var(--text-lg-font-size)' }),
+            T('fort', 3, { text: true }),
+            T('fort', 4, { text: true }),
+            T('suisse', 4, { text: true }),
+          ]),
+          lead: L([T('fort', 0, { ar: '16 / 9', fs: 'var(--text-3xl-font-size)', chapoOn: true })]),
+          related: L([
+            T('dossier', 0, { text: true, fs: 'var(--text-md-font-size)' }),
+            T('dossier', 1, { text: true, fs: 'var(--text-md-font-size)' }),
+          ]),
+          grid: L([
+            T('economie', 2, { fs: 'var(--text-md-font-size)' }),
+            T('monde', 3, { fs: 'var(--text-md-font-size)' }),
+            T('culture', 0, { fs: 'var(--text-md-font-size)' }),
+            T('suisse', 2, { fs: 'var(--text-md-font-size)' }),
+          ]),
+          choix: L([
+            T('suisse', 4, { fs: 'var(--text-md-font-size)' }),
+            T('economie', 1, { fs: 'var(--text-md-font-size)' }),
+            T('monde', 1, { fs: 'var(--text-md-font-size)' }),
+            T('sciences', 3, { fs: 'var(--text-md-font-size)' }),
+          ]),
+          secs: [
+            sec('Guerre en Ukraine', 'dossier', 2, [1, 0], true, { afterPlusLus: true }),
+            sec('Monde', 'monde', 0, [2, 4, 1, 3], false, { afterChap: true }),
+            sec('Suisse', 'suisse', 0, [3, 1, 2, 4]),
+            sec('Économie', 'economie', 0, [2, 4, 1, 3]),
+            sec('Sciences', 'sciences', 1, [4, 2, 0, 3]),
+            sec('Culture', 'culture', 0, [2, 4, 1, 3]),
+            sec('Sport', 'sport', 1, [0, 4, 2, 3]),
+          ],
+          plus: PL,
+        };
+      })(),
+      showIsland: !land && !wide && !(s.screen === 'push' && s.pushOS === 'android'),
+      andLock: s.screen === 'push' && s.pushOS === 'android',
+      iosLock: !(s.screen === 'push' && s.pushOS === 'android'),
+      dpOn: isDesk && !!s.deskPush && s.screen === 'home',
+      dpClose: () => this.setState({ deskPush: null }),
+      openVideoPageFn: () => this.openVideoPage(),
+      tabSelect: (i) => {
+        if (i === 13) this.openVideoPage();
+        else if (i === 0) this.go({ screen: 'home', active: 'une', fs: false });
+      },
+      goHomeDesk: () => this.go({ screen: 'home', active: 'une', fs: false, deskPush: null }),
+      deskTab: ['mosaic', 'reader', 'horiz', 'long', 'videos', 'catalog'].indexOf(s.screen) >= 0 ? 13 : 0,
       isDeskDev: isDesk,
       devCls: isDesk ? 'lt-wide lt-desk' : isTab ? 'lt-wide lt-tab' : 'lt-phonedev',
       rootW: isDesk ? 2240 : isTab ? 1960 : 1180,
@@ -3117,7 +3564,28 @@ export default class VideoPrototype extends DCLogic {
       frameR: isDesk ? 12 : isTab ? 40 : 56,
       innerR: isDesk ? '0 0 12px 12px' : isTab ? '26px' : '46px',
       touchCls: isDesk ? '' : 'lt-touch',
-      chromeTop: isDesk ? 16 : isTab ? 28 : 52,
+      fsCls: '',
+      fsStr: isDesk && s.fs && ['reader', 'horiz', 'long'].indexOf(s.screen) >= 0 ? '1' : '0',
+      fsOn: isDesk && !!s.fs && ['reader', 'horiz', 'long'].indexOf(s.screen) >= 0,
+      longSide: isDesk && !s.fs,
+      longOv: isDesk && !s.fs ? 'auto' : 'hidden',
+      longBg: isDesk && !s.fs ? 'var(--background-static-dark)' : 'transparent',
+      hzArrows: false,
+      dplOn: isDesk && !s.fs && (s.screen === 'reader' || s.screen === 'horiz'),
+      dplFs: s.screen === 'horiz',
+      dp: (() => {
+        const v = LIST[s.idx] || LIST[0] || {};
+        const im = VideoPrototype.fixSrc(v.himg || v.thumb || v.img) || v.himg || v.thumb || v.img;
+        return {
+          title: v.title || '',
+          rub: v.tag2 || v.rub || 'Vidéo',
+          dur: v.dur || '',
+          readArt: () =>
+            this.openArticle({ title: v.title, img: im, dur: v.dur, shots: [im, im, im], fx: 'lt-fx-none' }),
+        };
+      })(),
+      toggleFs: () => this.setState({ fs: !s.fs, sheet: false }),
+      chromeTop: isDesk ? 40 : isTab ? 28 : 52,
       swipeHint: isDesk ? 'Flèches ↑ ↓ ou molette pour changer de vidéo' : 'Glissez vers le haut',
       rotateHint: isTab
         ? 'Tournez la tablette pour regarder en plein écran.'
@@ -3126,6 +3594,7 @@ export default class VideoPrototype extends DCLogic {
       goPrev: () => this.step(-1),
       goNext: () => this.step(1),
       arrowsR: 'calc(50% - ' + (colW / 2 + 76) + 'px)',
+      tlBtnR: 'calc(50% + ' + (colW / 2 + 24) + 'px)',
       devLinks: [
         ['phone', 'iPhone · app', 'Main.dc.html'],
         ['tablet', 'iPad · app', 'Tablet.dc.html'],
@@ -3441,6 +3910,13 @@ export default class VideoPrototype extends DCLogic {
               rub,
               title,
               text,
+              cur: i === ri ? 'true' : 'false',
+              op: i === ri ? '1' : '.7',
+              ring: i === ri ? 'var(--content-static-light)' : 'transparent',
+              go: () => {
+                this.setState({ revI: i });
+                this.revSchedule();
+              },
               read: () => {
                 clearTimeout(this.revT);
                 if (!art) this.openArticle();
@@ -3478,9 +3954,9 @@ export default class VideoPrototype extends DCLogic {
           })),
         };
       })(),
-      hzBtnB: s.hzCtrl ? 64 : 16,
-      ctrlOp: s.hzCtrl ? 1 : 0,
-      ctrlPe: s.hzCtrl ? 'auto' : 'none',
+      hzBtnB: s.hzCtrl || isDesk ? 64 : 16,
+      ctrlOp: s.hzCtrl || isDesk ? 1 : 0,
+      ctrlPe: s.hzCtrl || isDesk ? 'auto' : 'none',
       hz,
       backToShort: () => this.setState({ screen: 'reader', rBack: true, adShow: null }),
       ad: (() => {
@@ -3623,6 +4099,10 @@ export default class VideoPrototype extends DCLogic {
         hasClip: !!(v.clipV || v.clipH),
         clip: v.clipV || v.clipH || '',
         showDur: !(s.ov && s.ov.act === 'v' + i),
+        smallDur: !isDesk && !(s.ov && s.ov.act === 'v' + i),
+        showTitle: !(isDesk && s.ov && s.ov.act === 'v' + i),
+        subOn: !!(s.ov && s.ov.act === 'v' + i),
+        bigPlay: isDesk && !(s.ov && s.ov.act === 'v' + i),
         sub: v.subs && v.subs.length ? v.subs[(s.tick + i) % v.subs.length] : '',
       })),
       railDown: (e) => {
@@ -3939,6 +4419,8 @@ export default class VideoPrototype extends DCLogic {
       })),
       pillX: 6 + s.iosTab * 95,
       pillW: 95,
+      pillL: 'calc(6px + ' + s.iosTab + ' * (100% - 12px) / 3)',
+      pillWc: 'calc((100% - 12px) / 3)',
       searching: s.searching,
       notSearching: !s.searching,
       startSearch: () => this.setState({ searching: true }),
@@ -4066,7 +4548,7 @@ export default class VideoPrototype extends DCLogic {
         if (e && e.stopPropagation) e.stopPropagation();
       },
       isMosaic: s.screen === 'mosaic' || ((s.screen === 'reader' || s.screen === 'horiz') && s.readerFrom === 'mosaic'),
-      mosAnim: s.screen === 'mosaic' && s.mosIn ? 'lt-push-in' : '',
+      mosAnim: s.screen === 'mosaic' && s.mosIn && !isDesk ? 'lt-push-in' : '',
       openMosaicArchive: () => this.openMosaic(),
       mosArchStyle:
         'height: 32px; padding: 0 12px; border: 0; border-radius: 9999px; display: flex; align-items: center; font-size: var(--text-sm-font-size); text-align: left; cursor: pointer; font-family: var(--font-sans); ' +
@@ -4124,6 +4606,8 @@ export default class VideoPrototype extends DCLogic {
             dis: ok ? 'false' : 'true',
             bg: on ? 'var(--background-base-enable)' : 'transparent',
             fg: on ? 'var(--content-base-enable)' : 'var(--content-secondary-enable)',
+            dbg: on ? 'var(--content-static-light)' : 'transparent',
+            dfg: on ? 'var(--background-static-dark-raised)' : 'var(--content-static-light)',
             op: ok ? '1' : '0.38',
             cur: ok ? 'pointer' : 'default',
             go: () => {
@@ -4175,10 +4659,19 @@ export default class VideoPrototype extends DCLogic {
           },
         };
       }),
+      mosShowSub: isDesk,
+      mosCols: isDesk ? 'repeat(4, minmax(0, 1fr))' : '1fr 1fr',
+      mosGap: isDesk ? '20px 16px' : '8px',
+      mosMax: isDesk ? '1040px' : 'none',
+      mosTheme: isDesk ? 'light' : 'dark',
+      mosBg: isDesk ? 'var(--background-page-base)' : 'var(--background-static-dark-raised)',
       mosTiles: (CATS.find((c) => c.id === s.cat) || CATS[0]).items.map((v, i) => ({
         img: v.vimg || VideoPrototype.fixSrc(v.img) || v.img,
         title: v.title,
         dur: v.dur || '',
+        hasClip: !!(v.clipV || v.clipH),
+        clip: v.clipV || v.clipH || '',
+        meta: [v.tag2 || v.rub, v.ago].filter(Boolean).join(' · '),
         kb: i === 0 ? 'lt-kb' : '',
         aria: 'Regarder : ' + v.title,
         open: () => {
@@ -4314,6 +4807,84 @@ export default class VideoPrototype extends DCLogic {
       },
       catalog,
       openPush: () => this.openReader(3, false),
+      pu: (() => {
+        const it = CATS[0].items;
+        const pi = Math.max(
+          0,
+          it.findIndex((x) => x.key === 'india'),
+        );
+        const v = it[pi] || it[0];
+        const os = s.pushOS || 'ios';
+        const exp = !!s.pushExp;
+        const gif = (s.pushAnd || 'gif') === 'gif';
+        const watch = () => {
+          clearTimeout(this.pushT);
+          this.setState({ pushExp: false, deskPush: null, cat: 'latest' });
+          this.openReader(pi, false, 'page');
+        };
+        return {
+          title: 'Vidéo · ' + (v.tag2 || 'Actualité'),
+          body: v.title + '. En 1 minute, sous-titrée.',
+          still: v.himg || v.thumb || v.img,
+          clip: v.clipH || v.clipV || '',
+          sub: v.subs && v.subs.length ? v.subs[s.tick % v.subs.length] : '',
+          iosCol: os === 'ios' && !exp,
+          iosExp: os === 'ios' && exp,
+          android: os === 'android',
+          andCol: !exp,
+          andExp: exp,
+          chev: exp ? 'ChevronUp' : 'ChevronDown',
+          toggleLabel: exp ? 'Réduire' : 'Développer',
+          gifCls: gif ? 'lt-kb' : '',
+          andBadge: gif ? 'Image animée' : 'Image fixe',
+          andHint:
+            'Android : pas de lecteur vidéo dans la notification. Grande image dépliable ; une image animée reste possible selon la version et le fabricant.',
+          down: () => {
+            this.pushLP = false;
+            clearTimeout(this.pushT);
+            this.pushT = setTimeout(() => {
+              this.pushLP = true;
+              this.setState({ pushExp: true });
+            }, 450);
+          },
+          up: () => {
+            clearTimeout(this.pushT);
+            if (this.pushLP) {
+              this.pushLP = false;
+              return;
+            }
+            watch();
+          },
+          cancel: () => clearTimeout(this.pushT),
+          close: () => this.setState({ pushExp: false }),
+          toggle: () => this.setState({ pushExp: !exp }),
+          watch,
+          read: () => {
+            this.setState({ pushExp: false, deskPush: null });
+            this.openArticle({
+              title: v.title,
+              img: v.himg || v.img,
+              dur: v.dur,
+              shots: [v.himg || v.img, v.himg || v.img, v.himg || v.img],
+              fx: 'lt-fx-none',
+            });
+          },
+        };
+      })(),
+      onPushScr: s.screen === 'push',
+      pushOSModes: [
+        ['ios', 'iOS'],
+        ['android', 'Android'],
+      ].map(([k, l]) => ({
+        label: l,
+        on: (s.pushOS || 'ios') === k ? 'true' : 'false',
+        go: () => this.setState({ pushOS: k, pushExp: false }),
+        style:
+          'height: 32px; padding: 0 12px; border: 0; border-radius: 9999px; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 500; cursor: pointer; ' +
+          ((s.pushOS || 'ios') === k
+            ? 'background: var(--background-base-enable); color: var(--content-base-enable);'
+            : 'background: transparent; color: var(--content-secondary-enable);'),
+      })),
       showNav: navShown,
       navTheme: s.screen === 'reader' ? 'dark' : 'light',
       tabs,

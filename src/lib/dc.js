@@ -7,7 +7,8 @@ import React from 'react';
 export class DCLogic extends React.Component {
   render() {
     const View = this.constructor.View;
-    return View(this.renderVals ? this.renderVals() : {});
+    // `$props` lets the markup read the component's props (e.g. the device) directly.
+    return View({ ...(this.renderVals ? this.renderVals() : {}), $props: this.props });
   }
 }
 

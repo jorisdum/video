@@ -4,6 +4,8 @@ import { Fragment } from 'react';
 import { DS } from '../../design-system/ds';
 import { css, hostStyle, s, t } from '../../lib/dc';
 
+const DEVICE_FRAME_CLASS = { tablet: 'lt-wide lt-tab', desktop: 'lt-wide lt-desk' };
+
 export default function VideoPrototypeView(v) {
   return (
     <>
@@ -11,7 +13,6 @@ export default function VideoPrototypeView(v) {
         data-ltroot="1"
         data-w={v.rootW}
         data-h={v.rootH}
-        className={v.devCls}
         style={{
           '--lt-colw': `${s(v.colWpx)}`,
           width: `${s(v.rootW)}px`,
@@ -164,6 +165,8 @@ export default function VideoPrototypeView(v) {
           </button>
         </nav>
         <div
+          className={DEVICE_FRAME_CLASS[v.$props?.device] || "lt-phonedev"}
+          data-fs={v.fsStr}
           style={{ position: 'relative', flex: '1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
           <div
@@ -292,6 +295,60 @@ export default function VideoPrototypeView(v) {
                 </div>
               </>
             ) : null}
+            {v.onPushScr ? (
+              <>
+                <div
+                  role="radiogroup"
+                  aria-label="Système de la notification"
+                  style={{
+                    marginTop: '14px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-end',
+                    gap: '6px',
+                    maxWidth: '230px',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 'var(--text-xs-font-size)',
+                      lineHeight: 'var(--text-xs-line-height)',
+                      fontWeight: '600',
+                      color: 'var(--content-base-enable)',
+                    }}
+                  >
+                    Système
+                  </span>
+                  <div
+                    style={{
+                      display: 'flex',
+                      gap: '4px',
+                      padding: '4px',
+                      borderRadius: '9999px',
+                      background: 'var(--background-secondary-enable)',
+                    }}
+                  >
+                    {(v.pushOSModes || []).map((po4, i4) => (
+                      <Fragment key={i4}>
+                        <button role="radio" onClick={po4?.go} aria-checked={po4?.on} style={css(po4?.style)}>
+                          {t(po4?.label)}
+                        </button>
+                      </Fragment>
+                    ))}
+                  </div>
+                  <span
+                    style={{
+                      fontSize: 'var(--text-xs-font-size)',
+                      lineHeight: 'var(--text-xs-line-height)',
+                      color: 'var(--content-secondary-enable)',
+                      textAlign: 'right',
+                    }}
+                  >
+                    iOS : appui long sur la notification pour lancer la vidéo. Android : chevron pour déplier.
+                  </span>
+                </div>
+              </>
+            ) : null}
             {v.onFmt ? (
               <>
                 <div
@@ -324,13 +381,13 @@ export default function VideoPrototypeView(v) {
                       background: 'var(--background-secondary-enable)',
                     }}
                   >
-                    {(v.fmtModes || []).map((fm4, i4) => (
-                      <Fragment key={i4}>
+                    {(v.fmtModes || []).map((fm5, i5) => (
+                      <Fragment key={i5}>
                         <button
                           role="radio"
-                          aria-checked={fm4?.on}
-                          aria-disabled={fm4?.dis}
-                          onClick={fm4?.go}
+                          aria-checked={fm5?.on}
+                          aria-disabled={fm5?.dis}
+                          onClick={fm5?.go}
                           style={{
                             height: '32px',
                             padding: '0 12px',
@@ -339,13 +396,13 @@ export default function VideoPrototypeView(v) {
                             fontFamily: 'var(--font-sans)',
                             fontSize: 'var(--text-sm-font-size)',
                             fontWeight: '500',
-                            cursor: `${s(fm4?.cur)}`,
-                            opacity: `${s(fm4?.op)}`,
-                            background: `${s(fm4?.bg)}`,
-                            color: `${s(fm4?.fg)}`,
+                            cursor: `${s(fm5?.cur)}`,
+                            opacity: `${s(fm5?.op)}`,
+                            background: `${s(fm5?.bg)}`,
+                            color: `${s(fm5?.fg)}`,
                           }}
                         >
-                          {t(fm4?.label)}
+                          {t(fm5?.label)}
                         </button>
                       </Fragment>
                     ))}
@@ -456,9 +513,715 @@ export default function VideoPrototypeView(v) {
                   />
                 </>
               ) : null}
+              {v.isDeskDev ? (
+                <>
+                  <header
+                    className="lt-deskhdr"
+                    style={{
+                      flex: 'none',
+                      position: 'relative',
+                      zIndex: '60',
+                      background: 'var(--background-base-enable)',
+                      borderBottom: '1px solid var(--border-secondary-enable)',
+                      fontFamily: 'var(--font-sans)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: '64px',
+                        display: 'grid',
+                        gridTemplateColumns: '1fr auto 1fr',
+                        alignItems: 'center',
+                        maxWidth: '1040px',
+                        margin: '0 auto',
+                        padding: '0 0',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          color: 'var(--content-base-enable)',
+                        }}
+                      >
+                        <button
+                          aria-label="Menu"
+                          style={{
+                            height: '40px',
+                            padding: '0 10px',
+                            border: '0',
+                            background: 'transparent',
+                            color: 'inherit',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            fontFamily: 'var(--font-sans)',
+                            fontSize: 'var(--text-sm-font-size)',
+                            fontWeight: '500',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <DS.Glyph name="Menu" size="20" />
+                          Menu
+                        </button>
+                        <button
+                          aria-label="Rechercher"
+                          style={{
+                            width: '40px',
+                            height: '40px',
+                            border: '0',
+                            background: 'transparent',
+                            color: 'inherit',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <DS.Glyph name="Search" size="20" />
+                        </button>
+                      </div>
+                      <button
+                        onClick={v.goHomeDesk}
+                        aria-label="Le Temps, accueil"
+                        style={{ border: '0', padding: '0', background: 'transparent', cursor: 'pointer' }}
+                      >
+                        <img
+                          src="media/daa83a36bd4b2e064404085c2a28ae9b.svg"
+                          alt="Le Temps"
+                          style={{ width: '170px', height: '26px', objectFit: 'contain', display: 'block' }}
+                        />
+                      </button>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
+                        <button
+                          aria-label="Se connecter"
+                          style={{
+                            height: '40px',
+                            padding: '0 10px',
+                            border: '0',
+                            background: 'transparent',
+                            color: 'var(--content-base-enable)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            fontFamily: 'var(--font-sans)',
+                            fontSize: 'var(--text-sm-font-size)',
+                            fontWeight: '500',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <DS.Glyph name="User" size="20" />
+                          Se connecter
+                        </button>
+                        <DS.Button variant="premium" size="sm">
+                          S’abonner
+                        </DS.Button>
+                      </div>
+                    </div>
+                    <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
+                      <DS.Tabs selected={v.deskTab} onSelect={v.tabSelect} />
+                    </div>
+                  </header>
+                </>
+              ) : null}
+              {v.fsOn ? (
+                <>
+                  <button
+                    onClick={v.toggleFs}
+                    className="lt-fsx"
+                    aria-label="Quitter le plein écran (Échap)"
+                    style={{
+                      position: 'absolute',
+                      zIndex: '99',
+                      top: '16px',
+                      right: '16px',
+                      height: '40px',
+                      padding: '0 14px 0 10px',
+                      border: '0',
+                      borderRadius: '9999px',
+                      background: 'var(--background-scrim)',
+                      color: 'var(--content-static-light)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontFamily: 'var(--font-sans)',
+                      fontSize: 'var(--text-sm-font-size)',
+                      fontWeight: '500',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <DS.Glyph name="Reduce" size="20" />
+                    Échap pour quitter
+                  </button>
+                </>
+              ) : null}
               <div
                 style={{ position: 'relative', flex: '1', minHeight: '0', display: 'flex', flexDirection: 'column' }}
               >
+                {v.dplOn ? (
+                  <>
+                    <div
+                      style={{
+                        position: 'absolute',
+                        zIndex: '52',
+                        top: '16px',
+                        left: 'calc(50% - 480px)',
+                        width: '960px',
+                        height: '44px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        color: 'var(--content-static-light)',
+                        fontFamily: 'var(--font-sans)',
+                      }}
+                    >
+                      <button
+                        onClick={v.openCats}
+                        aria-label="En continu : toutes les vidéos par date"
+                        style={{
+                          height: '44px',
+                          padding: '0 16px 0 12px',
+                          border: '0',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                          color: 'var(--content-static-light)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: 'var(--text-sm-font-size)',
+                          fontWeight: '600',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 640 640" fill="currentColor">
+                          <path d="M320 128C426 128 512 214 512 320C512 426 426 512 320 512C254.8 512 197.1 479.5 162.4 429.7C152.3 415.2 132.3 411.7 117.8 421.8C103.3 431.9 99.8 451.9 109.9 466.4C156.1 532.6 233 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C234.3 64 158.5 106.1 112 170.7L112 144C112 126.3 97.7 112 80 112C62.3 112 48 126.3 48 144L48 256C48 273.7 62.3 288 80 288L104.6 288C105.1 288 105.6 288 106.1 288L192.1 288C209.8 288 224.1 273.7 224.1 256C224.1 238.3 209.8 224 192.1 224L153.8 224C186.9 166.6 249 128 320 128zM344 216C344 202.7 333.3 192 320 192C306.7 192 296 202.7 296 216L296 320C296 326.4 298.5 332.5 303 337L375 409C384.4 418.4 399.6 418.4 408.9 409C418.2 399.6 418.3 384.4 408.9 375.1L343.9 310.1L343.9 216z" />
+                        </svg>
+                        En continu
+                      </button>
+                      <span style={{ flex: '1' }} />
+                      <button
+                        onClick={v.toggleMute}
+                        aria-label={v.muteLabel}
+                        style={{
+                          width: '44px',
+                          height: '44px',
+                          border: '0',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                          color: 'var(--content-static-light)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {v.muted ? (
+                          <>
+                            <DS.Glyph name="Mute" size="22" />
+                          </>
+                        ) : null}
+                        {v.unmuted ? (
+                          <>
+                            <DS.Glyph name="Volume" size="22" />
+                          </>
+                        ) : null}
+                      </button>
+                      {v.dplFs ? (
+                        <>
+                          <button
+                            onClick={v.toggleFs}
+                            aria-label="Plein écran"
+                            title="Plein écran (Échap pour quitter)"
+                            style={{
+                              width: '44px',
+                              height: '44px',
+                              border: '0',
+                              borderRadius: '9999px',
+                              background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <DS.Glyph name="Expand" size="22" />
+                          </button>
+                        </>
+                      ) : null}
+                      <button
+                        onClick={v.goHome}
+                        aria-label="Fermer la vidéo"
+                        style={{
+                          width: '44px',
+                          height: '44px',
+                          border: '0',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                          color: 'var(--content-static-light)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <DS.Glyph name="Close" size="22" />
+                      </button>
+                    </div>
+                    <div
+                      style={{
+                        position: 'absolute',
+                        zIndex: '52',
+                        top: '342px',
+                        left: 'calc(50% + 504px)',
+                        transform: 'translateY(-50%)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '12px',
+                      }}
+                    >
+                      <button
+                        onClick={v.goPrev}
+                        aria-label="Vidéo précédente"
+                        title="Vidéo précédente (↑)"
+                        style={{
+                          width: '52px',
+                          height: '52px',
+                          border: '0',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                          color: 'var(--content-static-light)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <DS.Glyph name="ArrowUp" size="22" />
+                      </button>
+                      <button
+                        onClick={v.goNext}
+                        aria-label="Vidéo suivante"
+                        title="Vidéo suivante (↓)"
+                        style={{
+                          width: '52px',
+                          height: '52px',
+                          border: '0',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                          color: 'var(--content-static-light)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <DS.Glyph name="ArrowDown" size="22" />
+                      </button>
+                    </div>
+                    <div
+                      style={{
+                        position: 'absolute',
+                        zIndex: '52',
+                        top: '616px',
+                        left: 'calc(50% - 480px)',
+                        width: '960px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '14px',
+                        color: 'var(--content-static-light)',
+                        fontFamily: 'var(--font-sans)',
+                      }}
+                    >
+                      <div
+                        data-scrub="1"
+                        data-dbar="1"
+                        role="slider"
+                        aria-label="Progression de la vidéo"
+                        style={{
+                          position: 'relative',
+                          flex: '1',
+                          height: '28px',
+                          display: 'flex',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <div
+                          className="lt-trk"
+                          style={{
+                            width: '100%',
+                            borderRadius: '9999px',
+                            background: 'color-mix(in srgb, var(--content-static-light) 28%, transparent)',
+                          }}
+                        >
+                          <div
+                            data-fill="1"
+                            style={{
+                              height: '100%',
+                              width: '0%',
+                              background: 'var(--content-static-light)',
+                              transition: 'width .25s linear',
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <span
+                        data-dtime="1"
+                        style={{
+                          flex: 'none',
+                          minWidth: '84px',
+                          textAlign: 'right',
+                          fontSize: 'var(--text-xs-font-size)',
+                          fontVariantNumeric: 'tabular-nums',
+                          opacity: '.85',
+                        }}
+                      >
+                        0:00 / {t(v.dp?.dur)}
+                      </span>
+                    </div>
+                    <div
+                      style={{
+                        position: 'absolute',
+                        zIndex: '52',
+                        top: '652px',
+                        left: 'calc(50% - 480px)',
+                        width: '960px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '16px',
+                        color: 'var(--content-static-light)',
+                        fontFamily: 'var(--font-sans)',
+                      }}
+                    >
+                      <div style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                        <span
+                          style={{
+                            fontSize: 'var(--text-xs-font-size)',
+                            lineHeight: 'var(--text-xs-line-height)',
+                            fontWeight: '600',
+                            letterSpacing: '.04em',
+                            textTransform: 'uppercase',
+                            opacity: '.75',
+                          }}
+                        >
+                          {t(v.dp?.rub)}
+                        </span>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-heading)',
+                            fontSize: 'var(--text-lg-font-size)',
+                            lineHeight: 'var(--text-lg-line-height)',
+                            fontWeight: '500',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                          }}
+                        >
+                          {t(v.dp?.title)}
+                        </span>
+                      </div>
+                      <div
+                        role="radiogroup"
+                        aria-label="Format de la vidéo"
+                        style={{
+                          flex: 'none',
+                          display: 'flex',
+                          gap: '4px',
+                          padding: '4px',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                        }}
+                      >
+                        {(v.fmtModes || []).map((fm6, i6) => (
+                          <Fragment key={i6}>
+                            <button
+                              role="radio"
+                              aria-checked={fm6?.on}
+                              aria-disabled={fm6?.dis}
+                              onClick={fm6?.go}
+                              style={{
+                                height: '34px',
+                                padding: '0 14px',
+                                border: '0',
+                                borderRadius: '9999px',
+                                background: `${s(fm6?.dbg)}`,
+                                color: `${s(fm6?.dfg)}`,
+                                opacity: `${s(fm6?.op)}`,
+                                fontFamily: 'var(--font-sans)',
+                                fontSize: 'var(--text-sm-font-size)',
+                                fontWeight: '600',
+                                cursor: `${s(fm6?.cur)}`,
+                              }}
+                            >
+                              {t(fm6?.label)}
+                            </button>
+                          </Fragment>
+                        ))}
+                      </div>
+                      <span className="lt-lightbtn" style={{ flex: 'none', display: 'flex' }}>
+                        <DS.Button variant="secondary" size="sm" onClick={v.dp?.readArt}>
+                          Lire l’article
+                        </DS.Button>
+                      </span>
+                      <button
+                        aria-label="Partager"
+                        style={{
+                          width: '44px',
+                          height: '44px',
+                          border: '0',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                          color: 'var(--content-static-light)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <DS.Glyph name="Share" size="20" />
+                      </button>
+                      <button
+                        aria-label="Regarder plus tard"
+                        style={{
+                          width: '44px',
+                          height: '44px',
+                          border: '0',
+                          borderRadius: '9999px',
+                          background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                          color: 'var(--content-static-light)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <DS.Glyph name="Save" size="20" />
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+                {v.dpOn ? (
+                  <>
+                    <div
+                      className="lt-dpush"
+                      role="alert"
+                      aria-label="Notification du Temps"
+                      style={{
+                        position: 'absolute',
+                        zIndex: '90',
+                        top: '14px',
+                        right: '14px',
+                        width: '372px',
+                        borderRadius: '16px',
+                        background: 'var(--background-overlay-white)',
+                        backdropFilter: 'blur(30px) saturate(160%)',
+                        WebkitBackdropFilter: 'blur(30px) saturate(160%)',
+                        boxShadow: 'var(--shadow-2xl)',
+                        border: '1px solid var(--border-secondary-enable)',
+                        color: 'var(--content-base-enable)',
+                        fontFamily: 'var(--font-sans)',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <button
+                        onClick={v.dpClose}
+                        aria-label="Fermer la notification"
+                        className="lt-dpx"
+                        style={{
+                          position: 'absolute',
+                          left: '6px',
+                          top: '6px',
+                          width: '22px',
+                          height: '22px',
+                          padding: '0',
+                          border: '0',
+                          borderRadius: '50%',
+                          background: 'var(--background-base-enable)',
+                          color: 'var(--content-secondary-enable)',
+                          boxShadow: 'var(--shadow-sm, 0 1px 3px rgba(0,0,0,.2))',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <DS.Glyph name="Close" size="12" />
+                      </button>
+                      <div
+                        onClick={v.pu?.watch}
+                        style={{
+                          display: 'flex',
+                          gap: '12px',
+                          alignItems: 'flex-start',
+                          padding: '12px 14px',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span
+                          style={{
+                            flex: 'none',
+                            width: '36px',
+                            height: '36px',
+                            borderRadius: '9px',
+                            background: 'var(--background-primary-enable)',
+                            color: 'var(--content-static-light)',
+                            fontFamily: 'var(--font-serif)',
+                            fontSize: 'var(--text-lg-font-size)',
+                            fontWeight: '700',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          T
+                        </span>
+                        <span
+                          style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '1px' }}
+                        >
+                          <span style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
+                            <span
+                              style={{
+                                flex: '1',
+                                fontSize: 'var(--text-sm-font-size)',
+                                lineHeight: 'var(--text-sm-line-height)',
+                                fontWeight: '600',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                              }}
+                            >
+                              {t(v.pu?.title)}
+                            </span>
+                            <span
+                              style={{
+                                flex: 'none',
+                                fontSize: 'var(--text-xs-font-size)',
+                                color: 'var(--content-secondary-enable)',
+                              }}
+                            >
+                              maintenant
+                            </span>
+                          </span>
+                          <span
+                            style={{
+                              fontSize: 'var(--text-xs-font-size)',
+                              lineHeight: 'var(--text-xs-line-height)',
+                              color: 'var(--content-secondary-enable)',
+                            }}
+                          >
+                            letemps.ch
+                          </span>
+                          <span
+                            style={{
+                              fontSize: 'var(--text-sm-font-size)',
+                              lineHeight: 'var(--text-sm-line-height)',
+                              display: '-webkit-box',
+                              WebkitLineClamp: '2',
+                              WebkitBoxOrient: 'vertical',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            {t(v.pu?.body)}
+                          </span>
+                        </span>
+                        <span
+                          style={{
+                            position: 'relative',
+                            flex: 'none',
+                            width: '56px',
+                            height: '56px',
+                            borderRadius: '8px',
+                            overflow: 'hidden',
+                            background: 'var(--background-static-dark-raised)',
+                          }}
+                        >
+                          <img
+                            src={v.pu?.still}
+                            alt=""
+                            draggable="false"
+                            style={{
+                              position: 'absolute',
+                              inset: '0',
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                            }}
+                          />
+                          <span
+                            style={{
+                              position: 'absolute',
+                              inset: '0',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: 'var(--content-static-light)',
+                            }}
+                          >
+                            <DS.Glyph name="Play" size="16" />
+                          </span>
+                        </span>
+                      </div>
+                      <div
+                        className="lt-dpact"
+                        style={{ display: 'flex', borderTop: '1px solid var(--border-secondary-enable)' }}
+                      >
+                        <button
+                          onClick={v.pu?.watch}
+                          style={{
+                            flex: '1',
+                            height: '38px',
+                            border: '0',
+                            borderRight: '1px solid var(--border-secondary-enable)',
+                            background: 'transparent',
+                            color: 'var(--content-base-enable)',
+                            fontFamily: 'var(--font-sans)',
+                            fontSize: 'var(--text-sm-font-size)',
+                            fontWeight: '600',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Regarder la vidéo
+                        </button>
+                        <button
+                          onClick={v.pu?.read}
+                          style={{
+                            flex: '1',
+                            height: '38px',
+                            border: '0',
+                            background: 'transparent',
+                            color: 'var(--content-base-enable)',
+                            fontFamily: 'var(--font-sans)',
+                            fontSize: 'var(--text-sm-font-size)',
+                            fontWeight: '500',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Lire l’article
+                        </button>
+                      </div>
+                    </div>
+                    <span
+                      className="lt-dpnote"
+                      style={{
+                        position: 'absolute',
+                        zIndex: '89',
+                        top: '196px',
+                        right: '14px',
+                        width: '372px',
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: 'var(--text-xs-font-size)',
+                        lineHeight: 'var(--text-xs-line-height)',
+                        color: 'var(--content-secondary-enable)',
+                        textAlign: 'right',
+                      }}
+                    >
+                      Notification web (navigateur) : image fixe uniquement, 2 actions max. Un clic ouvre le lecteur
+                      vidéo sur letemps.ch.
+                    </span>
+                  </>
+                ) : null}
                 {v.isHome ? (
                   <>
                     <div
@@ -494,64 +1257,69 @@ export default function VideoPrototypeView(v) {
                           background: 'var(--background-page-base)',
                         }}
                       >
-                        <div
-                          ref={v.navRef}
-                          style={{
-                            position: 'sticky',
-                            top: '0',
-                            zIndex: '10',
-                            transition: 'transform .25s ease',
-                            background: 'var(--background-base-enable)',
-                            paddingTop: `${s(v.topPad)}px`,
-                          }}
-                        >
-                          <div
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              height: '56px',
-                              padding: '0 8px 0 16px',
-                              background: 'var(--background-base-enable)',
-                            }}
-                          >
-                            <div style={{ flex: '1', display: 'flex', justifyContent: 'flex-start' }}>
-                              <img
-                                src="media/daa83a36bd4b2e064404085c2a28ae9b.svg"
-                                alt="Le Temps"
+                        {v.notDesk ? (
+                          <>
+                            <div
+                              ref={v.navRef}
+                              className="lt-apphdr"
+                              style={{
+                                position: 'sticky',
+                                top: '0',
+                                zIndex: '10',
+                                transition: 'transform .25s ease',
+                                background: 'var(--background-base-enable)',
+                                paddingTop: `${s(v.topPad)}px`,
+                              }}
+                            >
+                              <div
                                 style={{
-                                  width: '136px',
-                                  height: '20px',
-                                  objectFit: 'contain',
-                                  objectPosition: 'left center',
-                                  display: 'block',
-                                }}
-                              />
-                            </div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                              <button
-                                aria-label="Se connecter"
-                                style={{
-                                  width: '44px',
-                                  height: '44px',
-                                  border: '0',
-                                  background: 'transparent',
-                                  borderRadius: '100px',
-                                  cursor: 'pointer',
-                                  color: 'var(--content-base-enable)',
                                   display: 'flex',
                                   alignItems: 'center',
-                                  justifyContent: 'center',
+                                  height: '56px',
+                                  padding: '0 8px 0 16px',
+                                  background: 'var(--background-base-enable)',
                                 }}
                               >
-                                <DS.Glyph name="User" size="20" />
-                              </button>
-                              <DS.Button variant="premium" size="sm">
-                                S’abonner
-                              </DS.Button>
+                                <div style={{ flex: '1', display: 'flex', justifyContent: 'flex-start' }}>
+                                  <img
+                                    src="media/daa83a36bd4b2e064404085c2a28ae9b.svg"
+                                    alt="Le Temps"
+                                    style={{
+                                      width: '136px',
+                                      height: '20px',
+                                      objectFit: 'contain',
+                                      objectPosition: 'left center',
+                                      display: 'block',
+                                    }}
+                                  />
+                                </div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+                                  <button
+                                    aria-label="Se connecter"
+                                    style={{
+                                      width: '44px',
+                                      height: '44px',
+                                      border: '0',
+                                      background: 'transparent',
+                                      borderRadius: '100px',
+                                      cursor: 'pointer',
+                                      color: 'var(--content-base-enable)',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                    }}
+                                  >
+                                    <DS.Glyph name="User" size="20" />
+                                  </button>
+                                  <DS.Button variant="premium" size="sm">
+                                    S’abonner
+                                  </DS.Button>
+                                </div>
+                              </div>
+                              <DS.Tabs selected={v.zero} onSelect={v.tabSelect} />
                             </div>
-                          </div>
-                          <DS.Tabs selected={v.zero} />
-                        </div>
+                          </>
+                        ) : null}
                         <div
                           ref={v.feedRef}
                           className="lt-feed"
@@ -566,1627 +1334,6576 @@ export default function VideoPrototypeView(v) {
                             gap: '16px',
                           }}
                         >
-                          <div
-                            role="link"
-                            tabIndex="0"
-                            onClick={v.openRevue}
-                            aria-label={`Ouvrir ${s(v.rev?.name)}`}
-                            style={{
-                              display: 'flex',
-                              gap: '12px',
-                              alignItems: 'flex-start',
-                              width: '100%',
-                              padding: '12px',
-                              borderRadius: '8px',
-                              background: 'var(--background-secondary-enable)',
-                              color: 'var(--content-base-enable)',
-                              fontFamily: 'var(--font-sans)',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            <div
-                              style={{ flex: '1', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '4px' }}
-                            >
-                              <span
-                                style={{
-                                  fontSize: 'var(--text-xs-font-size)',
-                                  lineHeight: 'var(--text-xs-line-height)',
-                                  fontWeight: '600',
-                                  letterSpacing: '.04em',
-                                  color: 'var(--content-primary-enable)',
-                                }}
-                              >
-                                BRIEFING
-                              </span>
-                              <span
-                                style={{
-                                  fontFamily: 'var(--font-heading)',
-                                  fontSize: 'var(--text-heading-4-font-size)',
-                                  lineHeight: 'var(--text-heading-4-line-height)',
-                                  fontWeight: '500',
-                                }}
-                              >
-                                {t(v.rev?.name)}
-                              </span>
-                              <span
-                                style={{
-                                  fontSize: 'var(--text-sm-font-size)',
-                                  lineHeight: 'var(--text-sm-line-height)',
-                                  color: 'var(--content-secondary-enable)',
-                                }}
-                              >
-                                {t(v.rev?.homeSub)}
-                              </span>
-                            </div>
-                            <div
-                              className="lt-gifbox"
-                              style={{
-                                position: 'relative',
-                                flex: 'none',
-                                width: '122px',
-                                aspectRatio: '16 / 9',
-                                overflow: 'hidden',
-                                background: 'var(--background-static-dark-raised)',
-                              }}
-                            >
-                              <div className={`lt-mont ${s(v.rev?.cover?.fx)}`}>
-                                <img src={v.rev?.cover?.s1} alt="" draggable="false" className="lt-m1" />
-                                <img src={v.rev?.cover?.s2} alt="" draggable="false" className="lt-m2" />
-                                <img src={v.rev?.cover?.s3} alt="" draggable="false" className="lt-m3" />
-                                <span className="lt-fxl" aria-hidden="true" />
-                              </div>
-                              <button type="button" className="lt-vtag lt-vplay lt-sm" aria-label="Lire la vidéo">
-                                <svg
-                                  className="lt-ic-play"
-                                  width="8"
-                                  height="10"
-                                  viewBox="0 0 8 10"
-                                  fill="currentColor"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M0 0l8 5-8 5z" />
-                                </svg>
-                                <svg
-                                  className="lt-ic-pause"
-                                  width="8"
-                                  height="10"
-                                  viewBox="0 0 8 10"
-                                  fill="currentColor"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M0 0h3v10H0zM5 0h3v10H5z" />
-                                </svg>
-                              </button>
-                            </div>
-                          </div>
-                          <div style={{ margin: '0 -16px', padding: '0 16px' }}>
-                            <DS.Carousel items={v.topItems} />
-                          </div>
-                          {(v.vb?.fort?.leads || []).map((vv5, i5) => (
-                            <Fragment key={i5}>
+                          {v.deskHome ? (
+                            <>
                               <div
-                                className="lt-lead"
-                                data-gif={vv5?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv5?.read}
-                                aria-label={vv5?.vtitle}
+                                className="lt-dh"
                                 style={{
+                                  width: '100%',
+                                  maxWidth: '1040px',
+                                  margin: '0 auto',
                                   display: 'flex',
                                   flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderBottom: '1px solid var(--border-secondary-enable)',
-                                  paddingBottom: '16px',
+                                  gap: '48px',
                                 }}
                               >
                                 <div
-                                  className="lt-gifbox"
-                                  style={{
-                                    position: 'relative',
-                                    width: '100%',
-                                    aspectRatio: '16 / 9',
-                                    overflow: 'hidden',
-                                    background: 'var(--background-static-dark-raised)',
-                                  }}
-                                >
-                                  <div className={`lt-mont ${s(vv5?.fx)}`}>
-                                    <img src={vv5?.s1} alt="" draggable="false" className="lt-m1" />
-                                    <img src={vv5?.s2} alt="" draggable="false" className="lt-m2" />
-                                    <img src={vv5?.s3} alt="" draggable="false" className="lt-m3" />
-                                    <span className="lt-fxl" aria-hidden="true" />
-                                  </div>
-                                </div>
-                                <h3
-                                  style={{
-                                    margin: '0',
-                                    fontFamily: 'var(--font-heading)',
-                                    fontWeight: '500',
-                                    fontSize: 'var(--text-heading-2-font-size)',
-                                    lineHeight: 'var(--text-heading-2-line-height)',
-                                    color: 'var(--content-base-enable)',
-                                    textWrap: 'pretty',
-                                  }}
-                                >
-                                  {t(vv5?.vtitle)}
-                                </h3>
-                                <div
+                                  aria-label="Publicité"
                                   style={{
                                     display: 'flex',
+                                    flexDirection: 'column',
                                     alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
+                                    gap: '6px',
+                                    margin: '8px 0',
                                   }}
                                 >
                                   <span
                                     style={{
                                       fontFamily: 'var(--font-sans)',
                                       fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
                                       color: 'var(--content-tertiary-enable)',
                                     }}
                                   >
-                                    {t(vv5?.rt)} min. de lecture
+                                    Publicité
                                   </span>
-                                  <DS.CardActions show={v.cardShow} />
+                                  <div
+                                    style={{
+                                      width: '970px',
+                                      maxWidth: '100%',
+                                      height: '160px',
+                                      background: 'var(--background-secondary-enable)',
+                                    }}
+                                  />
                                 </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          <div className="lt-notitle">
-                            <DS.Section
-                              variant="regions"
-                              label="Le Temps fort"
-                              mobile={v.mob}
-                              items={v.vb?.fort?.rest}
-                            />
-                          </div>
-                          <DS.Section variant="opinions" label="Chroniques" mobile={v.mob} />
-                          <DS.Section variant="regions" mobile={v.mob} items={v.vb?.regions?.rest} />
-                          {(v.vb?.regions?.list || []).map((vv6, i6) => (
-                            <Fragment key={i6}>
-                              <div
-                                data-gif={vv6?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv6?.read}
-                                aria-label={vv6?.vtitle}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
-                                }}
-                              >
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                <section>
                                   <div
                                     style={{
-                                      flex: '1',
-                                      minWidth: '0',
-                                      display: 'flex',
-                                      flexDirection: 'column',
-                                      gap: '8px',
+                                      display: 'grid',
+                                      gridTemplateColumns: '230px minmax(0,1fr) 250px',
+                                      gap: '20px 28px',
+                                      alignItems: 'start',
                                     }}
                                   >
-                                    <h3
-                                      style={{
-                                        margin: '0',
-                                        fontFamily: 'var(--font-heading)',
-                                        fontWeight: '500',
-                                        fontSize: 'var(--text-heading-4-font-size)',
-                                        lineHeight: 'var(--text-heading-4-line-height)',
-                                        color: 'var(--content-base-enable)',
-                                        textWrap: 'pretty',
-                                      }}
-                                    >
-                                      {t(vv6?.vtitle)}
-                                    </h3>
-                                  </div>
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      flex: 'none',
-                                      width: '122px',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv6?.fx)}`}>
-                                      <img src={vv6?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv6?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv6?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
+                                    <div style={{ gridColumn: '1 / 3', gridRow: '1' }}>
+                                      <DS.Title label="À la une" linkLabel="Voir plus" showLink={v.no} />
                                     </div>
-                                  </div>
-                                </div>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
-                                    }}
-                                  >
-                                    {t(vv6?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
-                                </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          <DS.Section variant="suggestedRail" />
-                          <section
-                            data-home-vids="1"
-                            style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}
-                          >
-                            <DS.Title label="Vidéos" linkLabel="Voir plus" showLink={v.yes} />
-                            <div
-                              onScroll={v.hvOnScroll}
-                              onPointerDown={v.hvDown}
-                              onPointerMove={v.hvMove}
-                              onPointerUp={v.hvUp}
-                              onPointerCancel={v.hvUp}
-                              style={{
-                                margin: '0 -16px',
-                                padding: '0 16px',
-                                display: 'flex',
-                                gap: '10px',
-                                overflowX: 'auto',
-                                scrollSnapType: 'x mandatory',
-                                cursor: 'grab',
-                                touchAction: 'pan-x pan-y',
-                                overscrollBehaviorX: 'contain',
-                                scrollPadding: '0 16px',
-                                scrollbarWidth: 'none',
-                              }}
-                            >
-                              {(v.homeVids || []).map((hv7, i7) => (
-                                <Fragment key={i7}>
-                                  <div
-                                    role="link"
-                                    tabIndex="0"
-                                    aria-label={hv7?.aria}
-                                    style={{
-                                      flex: '0 0 calc(100% - 28px)',
-                                      scrollSnapAlign: 'start',
-                                      cursor: 'pointer',
-                                    }}
-                                  >
+                                    <div style={{ gridColumn: '1', gridRow: '2' }}>
+                                      <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                                        {(v.dh?.left || []).map((it7, i7) => (
+                                          <Fragment key={i7}>
+                                            <div
+                                              style={{
+                                                paddingBottom: '18px',
+                                                borderBottom: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              <div
+                                                data-gif={it7?.key}
+                                                role="link"
+                                                tabIndex="0"
+                                                onClick={it7?.read}
+                                                aria-label={it7?.title}
+                                                className=""
+                                                style={{
+                                                  display: 'flex',
+                                                  flexDirection: 'column',
+                                                  gap: '8px',
+                                                  cursor: 'pointer',
+                                                  minWidth: '0',
+                                                }}
+                                              >
+                                                {it7?.isVid ? (
+                                                  <>
+                                                    <div
+                                                      className="lt-gifbox"
+                                                      style={{
+                                                        position: 'relative',
+                                                        width: '100%',
+                                                        aspectRatio: `${s(it7?.ar)}`,
+                                                        overflow: 'hidden',
+                                                        background: 'var(--background-static-dark-raised)',
+                                                      }}
+                                                    >
+                                                      <div className={`lt-mont ${s(it7?.fx)}`}>
+                                                        <img src={it7?.s1} alt="" draggable="false" className="lt-m1" />
+                                                        <img src={it7?.s2} alt="" draggable="false" className="lt-m2" />
+                                                        <img src={it7?.s3} alt="" draggable="false" className="lt-m3" />
+                                                        <span className="lt-fxl" aria-hidden="true" />
+                                                      </div>
+                                                    </div>
+                                                  </>
+                                                ) : null}
+                                                {it7?.isImg ? (
+                                                  <>
+                                                    <div
+                                                      style={{
+                                                        position: 'relative',
+                                                        width: '100%',
+                                                        aspectRatio: `${s(it7?.ar)}`,
+                                                        overflow: 'hidden',
+                                                        background: 'var(--background-secondary-enable)',
+                                                      }}
+                                                    >
+                                                      <img
+                                                        src={it7?.img}
+                                                        alt=""
+                                                        draggable="false"
+                                                        style={{
+                                                          position: 'absolute',
+                                                          inset: '0',
+                                                          width: '100%',
+                                                          height: '100%',
+                                                          objectFit: 'cover',
+                                                        }}
+                                                      />
+                                                    </div>
+                                                  </>
+                                                ) : null}
+                                                <h3
+                                                  style={{
+                                                    margin: '0',
+                                                    fontFamily: 'var(--font-heading)',
+                                                    fontWeight: '500',
+                                                    fontSize: `${s(it7?.fs)}`,
+                                                    lineHeight: '1.2',
+                                                    color: 'var(--content-base-enable)',
+                                                    textWrap: 'pretty',
+                                                  }}
+                                                >
+                                                  {it7?.live ? (
+                                                    <>
+                                                      <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                        ● En direct –{' '}
+                                                      </span>
+                                                    </>
+                                                  ) : null}
+                                                  {t(it7?.title)}
+                                                </h3>
+                                                {it7?.hasChapo ? (
+                                                  <>
+                                                    <p
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-sm-font-size)',
+                                                        lineHeight: 'var(--text-sm-line-height)',
+                                                        color: 'var(--content-secondary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it7?.chapo)}
+                                                    </p>
+                                                  </>
+                                                ) : null}
+                                                <span
+                                                  style={{
+                                                    fontFamily: 'var(--font-sans)',
+                                                    fontSize: 'var(--text-xs-font-size)',
+                                                    lineHeight: 'var(--text-xs-line-height)',
+                                                    color: 'var(--content-tertiary-enable)',
+                                                  }}
+                                                >
+                                                  {t(it7?.meta)}
+                                                </span>
+                                              </div>
+                                            </div>
+                                          </Fragment>
+                                        ))}
+                                      </div>
+                                    </div>
                                     <div
-                                      data-hvmedia="1"
                                       style={{
-                                        position: 'relative',
-                                        width: '100%',
-                                        aspectRatio: '4 / 5',
-                                        overflow: 'hidden',
-                                        borderRadius: '4px',
-                                        background: 'var(--background-static-dark-raised)',
+                                        gridColumn: '2',
+                                        gridRow: '2',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '22px',
                                       }}
                                     >
-                                      <img
-                                        src={hv7?.poster}
-                                        alt=""
-                                        draggable="false"
-                                        style={{
-                                          position: 'absolute',
-                                          inset: '0',
-                                          width: '100%',
-                                          height: '100%',
-                                          objectFit: 'cover',
-                                        }}
-                                      />
-                                      {hv7?.hasClip ? (
-                                        <>
-                                          <video
-                                            data-hv={hv7?.i}
-                                            src={hv7?.clip}
-                                            muted
-                                            loop
-                                            playsInline
-                                            preload="metadata"
+                                      {(v.dh?.lead || []).map((it8, i8) => (
+                                        <Fragment key={i8}>
+                                          <div
+                                            data-gif={it8?.key}
+                                            role="link"
+                                            tabIndex="0"
+                                            onClick={it8?.read}
+                                            aria-label={it8?.title}
+                                            className=""
                                             style={{
-                                              position: 'absolute',
-                                              inset: '0',
-                                              width: '100%',
-                                              height: '100%',
-                                              objectFit: 'cover',
-                                              pointerEvents: 'none',
-                                            }}
-                                          />
-                                        </>
-                                      ) : null}
-                                      <div
-                                        aria-hidden="true"
-                                        style={{
-                                          position: 'absolute',
-                                          inset: '0',
-                                          background:
-                                            'linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
-                                          pointerEvents: 'none',
-                                        }}
-                                      />
-                                      {hv7?.showDur ? (
-                                        <>
-                                          <span
-                                            style={{
-                                              position: 'absolute',
-                                              left: '10px',
-                                              top: '10px',
-                                              height: '24px',
-                                              padding: '0 8px 0 4px',
-                                              borderRadius: '9999px',
-                                              background: 'var(--background-scrim)',
-                                              color: 'var(--content-static-light)',
-                                              fontSize: 'var(--text-xs-font-size)',
-                                              fontWeight: '600',
                                               display: 'flex',
-                                              alignItems: 'center',
-                                              gap: '2px',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                              cursor: 'pointer',
+                                              minWidth: '0',
                                             }}
                                           >
-                                            <DS.Glyph name="Play" size="16" />
-                                            {t(hv7?.dur)}
-                                          </span>
-                                        </>
-                                      ) : null}
+                                            {it8?.isVid ? (
+                                              <>
+                                                <div
+                                                  className="lt-gifbox"
+                                                  style={{
+                                                    position: 'relative',
+                                                    width: '100%',
+                                                    aspectRatio: `${s(it8?.ar)}`,
+                                                    overflow: 'hidden',
+                                                    background: 'var(--background-static-dark-raised)',
+                                                  }}
+                                                >
+                                                  <div className={`lt-mont ${s(it8?.fx)}`}>
+                                                    <img src={it8?.s1} alt="" draggable="false" className="lt-m1" />
+                                                    <img src={it8?.s2} alt="" draggable="false" className="lt-m2" />
+                                                    <img src={it8?.s3} alt="" draggable="false" className="lt-m3" />
+                                                    <span className="lt-fxl" aria-hidden="true" />
+                                                  </div>
+                                                </div>
+                                              </>
+                                            ) : null}
+                                            {it8?.isImg ? (
+                                              <>
+                                                <div
+                                                  style={{
+                                                    position: 'relative',
+                                                    width: '100%',
+                                                    aspectRatio: `${s(it8?.ar)}`,
+                                                    overflow: 'hidden',
+                                                    background: 'var(--background-secondary-enable)',
+                                                  }}
+                                                >
+                                                  <img
+                                                    src={it8?.img}
+                                                    alt=""
+                                                    draggable="false"
+                                                    style={{
+                                                      position: 'absolute',
+                                                      inset: '0',
+                                                      width: '100%',
+                                                      height: '100%',
+                                                      objectFit: 'cover',
+                                                    }}
+                                                  />
+                                                </div>
+                                              </>
+                                            ) : null}
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: `${s(it8?.fs)}`,
+                                                lineHeight: '1.2',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {it8?.live ? (
+                                                <>
+                                                  <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                    ● En direct –{' '}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                              {t(it8?.title)}
+                                            </h3>
+                                            {it8?.hasChapo ? (
+                                              <>
+                                                <p
+                                                  style={{
+                                                    margin: '0',
+                                                    fontFamily: 'var(--font-sans)',
+                                                    fontSize: 'var(--text-sm-font-size)',
+                                                    lineHeight: 'var(--text-sm-line-height)',
+                                                    color: 'var(--content-secondary-enable)',
+                                                  }}
+                                                >
+                                                  {t(it8?.chapo)}
+                                                </p>
+                                              </>
+                                            ) : null}
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(it8?.meta)}
+                                            </span>
+                                          </div>
+                                        </Fragment>
+                                      ))}
                                       <div
                                         style={{
-                                          position: 'absolute',
-                                          left: '14px',
-                                          right: '14px',
-                                          bottom: '22px',
-                                          display: 'flex',
-                                          flexDirection: 'column',
-                                          gap: '8px',
-                                          color: 'var(--content-static-light)',
-                                          pointerEvents: 'none',
+                                          display: 'grid',
+                                          gridTemplateColumns: '1fr 1fr',
+                                          gap: '16px',
+                                          paddingBottom: '18px',
+                                          borderBottom: '1px solid var(--border-secondary-enable)',
                                         }}
                                       >
-                                        <span
-                                          style={{
-                                            alignSelf: 'center',
-                                            textAlign: 'center',
-                                            padding: '3px 8px',
-                                            borderRadius: '4px',
-                                            background: 'var(--background-scrim)',
-                                            fontSize: 'var(--text-sm-font-size)',
-                                            lineHeight: 'var(--text-sm-line-height)',
-                                            fontWeight: '500',
-                                          }}
-                                        >
-                                          {t(hv7?.sub)}
-                                        </span>
-                                        <span
-                                          style={{
-                                            fontSize: 'var(--text-xs-font-size)',
-                                            lineHeight: 'var(--text-xs-line-height)',
-                                            fontWeight: '600',
-                                            letterSpacing: '.04em',
-                                            textTransform: 'uppercase',
-                                          }}
-                                        >
-                                          Vidéo · {t(hv7?.rub)}
-                                        </span>
-                                        <span
-                                          style={{
-                                            fontFamily: 'var(--font-heading)',
-                                            fontSize: 'var(--text-lg-font-size)',
-                                            lineHeight: 'var(--text-lg-line-height)',
-                                            fontWeight: '500',
-                                            textWrap: 'pretty',
-                                          }}
-                                        >
-                                          {t(hv7?.title)}
-                                        </span>
+                                        {(v.dh?.related || []).map((it9, i9) => (
+                                          <Fragment key={i9}>
+                                            <div
+                                              data-gif={it9?.key}
+                                              role="link"
+                                              tabIndex="0"
+                                              onClick={it9?.read}
+                                              aria-label={it9?.title}
+                                              className=""
+                                              style={{
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                gap: '8px',
+                                                cursor: 'pointer',
+                                                minWidth: '0',
+                                              }}
+                                            >
+                                              {it9?.isVid ? (
+                                                <>
+                                                  <div
+                                                    className="lt-gifbox"
+                                                    style={{
+                                                      position: 'relative',
+                                                      width: '100%',
+                                                      aspectRatio: `${s(it9?.ar)}`,
+                                                      overflow: 'hidden',
+                                                      background: 'var(--background-static-dark-raised)',
+                                                    }}
+                                                  >
+                                                    <div className={`lt-mont ${s(it9?.fx)}`}>
+                                                      <img src={it9?.s1} alt="" draggable="false" className="lt-m1" />
+                                                      <img src={it9?.s2} alt="" draggable="false" className="lt-m2" />
+                                                      <img src={it9?.s3} alt="" draggable="false" className="lt-m3" />
+                                                      <span className="lt-fxl" aria-hidden="true" />
+                                                    </div>
+                                                  </div>
+                                                </>
+                                              ) : null}
+                                              {it9?.isImg ? (
+                                                <>
+                                                  <div
+                                                    style={{
+                                                      position: 'relative',
+                                                      width: '100%',
+                                                      aspectRatio: `${s(it9?.ar)}`,
+                                                      overflow: 'hidden',
+                                                      background: 'var(--background-secondary-enable)',
+                                                    }}
+                                                  >
+                                                    <img
+                                                      src={it9?.img}
+                                                      alt=""
+                                                      draggable="false"
+                                                      style={{
+                                                        position: 'absolute',
+                                                        inset: '0',
+                                                        width: '100%',
+                                                        height: '100%',
+                                                        objectFit: 'cover',
+                                                      }}
+                                                    />
+                                                  </div>
+                                                </>
+                                              ) : null}
+                                              <h3
+                                                style={{
+                                                  margin: '0',
+                                                  fontFamily: 'var(--font-heading)',
+                                                  fontWeight: '500',
+                                                  fontSize: `${s(it9?.fs)}`,
+                                                  lineHeight: '1.2',
+                                                  color: 'var(--content-base-enable)',
+                                                  textWrap: 'pretty',
+                                                }}
+                                              >
+                                                {it9?.live ? (
+                                                  <>
+                                                    <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                      ● En direct –{' '}
+                                                    </span>
+                                                  </>
+                                                ) : null}
+                                                {t(it9?.title)}
+                                              </h3>
+                                              {it9?.hasChapo ? (
+                                                <>
+                                                  <p
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-sm-font-size)',
+                                                      lineHeight: 'var(--text-sm-line-height)',
+                                                      color: 'var(--content-secondary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it9?.chapo)}
+                                                  </p>
+                                                </>
+                                              ) : null}
+                                              <span
+                                                style={{
+                                                  fontFamily: 'var(--font-sans)',
+                                                  fontSize: 'var(--text-xs-font-size)',
+                                                  lineHeight: 'var(--text-xs-line-height)',
+                                                  color: 'var(--content-tertiary-enable)',
+                                                }}
+                                              >
+                                                {t(it9?.meta)}
+                                              </span>
+                                            </div>
+                                          </Fragment>
+                                        ))}
                                       </div>
-                                      <button
-                                        type="button"
-                                        data-hvmute="1"
-                                        aria-label="Activer le son"
-                                        style={{
-                                          position: 'absolute',
-                                          zIndex: '3',
-                                          right: '6px',
-                                          top: '6px',
-                                          width: '44px',
-                                          height: '44px',
-                                          padding: '0',
-                                          border: '0',
-                                          borderRadius: '9999px',
-                                          background: 'transparent',
-                                          color: 'var(--content-static-light)',
-                                          display: 'flex',
-                                          alignItems: 'center',
-                                          justifyContent: 'center',
-                                          cursor: 'pointer',
-                                          pointerEvents: 'auto',
-                                        }}
-                                      >
-                                        <span
-                                          style={{
-                                            width: '32px',
-                                            height: '32px',
-                                            borderRadius: '9999px',
-                                            background: 'var(--background-scrim)',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                          }}
-                                        >
-                                          <span className="hvm-off" style={{ display: 'flex' }}>
-                                            <DS.Glyph name="Mute" size="18" />
-                                          </span>
-                                          <span className="hvm-on" style={{ display: 'flex' }}>
-                                            <DS.Glyph name="Volume" size="18" />
-                                          </span>
-                                        </span>
-                                      </button>
                                       <div
-                                        data-hvprog="1"
-                                        data-scrub="1"
-                                        role="slider"
-                                        aria-label="Progression de la vidéo"
-                                        style={{
-                                          position: 'absolute',
-                                          zIndex: '4',
-                                          left: '0',
-                                          right: '0',
-                                          bottom: '0',
-                                          height: '32px',
-                                          display: 'flex',
-                                          alignItems: 'flex-end',
-                                          opacity: '0',
-                                          transition: 'opacity .2s',
-                                          pointerEvents: 'auto',
-                                        }}
+                                        style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px 16px' }}
                                       >
+                                        {(v.dh?.grid || []).map((it10, i10) => (
+                                          <Fragment key={i10}>
+                                            <div
+                                              data-gif={it10?.key}
+                                              role="link"
+                                              tabIndex="0"
+                                              onClick={it10?.read}
+                                              aria-label={it10?.title}
+                                              className=""
+                                              style={{
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                gap: '8px',
+                                                cursor: 'pointer',
+                                                minWidth: '0',
+                                              }}
+                                            >
+                                              {it10?.isVid ? (
+                                                <>
+                                                  <div
+                                                    className="lt-gifbox"
+                                                    style={{
+                                                      position: 'relative',
+                                                      width: '100%',
+                                                      aspectRatio: `${s(it10?.ar)}`,
+                                                      overflow: 'hidden',
+                                                      background: 'var(--background-static-dark-raised)',
+                                                    }}
+                                                  >
+                                                    <div className={`lt-mont ${s(it10?.fx)}`}>
+                                                      <img src={it10?.s1} alt="" draggable="false" className="lt-m1" />
+                                                      <img src={it10?.s2} alt="" draggable="false" className="lt-m2" />
+                                                      <img src={it10?.s3} alt="" draggable="false" className="lt-m3" />
+                                                      <span className="lt-fxl" aria-hidden="true" />
+                                                    </div>
+                                                  </div>
+                                                </>
+                                              ) : null}
+                                              {it10?.isImg ? (
+                                                <>
+                                                  <div
+                                                    style={{
+                                                      position: 'relative',
+                                                      width: '100%',
+                                                      aspectRatio: `${s(it10?.ar)}`,
+                                                      overflow: 'hidden',
+                                                      background: 'var(--background-secondary-enable)',
+                                                    }}
+                                                  >
+                                                    <img
+                                                      src={it10?.img}
+                                                      alt=""
+                                                      draggable="false"
+                                                      style={{
+                                                        position: 'absolute',
+                                                        inset: '0',
+                                                        width: '100%',
+                                                        height: '100%',
+                                                        objectFit: 'cover',
+                                                      }}
+                                                    />
+                                                  </div>
+                                                </>
+                                              ) : null}
+                                              <h3
+                                                style={{
+                                                  margin: '0',
+                                                  fontFamily: 'var(--font-heading)',
+                                                  fontWeight: '500',
+                                                  fontSize: `${s(it10?.fs)}`,
+                                                  lineHeight: '1.2',
+                                                  color: 'var(--content-base-enable)',
+                                                  textWrap: 'pretty',
+                                                }}
+                                              >
+                                                {it10?.live ? (
+                                                  <>
+                                                    <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                      ● En direct –{' '}
+                                                    </span>
+                                                  </>
+                                                ) : null}
+                                                {t(it10?.title)}
+                                              </h3>
+                                              {it10?.hasChapo ? (
+                                                <>
+                                                  <p
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-sm-font-size)',
+                                                      lineHeight: 'var(--text-sm-line-height)',
+                                                      color: 'var(--content-secondary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it10?.chapo)}
+                                                  </p>
+                                                </>
+                                              ) : null}
+                                              <span
+                                                style={{
+                                                  fontFamily: 'var(--font-sans)',
+                                                  fontSize: 'var(--text-xs-font-size)',
+                                                  lineHeight: 'var(--text-xs-line-height)',
+                                                  color: 'var(--content-tertiary-enable)',
+                                                }}
+                                              >
+                                                {t(it10?.meta)}
+                                              </span>
+                                            </div>
+                                          </Fragment>
+                                        ))}
+                                      </div>
+                                    </div>
+                                    <div
+                                      style={{
+                                        gridColumn: '3',
+                                        gridRow: '1 / span 2',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '28px',
+                                      }}
+                                    >
+                                      <div>
+                                        <div style={{ marginBottom: '20px' }}>
+                                          <DS.Title label="Le briefing" linkLabel="Voir plus" showLink={v.no} />
+                                        </div>
                                         <div
-                                          className="lt-trk"
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={v.openRevue}
+                                          aria-label={`Ouvrir ${s(v.rev?.name)}`}
                                           style={{
+                                            display: 'flex',
+                                            gap: '12px',
+                                            alignItems: 'flex-start',
                                             width: '100%',
-                                            background:
-                                              'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
+                                            padding: '12px',
+                                            borderRadius: '8px',
+                                            background: 'var(--background-secondary-enable)',
+                                            color: 'var(--content-base-enable)',
+                                            fontFamily: 'var(--font-sans)',
+                                            cursor: 'pointer',
                                           }}
                                         >
                                           <div
-                                            data-fill="1"
                                             style={{
-                                              height: '100%',
-                                              width: '0%',
-                                              background: 'var(--content-static-light)',
-                                              transition: 'width .4s linear',
+                                              flex: '1',
+                                              minWidth: '0',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '4px',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                fontWeight: '600',
+                                                letterSpacing: '.04em',
+                                                color: 'var(--content-primary-enable)',
+                                              }}
+                                            >
+                                              BRIEFING
+                                            </span>
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-heading)',
+                                                fontSize: 'var(--text-heading-4-font-size)',
+                                                lineHeight: 'var(--text-heading-4-line-height)',
+                                                fontWeight: '500',
+                                              }}
+                                            >
+                                              {t(v.rev?.name)}
+                                            </span>
+                                            <span
+                                              style={{
+                                                fontSize: 'var(--text-sm-font-size)',
+                                                lineHeight: 'var(--text-sm-line-height)',
+                                                color: 'var(--content-secondary-enable)',
+                                              }}
+                                            >
+                                              {t(v.rev?.homeSub)}
+                                            </span>
+                                          </div>
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              flex: 'none',
+                                              width: '122px',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(v.rev?.cover?.fx)}`}>
+                                              <img src={v.rev?.cover?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={v.rev?.cover?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={v.rev?.cover?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                            <button
+                                              type="button"
+                                              className="lt-vtag lt-vplay lt-sm"
+                                              aria-label="Lire la vidéo"
+                                            >
+                                              <svg
+                                                className="lt-ic-play"
+                                                width="8"
+                                                height="10"
+                                                viewBox="0 0 8 10"
+                                                fill="currentColor"
+                                                aria-hidden="true"
+                                              >
+                                                <path d="M0 0l8 5-8 5z" />
+                                              </svg>
+                                              <svg
+                                                className="lt-ic-pause"
+                                                width="8"
+                                                height="10"
+                                                viewBox="0 0 8 10"
+                                                fill="currentColor"
+                                                aria-hidden="true"
+                                              >
+                                                <path d="M0 0h3v10H0zM5 0h3v10H5z" />
+                                              </svg>
+                                            </button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <DS.Section variant="opinions" label="Opinions et chroniques" mobile={v.yes} />
+                                    </div>
+                                  </div>
+                                </section>
+                                <section
+                                  data-home-vids="1"
+                                  style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}
+                                >
+                                  <DS.Title label="Vidéos" linkLabel="Voir plus" showLink={v.yes} />
+                                  <div
+                                    onScroll={v.hvOnScroll}
+                                    onPointerDown={v.hvDown}
+                                    onPointerMove={v.hvMove}
+                                    onPointerUp={v.hvUp}
+                                    onPointerCancel={v.hvUp}
+                                    style={{
+                                      margin: '0 -16px',
+                                      padding: '0 16px',
+                                      display: 'flex',
+                                      gap: '10px',
+                                      overflowX: 'auto',
+                                      scrollSnapType: 'x mandatory',
+                                      cursor: 'grab',
+                                      touchAction: 'pan-x pan-y',
+                                      overscrollBehaviorX: 'contain',
+                                      scrollPadding: '0 16px',
+                                      scrollbarWidth: 'none',
+                                    }}
+                                  >
+                                    {(v.homeVids || []).map((hv11, i11) => (
+                                      <Fragment key={i11}>
+                                        <div
+                                          role="link"
+                                          tabIndex="0"
+                                          aria-label={hv11?.aria}
+                                          style={{
+                                            flex: '0 0 calc(100% - 28px)',
+                                            scrollSnapAlign: 'start',
+                                            cursor: 'pointer',
+                                          }}
+                                        >
+                                          <div
+                                            data-hvmedia="1"
+                                            style={{
+                                              position: 'relative',
+                                              width: '100%',
+                                              aspectRatio: '4 / 5',
+                                              overflow: 'hidden',
+                                              borderRadius: '4px',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <img
+                                              src={hv11?.poster}
+                                              alt=""
+                                              draggable="false"
+                                              style={{
+                                                position: 'absolute',
+                                                inset: '0',
+                                                width: '100%',
+                                                height: '100%',
+                                                objectFit: 'cover',
+                                              }}
+                                            />
+                                            {hv11?.hasClip ? (
+                                              <>
+                                                <video
+                                                  data-hv={hv11?.i}
+                                                  src={hv11?.clip}
+                                                  muted
+                                                  loop
+                                                  playsInline
+                                                  preload="metadata"
+                                                  style={{
+                                                    position: 'absolute',
+                                                    inset: '0',
+                                                    width: '100%',
+                                                    height: '100%',
+                                                    objectFit: 'cover',
+                                                    pointerEvents: 'none',
+                                                  }}
+                                                />
+                                              </>
+                                            ) : null}
+                                            <div
+                                              aria-hidden="true"
+                                              style={{
+                                                position: 'absolute',
+                                                inset: '0',
+                                                background:
+                                                  'linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
+                                                pointerEvents: 'none',
+                                              }}
+                                            />
+                                            {hv11?.bigPlay ? (
+                                              <>
+                                                <span
+                                                  aria-hidden="true"
+                                                  style={{
+                                                    position: 'absolute',
+                                                    zIndex: '2',
+                                                    left: '50%',
+                                                    top: '42%',
+                                                    transform: 'translate(-50%, -50%)',
+                                                    height: '52px',
+                                                    padding: '0 20px 0 14px',
+                                                    borderRadius: '9999px',
+                                                    background:
+                                                      'color-mix(in srgb, var(--background-static-dark) 72%, transparent)',
+                                                    backdropFilter: 'blur(8px)',
+                                                    WebkitBackdropFilter: 'blur(8px)',
+                                                    color: 'var(--content-static-light)',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    gap: '8px',
+                                                    fontFamily: 'var(--font-sans)',
+                                                    fontSize: 'var(--text-md-font-size)',
+                                                    fontWeight: '500',
+                                                    pointerEvents: 'none',
+                                                  }}
+                                                >
+                                                  <DS.Glyph name="Play" size="24" />
+                                                  {t(hv11?.dur)}
+                                                </span>
+                                              </>
+                                            ) : null}
+                                            {hv11?.smallDur ? (
+                                              <>
+                                                <span
+                                                  style={{
+                                                    position: 'absolute',
+                                                    left: '10px',
+                                                    top: '10px',
+                                                    height: '24px',
+                                                    padding: '0 8px 0 4px',
+                                                    borderRadius: '9999px',
+                                                    background: 'var(--background-scrim)',
+                                                    color: 'var(--content-static-light)',
+                                                    fontSize: 'var(--text-xs-font-size)',
+                                                    fontWeight: '600',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    gap: '2px',
+                                                  }}
+                                                >
+                                                  <DS.Glyph name="Play" size="16" />
+                                                  {t(hv11?.dur)}
+                                                </span>
+                                              </>
+                                            ) : null}
+                                            <div
+                                              style={{
+                                                position: 'absolute',
+                                                left: '14px',
+                                                right: '14px',
+                                                bottom: '22px',
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                gap: '8px',
+                                                color: 'var(--content-static-light)',
+                                                pointerEvents: 'none',
+                                              }}
+                                            >
+                                              {hv11?.subOn ? (
+                                                <>
+                                                  <span
+                                                    style={{
+                                                      alignSelf: 'center',
+                                                      textAlign: 'center',
+                                                      padding: '3px 8px',
+                                                      borderRadius: '4px',
+                                                      background: 'var(--background-scrim)',
+                                                      fontSize: 'var(--text-sm-font-size)',
+                                                      lineHeight: 'var(--text-sm-line-height)',
+                                                      fontWeight: '500',
+                                                    }}
+                                                  >
+                                                    {t(hv11?.sub)}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                              {hv11?.showTitle ? (
+                                                <>
+                                                  <span
+                                                    style={{
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      fontWeight: '600',
+                                                      letterSpacing: '.04em',
+                                                      textTransform: 'uppercase',
+                                                    }}
+                                                  >
+                                                    Vidéo · {t(hv11?.rub)}
+                                                  </span>
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontSize: 'var(--text-lg-font-size)',
+                                                      lineHeight: 'var(--text-lg-line-height)',
+                                                      fontWeight: '500',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {t(hv11?.title)}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                            </div>
+                                            <button
+                                              type="button"
+                                              data-hvmute="1"
+                                              aria-label="Activer le son"
+                                              style={{
+                                                position: 'absolute',
+                                                zIndex: '3',
+                                                right: '6px',
+                                                top: '6px',
+                                                width: '44px',
+                                                height: '44px',
+                                                padding: '0',
+                                                border: '0',
+                                                borderRadius: '9999px',
+                                                background: 'transparent',
+                                                color: 'var(--content-static-light)',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                cursor: 'pointer',
+                                                pointerEvents: 'auto',
+                                              }}
+                                            >
+                                              <span
+                                                style={{
+                                                  width: '32px',
+                                                  height: '32px',
+                                                  borderRadius: '9999px',
+                                                  background: 'var(--background-scrim)',
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'center',
+                                                }}
+                                              >
+                                                <span className="hvm-off" style={{ display: 'flex' }}>
+                                                  <DS.Glyph name="Mute" size="18" />
+                                                </span>
+                                                <span className="hvm-on" style={{ display: 'flex' }}>
+                                                  <DS.Glyph name="Volume" size="18" />
+                                                </span>
+                                              </span>
+                                            </button>
+                                            <div
+                                              data-hvprog="1"
+                                              data-scrub="1"
+                                              role="slider"
+                                              aria-label="Progression de la vidéo"
+                                              style={{
+                                                position: 'absolute',
+                                                zIndex: '4',
+                                                left: '0',
+                                                right: '0',
+                                                bottom: '0',
+                                                height: '32px',
+                                                display: 'flex',
+                                                alignItems: 'flex-end',
+                                                opacity: '0',
+                                                transition: 'opacity .2s',
+                                                pointerEvents: 'auto',
+                                              }}
+                                            >
+                                              <div
+                                                className="lt-trk"
+                                                style={{
+                                                  width: '100%',
+                                                  background:
+                                                    'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
+                                                }}
+                                              >
+                                                <div
+                                                  data-fill="1"
+                                                  style={{
+                                                    height: '100%',
+                                                    width: '0%',
+                                                    background: 'var(--content-static-light)',
+                                                    transition: 'width .4s linear',
+                                                  }}
+                                                />
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                  </div>
+                                  <div
+                                    aria-hidden="true"
+                                    style={{
+                                      position: 'relative',
+                                      height: '4px',
+                                      margin: '0 auto',
+                                      width: '120px',
+                                      borderRadius: '9999px',
+                                      background: 'var(--border-secondary-enable)',
+                                      overflow: 'hidden',
+                                    }}
+                                  >
+                                    <div
+                                      data-hvthumb="1"
+                                      style={{
+                                        position: 'absolute',
+                                        top: '0',
+                                        bottom: '0',
+                                        left: `${s(v.hvBar?.left)}`,
+                                        width: `${s(v.hvBar?.width)}`,
+                                        borderRadius: '9999px',
+                                        background: 'var(--content-base-enable)',
+                                        transition: 'left .12s linear',
+                                      }}
+                                    />
+                                  </div>
+                                  <span
+                                    style={{
+                                      alignSelf: 'center',
+                                      marginTop: '-8px',
+                                      fontFamily: 'var(--font-sans)',
+                                      fontSize: 'var(--text-xs-font-size)',
+                                      lineHeight: 'var(--text-xs-line-height)',
+                                      color: 'var(--content-secondary-enable)',
+                                    }}
+                                    data-hvlabel="1"
+                                  >
+                                    {t(v.hvBar?.label)}
+                                  </span>
+                                </section>
+                                <section
+                                  style={{
+                                    padding: '20px',
+                                    background: 'var(--background-base-enable)',
+                                    boxShadow: 'var(--shadow-sm, 0 1px 3px rgba(0,0,0,.08))',
+                                  }}
+                                >
+                                  <div style={{ marginBottom: '20px' }}>
+                                    <DS.Title label="Le choix de la rédaction" linkLabel="Voir plus" showLink={v.no} />
+                                  </div>
+                                  <div
+                                    style={{
+                                      display: 'grid',
+                                      gridTemplateColumns: 'repeat(4, minmax(0,1fr))',
+                                      gap: '20px',
+                                    }}
+                                  >
+                                    {(v.dh?.choix || []).map((it12, i12) => (
+                                      <Fragment key={i12}>
+                                        <div
+                                          data-gif={it12?.key}
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={it12?.read}
+                                          aria-label={it12?.title}
+                                          className=""
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '8px',
+                                            cursor: 'pointer',
+                                            minWidth: '0',
+                                          }}
+                                        >
+                                          {it12?.isVid ? (
+                                            <>
+                                              <div
+                                                className="lt-gifbox"
+                                                style={{
+                                                  position: 'relative',
+                                                  width: '100%',
+                                                  aspectRatio: `${s(it12?.ar)}`,
+                                                  overflow: 'hidden',
+                                                  background: 'var(--background-static-dark-raised)',
+                                                }}
+                                              >
+                                                <div className={`lt-mont ${s(it12?.fx)}`}>
+                                                  <img src={it12?.s1} alt="" draggable="false" className="lt-m1" />
+                                                  <img src={it12?.s2} alt="" draggable="false" className="lt-m2" />
+                                                  <img src={it12?.s3} alt="" draggable="false" className="lt-m3" />
+                                                  <span className="lt-fxl" aria-hidden="true" />
+                                                </div>
+                                              </div>
+                                            </>
+                                          ) : null}
+                                          {it12?.isImg ? (
+                                            <>
+                                              <div
+                                                style={{
+                                                  position: 'relative',
+                                                  width: '100%',
+                                                  aspectRatio: `${s(it12?.ar)}`,
+                                                  overflow: 'hidden',
+                                                  background: 'var(--background-secondary-enable)',
+                                                }}
+                                              >
+                                                <img
+                                                  src={it12?.img}
+                                                  alt=""
+                                                  draggable="false"
+                                                  style={{
+                                                    position: 'absolute',
+                                                    inset: '0',
+                                                    width: '100%',
+                                                    height: '100%',
+                                                    objectFit: 'cover',
+                                                  }}
+                                                />
+                                              </div>
+                                            </>
+                                          ) : null}
+                                          <h3
+                                            style={{
+                                              margin: '0',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontWeight: '500',
+                                              fontSize: `${s(it12?.fs)}`,
+                                              lineHeight: '1.2',
+                                              color: 'var(--content-base-enable)',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {it12?.live ? (
+                                              <>
+                                                <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                  ● En direct –{' '}
+                                                </span>
+                                              </>
+                                            ) : null}
+                                            {t(it12?.title)}
+                                          </h3>
+                                          {it12?.hasChapo ? (
+                                            <>
+                                              <p
+                                                style={{
+                                                  margin: '0',
+                                                  fontFamily: 'var(--font-sans)',
+                                                  fontSize: 'var(--text-sm-font-size)',
+                                                  lineHeight: 'var(--text-sm-line-height)',
+                                                  color: 'var(--content-secondary-enable)',
+                                                }}
+                                              >
+                                                {t(it12?.chapo)}
+                                              </p>
+                                            </>
+                                          ) : null}
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(it12?.meta)}
+                                          </span>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                  </div>
+                                </section>
+                                {(v.dh?.secs || []).map((sx13, i13) => (
+                                  <Fragment key={i13}>
+                                    <section>
+                                      <div style={{ marginBottom: '20px' }}>
+                                        <DS.Title label={sx13?.name} linkLabel="Voir plus" showLink={v.yes} />
+                                      </div>
+                                      {sx13?.wide ? (
+                                        <>
+                                          <div
+                                            style={{
+                                              display: 'grid',
+                                              gridTemplateColumns: 'minmax(0,3fr) minmax(0,1fr)',
+                                              gap: '20px',
+                                              alignItems: 'start',
+                                            }}
+                                          >
+                                            {(sx13?.big || []).map((it14, i14) => (
+                                              <Fragment key={i14}>
+                                                <div
+                                                  data-gif={it14?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it14?.read}
+                                                  aria-label={it14?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it14?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it14?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it14?.fx)}`}>
+                                                          <img
+                                                            src={it14?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it14?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it14?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it14?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it14?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it14?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it14?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it14?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it14?.title)}
+                                                  </h3>
+                                                  {it14?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it14?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it14?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+                                              {(sx13?.side || []).map((it15, i15) => (
+                                                <Fragment key={i15}>
+                                                  <div
+                                                    data-gif={it15?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it15?.read}
+                                                    aria-label={it15?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it15?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it15?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it15?.fx)}`}>
+                                                            <img
+                                                              src={it15?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it15?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it15?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it15?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it15?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it15?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it15?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it15?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it15?.title)}
+                                                    </h3>
+                                                    {it15?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it15?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it15?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </div>
+                                        </>
+                                      ) : null}
+                                      {sx13?.half ? (
+                                        <>
+                                          <div
+                                            style={{
+                                              display: 'grid',
+                                              gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)',
+                                              gap: '20px',
+                                              alignItems: 'start',
+                                            }}
+                                          >
+                                            {(sx13?.big || []).map((it16, i16) => (
+                                              <Fragment key={i16}>
+                                                <div
+                                                  data-gif={it16?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it16?.read}
+                                                  aria-label={it16?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it16?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it16?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it16?.fx)}`}>
+                                                          <img
+                                                            src={it16?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it16?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it16?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it16?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it16?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it16?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it16?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it16?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it16?.title)}
+                                                  </h3>
+                                                  {it16?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it16?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it16?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                            {(sx13?.cols || []).map((col17, i17) => (
+                                              <Fragment key={i17}>
+                                                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                                                  {(col17?.items || []).map((it18, i18) => (
+                                                    <Fragment key={i18}>
+                                                      <div
+                                                        style={{
+                                                          paddingBottom: '14px',
+                                                          borderBottom: '1px solid var(--border-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <div
+                                                          data-gif={it18?.key}
+                                                          role="link"
+                                                          tabIndex="0"
+                                                          onClick={it18?.read}
+                                                          aria-label={it18?.title}
+                                                          className=""
+                                                          style={{
+                                                            display: 'flex',
+                                                            flexDirection: 'column',
+                                                            gap: '8px',
+                                                            cursor: 'pointer',
+                                                            minWidth: '0',
+                                                          }}
+                                                        >
+                                                          {it18?.isVid ? (
+                                                            <>
+                                                              <div
+                                                                className="lt-gifbox"
+                                                                style={{
+                                                                  position: 'relative',
+                                                                  width: '100%',
+                                                                  aspectRatio: `${s(it18?.ar)}`,
+                                                                  overflow: 'hidden',
+                                                                  background: 'var(--background-static-dark-raised)',
+                                                                }}
+                                                              >
+                                                                <div className={`lt-mont ${s(it18?.fx)}`}>
+                                                                  <img
+                                                                    src={it18?.s1}
+                                                                    alt=""
+                                                                    draggable="false"
+                                                                    className="lt-m1"
+                                                                  />
+                                                                  <img
+                                                                    src={it18?.s2}
+                                                                    alt=""
+                                                                    draggable="false"
+                                                                    className="lt-m2"
+                                                                  />
+                                                                  <img
+                                                                    src={it18?.s3}
+                                                                    alt=""
+                                                                    draggable="false"
+                                                                    className="lt-m3"
+                                                                  />
+                                                                  <span className="lt-fxl" aria-hidden="true" />
+                                                                </div>
+                                                              </div>
+                                                            </>
+                                                          ) : null}
+                                                          {it18?.isImg ? (
+                                                            <>
+                                                              <div
+                                                                style={{
+                                                                  position: 'relative',
+                                                                  width: '100%',
+                                                                  aspectRatio: `${s(it18?.ar)}`,
+                                                                  overflow: 'hidden',
+                                                                  background: 'var(--background-secondary-enable)',
+                                                                }}
+                                                              >
+                                                                <img
+                                                                  src={it18?.img}
+                                                                  alt=""
+                                                                  draggable="false"
+                                                                  style={{
+                                                                    position: 'absolute',
+                                                                    inset: '0',
+                                                                    width: '100%',
+                                                                    height: '100%',
+                                                                    objectFit: 'cover',
+                                                                  }}
+                                                                />
+                                                              </div>
+                                                            </>
+                                                          ) : null}
+                                                          <h3
+                                                            style={{
+                                                              margin: '0',
+                                                              fontFamily: 'var(--font-heading)',
+                                                              fontWeight: '500',
+                                                              fontSize: `${s(it18?.fs)}`,
+                                                              lineHeight: '1.2',
+                                                              color: 'var(--content-base-enable)',
+                                                              textWrap: 'pretty',
+                                                            }}
+                                                          >
+                                                            {it18?.live ? (
+                                                              <>
+                                                                <span
+                                                                  style={{ color: 'var(--content-primary-enable)' }}
+                                                                >
+                                                                  ● En direct –{' '}
+                                                                </span>
+                                                              </>
+                                                            ) : null}
+                                                            {t(it18?.title)}
+                                                          </h3>
+                                                          {it18?.hasChapo ? (
+                                                            <>
+                                                              <p
+                                                                style={{
+                                                                  margin: '0',
+                                                                  fontFamily: 'var(--font-sans)',
+                                                                  fontSize: 'var(--text-sm-font-size)',
+                                                                  lineHeight: 'var(--text-sm-line-height)',
+                                                                  color: 'var(--content-secondary-enable)',
+                                                                }}
+                                                              >
+                                                                {t(it18?.chapo)}
+                                                              </p>
+                                                            </>
+                                                          ) : null}
+                                                          <span
+                                                            style={{
+                                                              fontFamily: 'var(--font-sans)',
+                                                              fontSize: 'var(--text-xs-font-size)',
+                                                              lineHeight: 'var(--text-xs-line-height)',
+                                                              color: 'var(--content-tertiary-enable)',
+                                                            }}
+                                                          >
+                                                            {t(it18?.meta)}
+                                                          </span>
+                                                        </div>
+                                                      </div>
+                                                    </Fragment>
+                                                  ))}
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </>
+                                      ) : null}
+                                    </section>
+                                    {sx13?.afterPlusLus ? (
+                                      <>
+                                        <section>
+                                          <div style={{ marginBottom: '20px' }}>
+                                            <DS.Title
+                                              label="Articles les plus lus"
+                                              linkLabel="Voir plus"
+                                              showLink={v.no}
+                                            />
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'grid',
+                                              gridTemplateColumns: '1fr 1fr',
+                                              gridAutoFlow: 'column',
+                                              gridTemplateRows: 'repeat(4, auto)',
+                                              gap: '14px 40px',
+                                            }}
+                                          >
+                                            {(v.dh?.plus || []).map((pl19, i19) => (
+                                              <Fragment key={i19}>
+                                                <div
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={pl19?.read}
+                                                  style={{
+                                                    display: 'flex',
+                                                    gap: '14px',
+                                                    alignItems: 'flex-start',
+                                                    cursor: 'pointer',
+                                                  }}
+                                                >
+                                                  <span
+                                                    style={{
+                                                      flex: 'none',
+                                                      width: '26px',
+                                                      paddingBottom: '2px',
+                                                      borderBottom: '2px solid var(--border-premium-enable)',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontSize: 'var(--text-3xl-font-size)',
+                                                      lineHeight: '1',
+                                                      color: 'var(--content-base-enable)',
+                                                      textAlign: 'center',
+                                                    }}
+                                                  >
+                                                    {t(pl19?.n)}
+                                                  </span>
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontSize: 'var(--text-md-font-size)',
+                                                      lineHeight: '1.25',
+                                                      color: 'var(--content-base-enable)',
+                                                    }}
+                                                  >
+                                                    {t(pl19?.title)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </section>
+                                      </>
+                                    ) : null}
+                                    {sx13?.afterChap ? (
+                                      <>
+                                        <DS.Section variant="chappatte" mobile={v.mob} />
+                                        <div
+                                          aria-label="Publicité"
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'center',
+                                            gap: '6px',
+                                            margin: '8px 0',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            Publicité
+                                          </span>
+                                          <div
+                                            style={{
+                                              width: '970px',
+                                              maxWidth: '100%',
+                                              height: '160px',
+                                              background: 'var(--background-secondary-enable)',
                                             }}
                                           />
                                         </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </Fragment>
-                              ))}
-                            </div>
-                            <div
-                              aria-hidden="true"
-                              style={{
-                                position: 'relative',
-                                height: '4px',
-                                margin: '0 auto',
-                                width: '120px',
-                                borderRadius: '9999px',
-                                background: 'var(--border-secondary-enable)',
-                                overflow: 'hidden',
-                              }}
-                            >
+                                      </>
+                                    ) : null}
+                                  </Fragment>
+                                ))}
+                              </div>
+                            </>
+                          ) : null}
+                          {v.notDeskHome ? (
+                            <>
                               <div
-                                data-hvthumb="1"
-                                style={{
-                                  position: 'absolute',
-                                  top: '0',
-                                  bottom: '0',
-                                  left: `${s(v.hvBar?.left)}`,
-                                  width: `${s(v.hvBar?.width)}`,
-                                  borderRadius: '9999px',
-                                  background: 'var(--content-base-enable)',
-                                  transition: 'left .12s linear',
-                                }}
-                              />
-                            </div>
-                            <span
-                              style={{
-                                alignSelf: 'center',
-                                marginTop: '-8px',
-                                fontFamily: 'var(--font-sans)',
-                                fontSize: 'var(--text-xs-font-size)',
-                                lineHeight: 'var(--text-xs-line-height)',
-                                color: 'var(--content-secondary-enable)',
-                              }}
-                              data-hvlabel="1"
-                            >
-                              {t(v.hvBar?.label)}
-                            </span>
-                          </section>
-                          <DS.Section variant="editorsRail" />
-                          <DS.Section
-                            variant="dossier"
-                            label="Guerre en Ukraine"
-                            mobile={v.mob}
-                            items={v.vb?.dossier?.rest}
-                          />
-                          {(v.vb?.dossier?.leads || []).map((vv8, i8) => (
-                            <Fragment key={i8}>
-                              <div
-                                className="lt-lead"
-                                data-gif={vv8?.key}
                                 role="link"
                                 tabIndex="0"
-                                onClick={vv8?.read}
-                                aria-label={vv8?.vtitle}
+                                onClick={v.openRevue}
+                                aria-label={`Ouvrir ${s(v.rev?.name)}`}
                                 style={{
                                   display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
+                                  gap: '12px',
+                                  alignItems: 'flex-start',
+                                  width: '100%',
+                                  padding: '12px',
+                                  borderRadius: '8px',
+                                  background: 'var(--background-secondary-enable)',
+                                  color: 'var(--content-base-enable)',
+                                  fontFamily: 'var(--font-sans)',
                                   cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
                                 }}
                               >
+                                <div
+                                  style={{
+                                    flex: '1',
+                                    minWidth: '0',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '4px',
+                                  }}
+                                >
+                                  <span
+                                    style={{
+                                      fontSize: 'var(--text-xs-font-size)',
+                                      lineHeight: 'var(--text-xs-line-height)',
+                                      fontWeight: '600',
+                                      letterSpacing: '.04em',
+                                      color: 'var(--content-primary-enable)',
+                                    }}
+                                  >
+                                    BRIEFING
+                                  </span>
+                                  <span
+                                    style={{
+                                      fontFamily: 'var(--font-heading)',
+                                      fontSize: 'var(--text-heading-4-font-size)',
+                                      lineHeight: 'var(--text-heading-4-line-height)',
+                                      fontWeight: '500',
+                                    }}
+                                  >
+                                    {t(v.rev?.name)}
+                                  </span>
+                                  <span
+                                    style={{
+                                      fontSize: 'var(--text-sm-font-size)',
+                                      lineHeight: 'var(--text-sm-line-height)',
+                                      color: 'var(--content-secondary-enable)',
+                                    }}
+                                  >
+                                    {t(v.rev?.homeSub)}
+                                  </span>
+                                </div>
                                 <div
                                   className="lt-gifbox"
                                   style={{
                                     position: 'relative',
-                                    width: '100%',
+                                    flex: 'none',
+                                    width: '122px',
                                     aspectRatio: '16 / 9',
                                     overflow: 'hidden',
                                     background: 'var(--background-static-dark-raised)',
                                   }}
                                 >
-                                  <div className={`lt-mont ${s(vv8?.fx)}`}>
-                                    <img src={vv8?.s1} alt="" draggable="false" className="lt-m1" />
-                                    <img src={vv8?.s2} alt="" draggable="false" className="lt-m2" />
-                                    <img src={vv8?.s3} alt="" draggable="false" className="lt-m3" />
+                                  <div className={`lt-mont ${s(v.rev?.cover?.fx)}`}>
+                                    <img src={v.rev?.cover?.s1} alt="" draggable="false" className="lt-m1" />
+                                    <img src={v.rev?.cover?.s2} alt="" draggable="false" className="lt-m2" />
+                                    <img src={v.rev?.cover?.s3} alt="" draggable="false" className="lt-m3" />
                                     <span className="lt-fxl" aria-hidden="true" />
                                   </div>
-                                </div>
-                                <h3
-                                  style={{
-                                    margin: '0',
-                                    fontFamily: 'var(--font-heading)',
-                                    fontWeight: '500',
-                                    fontSize: 'var(--text-heading-2-font-size)',
-                                    lineHeight: 'var(--text-heading-2-line-height)',
-                                    color: 'var(--content-base-enable)',
-                                    textWrap: 'pretty',
-                                  }}
-                                >
-                                  {t(vv8?.vtitle)}
-                                </h3>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
-                                    }}
-                                  >
-                                    {t(vv8?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
+                                  <button type="button" className="lt-vtag lt-vplay lt-sm" aria-label="Lire la vidéo">
+                                    <svg
+                                      className="lt-ic-play"
+                                      width="8"
+                                      height="10"
+                                      viewBox="0 0 8 10"
+                                      fill="currentColor"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M0 0l8 5-8 5z" />
+                                    </svg>
+                                    <svg
+                                      className="lt-ic-pause"
+                                      width="8"
+                                      height="10"
+                                      viewBox="0 0 8 10"
+                                      fill="currentColor"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M0 0h3v10H0zM5 0h3v10H5z" />
+                                    </svg>
+                                  </button>
                                 </div>
                               </div>
-                            </Fragment>
-                          ))}
-                          <DS.Section variant="mostReadRail" />
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <DS.Title label="Monde" linkLabel="Voir plus" showLink={v.yes} />
-                            {(v.vb?.monde?.leads || []).map((vv9, i9) => (
-                              <Fragment key={i9}>
-                                <div
-                                  className="lt-lead"
-                                  data-gif={vv9?.key}
-                                  role="link"
-                                  tabIndex="0"
-                                  onClick={vv9?.read}
-                                  aria-label={vv9?.vtitle}
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '10px',
-                                    cursor: 'pointer',
-                                    borderBottom: '1px solid var(--border-secondary-enable)',
-                                    paddingBottom: '16px',
-                                  }}
-                                >
+                              <div style={{ margin: '0 -16px', padding: '0 16px' }}>
+                                <DS.Carousel items={v.topItems} />
+                              </div>
+                              {(v.vb?.fort?.leads || []).map((vv20, i20) => (
+                                <Fragment key={i20}>
                                   <div
-                                    className="lt-gifbox"
+                                    className="lt-lead"
+                                    data-gif={vv20?.key}
+                                    role="link"
+                                    tabIndex="0"
+                                    onClick={vv20?.read}
+                                    aria-label={vv20?.vtitle}
                                     style={{
-                                      position: 'relative',
-                                      width: '100%',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv9?.fx)}`}>
-                                      <img src={vv9?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv9?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv9?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                  <h3
-                                    style={{
-                                      margin: '0',
-                                      fontFamily: 'var(--font-heading)',
-                                      fontWeight: '500',
-                                      fontSize: 'var(--text-heading-2-font-size)',
-                                      lineHeight: 'var(--text-heading-2-line-height)',
-                                      color: 'var(--content-base-enable)',
-                                      textWrap: 'pretty',
-                                    }}
-                                  >
-                                    {t(vv9?.vtitle)}
-                                  </h3>
-                                  <div
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'space-between',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <span
-                                      style={{
-                                        fontFamily: 'var(--font-sans)',
-                                        fontSize: 'var(--text-xs-font-size)',
-                                        lineHeight: 'var(--text-xs-line-height)',
-                                        color: 'var(--content-tertiary-enable)',
-                                      }}
-                                    >
-                                      {t(vv9?.rt)} min. de lecture
-                                    </span>
-                                    <DS.CardActions show={v.cardShow} />
-                                  </div>
-                                </div>
-                              </Fragment>
-                            ))}
-                            <div className="lt-notitle">
-                              <DS.Section variant="monde" mobile={v.mob} items={v.vb?.monde?.rest} />
-                            </div>
-                          </div>
-                          {(v.vb?.monde?.list || []).map((vv10, i10) => (
-                            <Fragment key={i10}>
-                              <div
-                                data-gif={vv10?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv10?.read}
-                                aria-label={vv10?.vtitle}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
-                                }}
-                              >
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                                  <div
-                                    style={{
-                                      flex: '1',
-                                      minWidth: '0',
                                       display: 'flex',
                                       flexDirection: 'column',
-                                      gap: '8px',
+                                      gap: '10px',
+                                      cursor: 'pointer',
+                                      borderBottom: '1px solid var(--border-secondary-enable)',
+                                      paddingBottom: '16px',
                                     }}
                                   >
+                                    <div
+                                      className="lt-gifbox"
+                                      style={{
+                                        position: 'relative',
+                                        width: '100%',
+                                        aspectRatio: '16 / 9',
+                                        overflow: 'hidden',
+                                        background: 'var(--background-static-dark-raised)',
+                                      }}
+                                    >
+                                      <div className={`lt-mont ${s(vv20?.fx)}`}>
+                                        <img src={vv20?.s1} alt="" draggable="false" className="lt-m1" />
+                                        <img src={vv20?.s2} alt="" draggable="false" className="lt-m2" />
+                                        <img src={vv20?.s3} alt="" draggable="false" className="lt-m3" />
+                                        <span className="lt-fxl" aria-hidden="true" />
+                                      </div>
+                                    </div>
                                     <h3
                                       style={{
                                         margin: '0',
                                         fontFamily: 'var(--font-heading)',
                                         fontWeight: '500',
-                                        fontSize: 'var(--text-heading-4-font-size)',
-                                        lineHeight: 'var(--text-heading-4-line-height)',
-                                        color: 'var(--content-base-enable)',
-                                        textWrap: 'pretty',
-                                      }}
-                                    >
-                                      {t(vv10?.vtitle)}
-                                    </h3>
-                                  </div>
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      flex: 'none',
-                                      width: '122px',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv10?.fx)}`}>
-                                      <img src={vv10?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv10?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv10?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                </div>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
-                                    }}
-                                  >
-                                    {t(vv10?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
-                                </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <DS.Title label="Suisse" linkLabel="Voir plus" showLink={v.yes} />
-                            {(v.vb?.suisse?.leads || []).map((vv11, i11) => (
-                              <Fragment key={i11}>
-                                <div
-                                  className="lt-lead"
-                                  data-gif={vv11?.key}
-                                  role="link"
-                                  tabIndex="0"
-                                  onClick={vv11?.read}
-                                  aria-label={vv11?.vtitle}
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '10px',
-                                    cursor: 'pointer',
-                                    borderBottom: '1px solid var(--border-secondary-enable)',
-                                    paddingBottom: '16px',
-                                  }}
-                                >
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      width: '100%',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv11?.fx)}`}>
-                                      <img src={vv11?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv11?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv11?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                  <h3
-                                    style={{
-                                      margin: '0',
-                                      fontFamily: 'var(--font-heading)',
-                                      fontWeight: '500',
-                                      fontSize: 'var(--text-heading-2-font-size)',
-                                      lineHeight: 'var(--text-heading-2-line-height)',
-                                      color: 'var(--content-base-enable)',
-                                      textWrap: 'pretty',
-                                    }}
-                                  >
-                                    {t(vv11?.vtitle)}
-                                  </h3>
-                                  <div
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'space-between',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <span
-                                      style={{
-                                        fontFamily: 'var(--font-sans)',
-                                        fontSize: 'var(--text-xs-font-size)',
-                                        lineHeight: 'var(--text-xs-line-height)',
-                                        color: 'var(--content-tertiary-enable)',
-                                      }}
-                                    >
-                                      {t(vv11?.rt)} min. de lecture
-                                    </span>
-                                    <DS.CardActions show={v.cardShow} />
-                                  </div>
-                                </div>
-                              </Fragment>
-                            ))}
-                            <div className="lt-notitle">
-                              <DS.Section variant="suisse" mobile={v.mob} items={v.vb?.suisse?.rest} />
-                            </div>
-                          </div>
-                          {(v.vb?.suisse?.list || []).map((vv12, i12) => (
-                            <Fragment key={i12}>
-                              <div
-                                data-gif={vv12?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv12?.read}
-                                aria-label={vv12?.vtitle}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
-                                }}
-                              >
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                                  <div
-                                    style={{
-                                      flex: '1',
-                                      minWidth: '0',
-                                      display: 'flex',
-                                      flexDirection: 'column',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <h3
-                                      style={{
-                                        margin: '0',
-                                        fontFamily: 'var(--font-heading)',
-                                        fontWeight: '500',
-                                        fontSize: 'var(--text-heading-4-font-size)',
-                                        lineHeight: 'var(--text-heading-4-line-height)',
-                                        color: 'var(--content-base-enable)',
-                                        textWrap: 'pretty',
-                                      }}
-                                    >
-                                      {t(vv12?.vtitle)}
-                                    </h3>
-                                  </div>
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      flex: 'none',
-                                      width: '122px',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv12?.fx)}`}>
-                                      <img src={vv12?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv12?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv12?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                </div>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
-                                    }}
-                                  >
-                                    {t(vv12?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
-                                </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <DS.Title label="Économie" linkLabel="Voir plus" showLink={v.yes} />
-                            {(v.vb?.economie?.leads || []).map((vv13, i13) => (
-                              <Fragment key={i13}>
-                                <div
-                                  className="lt-lead"
-                                  data-gif={vv13?.key}
-                                  role="link"
-                                  tabIndex="0"
-                                  onClick={vv13?.read}
-                                  aria-label={vv13?.vtitle}
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '10px',
-                                    cursor: 'pointer',
-                                    borderBottom: '1px solid var(--border-secondary-enable)',
-                                    paddingBottom: '16px',
-                                  }}
-                                >
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      width: '100%',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv13?.fx)}`}>
-                                      <img src={vv13?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv13?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv13?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                  <h3
-                                    style={{
-                                      margin: '0',
-                                      fontFamily: 'var(--font-heading)',
-                                      fontWeight: '500',
-                                      fontSize: 'var(--text-heading-2-font-size)',
-                                      lineHeight: 'var(--text-heading-2-line-height)',
-                                      color: 'var(--content-base-enable)',
-                                      textWrap: 'pretty',
-                                    }}
-                                  >
-                                    {t(vv13?.vtitle)}
-                                  </h3>
-                                  <div
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'space-between',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <span
-                                      style={{
-                                        fontFamily: 'var(--font-sans)',
-                                        fontSize: 'var(--text-xs-font-size)',
-                                        lineHeight: 'var(--text-xs-line-height)',
-                                        color: 'var(--content-tertiary-enable)',
-                                      }}
-                                    >
-                                      {t(vv13?.rt)} min. de lecture
-                                    </span>
-                                    <DS.CardActions show={v.cardShow} />
-                                  </div>
-                                </div>
-                              </Fragment>
-                            ))}
-                            <div className="lt-notitle">
-                              <DS.Section variant="economie" mobile={v.mob} items={v.vb?.economie?.rest} />
-                            </div>
-                          </div>
-                          {(v.vb?.economie?.list || []).map((vv14, i14) => (
-                            <Fragment key={i14}>
-                              <div
-                                data-gif={vv14?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv14?.read}
-                                aria-label={vv14?.vtitle}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
-                                }}
-                              >
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                                  <div
-                                    style={{
-                                      flex: '1',
-                                      minWidth: '0',
-                                      display: 'flex',
-                                      flexDirection: 'column',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <h3
-                                      style={{
-                                        margin: '0',
-                                        fontFamily: 'var(--font-heading)',
-                                        fontWeight: '500',
-                                        fontSize: 'var(--text-heading-4-font-size)',
-                                        lineHeight: 'var(--text-heading-4-line-height)',
-                                        color: 'var(--content-base-enable)',
-                                        textWrap: 'pretty',
-                                      }}
-                                    >
-                                      {t(vv14?.vtitle)}
-                                    </h3>
-                                  </div>
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      flex: 'none',
-                                      width: '122px',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv14?.fx)}`}>
-                                      <img src={vv14?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv14?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv14?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                </div>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
-                                    }}
-                                  >
-                                    {t(vv14?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
-                                </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          <DS.Section variant="chappatte" mobile={v.mob} />
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <DS.Title label="Sciences" linkLabel="Voir plus" showLink={v.yes} />
-                            {(v.vb?.sciences?.leads || []).map((vv15, i15) => (
-                              <Fragment key={i15}>
-                                <div
-                                  className="lt-lead"
-                                  data-gif={vv15?.key}
-                                  role="link"
-                                  tabIndex="0"
-                                  onClick={vv15?.read}
-                                  aria-label={vv15?.vtitle}
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '10px',
-                                    cursor: 'pointer',
-                                    borderBottom: '1px solid var(--border-secondary-enable)',
-                                    paddingBottom: '16px',
-                                  }}
-                                >
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      width: '100%',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv15?.fx)}`}>
-                                      <img src={vv15?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv15?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv15?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                  <h3
-                                    style={{
-                                      margin: '0',
-                                      fontFamily: 'var(--font-heading)',
-                                      fontWeight: '500',
-                                      fontSize: 'var(--text-heading-2-font-size)',
-                                      lineHeight: 'var(--text-heading-2-line-height)',
-                                      color: 'var(--content-base-enable)',
-                                      textWrap: 'pretty',
-                                    }}
-                                  >
-                                    {t(vv15?.vtitle)}
-                                  </h3>
-                                  <div
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'space-between',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <span
-                                      style={{
-                                        fontFamily: 'var(--font-sans)',
-                                        fontSize: 'var(--text-xs-font-size)',
-                                        lineHeight: 'var(--text-xs-line-height)',
-                                        color: 'var(--content-tertiary-enable)',
-                                      }}
-                                    >
-                                      {t(vv15?.rt)} min. de lecture
-                                    </span>
-                                    <DS.CardActions show={v.cardShow} />
-                                  </div>
-                                </div>
-                              </Fragment>
-                            ))}
-                            <div className="lt-notitle">
-                              <DS.Section variant="sciences" mobile={v.mob} items={v.vb?.sciences?.rest} />
-                            </div>
-                          </div>
-                          {(v.vb?.sciences?.list || []).map((vv16, i16) => (
-                            <Fragment key={i16}>
-                              <div
-                                data-gif={vv16?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv16?.read}
-                                aria-label={vv16?.vtitle}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
-                                }}
-                              >
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                                  <div
-                                    style={{
-                                      flex: '1',
-                                      minWidth: '0',
-                                      display: 'flex',
-                                      flexDirection: 'column',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <h3
-                                      style={{
-                                        margin: '0',
-                                        fontFamily: 'var(--font-heading)',
-                                        fontWeight: '500',
-                                        fontSize: 'var(--text-heading-4-font-size)',
-                                        lineHeight: 'var(--text-heading-4-line-height)',
-                                        color: 'var(--content-base-enable)',
-                                        textWrap: 'pretty',
-                                      }}
-                                    >
-                                      {t(vv16?.vtitle)}
-                                    </h3>
-                                  </div>
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      flex: 'none',
-                                      width: '122px',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv16?.fx)}`}>
-                                      <img src={vv16?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv16?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv16?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                </div>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
-                                    }}
-                                  >
-                                    {t(vv16?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
-                                </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <DS.Title label="Culture" linkLabel="Voir plus" showLink={v.yes} />
-                            {(v.vb?.culture?.leads || []).map((vv17, i17) => (
-                              <Fragment key={i17}>
-                                <div
-                                  className="lt-lead"
-                                  data-gif={vv17?.key}
-                                  role="link"
-                                  tabIndex="0"
-                                  onClick={vv17?.read}
-                                  aria-label={vv17?.vtitle}
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '10px',
-                                    cursor: 'pointer',
-                                    borderBottom: '1px solid var(--border-secondary-enable)',
-                                    paddingBottom: '16px',
-                                  }}
-                                >
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      width: '100%',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv17?.fx)}`}>
-                                      <img src={vv17?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv17?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv17?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                  <h3
-                                    style={{
-                                      margin: '0',
-                                      fontFamily: 'var(--font-heading)',
-                                      fontWeight: '500',
-                                      fontSize: 'var(--text-heading-2-font-size)',
-                                      lineHeight: 'var(--text-heading-2-line-height)',
-                                      color: 'var(--content-base-enable)',
-                                      textWrap: 'pretty',
-                                    }}
-                                  >
-                                    {t(vv17?.vtitle)}
-                                  </h3>
-                                  <div
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'space-between',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <span
-                                      style={{
-                                        fontFamily: 'var(--font-sans)',
-                                        fontSize: 'var(--text-xs-font-size)',
-                                        lineHeight: 'var(--text-xs-line-height)',
-                                        color: 'var(--content-tertiary-enable)',
-                                      }}
-                                    >
-                                      {t(vv17?.rt)} min. de lecture
-                                    </span>
-                                    <DS.CardActions show={v.cardShow} />
-                                  </div>
-                                </div>
-                              </Fragment>
-                            ))}
-                            <div className="lt-notitle">
-                              <DS.Section variant="culture" mobile={v.mob} items={v.vb?.culture?.rest} />
-                            </div>
-                          </div>
-                          {(v.vb?.culture?.list || []).map((vv18, i18) => (
-                            <Fragment key={i18}>
-                              <div
-                                data-gif={vv18?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv18?.read}
-                                aria-label={vv18?.vtitle}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
-                                }}
-                              >
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                                  <div
-                                    style={{
-                                      flex: '1',
-                                      minWidth: '0',
-                                      display: 'flex',
-                                      flexDirection: 'column',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <h3
-                                      style={{
-                                        margin: '0',
-                                        fontFamily: 'var(--font-heading)',
-                                        fontWeight: '500',
-                                        fontSize: 'var(--text-heading-4-font-size)',
-                                        lineHeight: 'var(--text-heading-4-line-height)',
-                                        color: 'var(--content-base-enable)',
-                                        textWrap: 'pretty',
-                                      }}
-                                    >
-                                      {t(vv18?.vtitle)}
-                                    </h3>
-                                  </div>
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      flex: 'none',
-                                      width: '122px',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv18?.fx)}`}>
-                                      <img src={vv18?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv18?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv18?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                </div>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
-                                    }}
-                                  >
-                                    {t(vv18?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
-                                </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          <DS.Section variant="podcastsRail" />
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <DS.Title label="Sport" linkLabel="Voir plus" showLink={v.yes} />
-                            {(v.vb?.sport?.leads || []).map((vv19, i19) => (
-                              <Fragment key={i19}>
-                                <div
-                                  className="lt-lead"
-                                  data-gif={vv19?.key}
-                                  role="link"
-                                  tabIndex="0"
-                                  onClick={vv19?.read}
-                                  aria-label={vv19?.vtitle}
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '10px',
-                                    cursor: 'pointer',
-                                    borderBottom: '1px solid var(--border-secondary-enable)',
-                                    paddingBottom: '16px',
-                                  }}
-                                >
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      width: '100%',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv19?.fx)}`}>
-                                      <img src={vv19?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv19?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv19?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
-                                    </div>
-                                  </div>
-                                  <h3
-                                    style={{
-                                      margin: '0',
-                                      fontFamily: 'var(--font-heading)',
-                                      fontWeight: '500',
-                                      fontSize: 'var(--text-heading-2-font-size)',
-                                      lineHeight: 'var(--text-heading-2-line-height)',
-                                      color: 'var(--content-base-enable)',
-                                      textWrap: 'pretty',
-                                    }}
-                                  >
-                                    {t(vv19?.vtitle)}
-                                  </h3>
-                                  <div
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'space-between',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <span
-                                      style={{
-                                        fontFamily: 'var(--font-sans)',
-                                        fontSize: 'var(--text-xs-font-size)',
-                                        lineHeight: 'var(--text-xs-line-height)',
-                                        color: 'var(--content-tertiary-enable)',
-                                      }}
-                                    >
-                                      {t(vv19?.rt)} min. de lecture
-                                    </span>
-                                    <DS.CardActions show={v.cardShow} />
-                                  </div>
-                                </div>
-                              </Fragment>
-                            ))}
-                            <div className="lt-notitle">
-                              <DS.Section variant="sport" mobile={v.mob} items={v.vb?.sport?.rest} />
-                            </div>
-                          </div>
-                          {(v.vb?.sport?.list || []).map((vv20, i20) => (
-                            <Fragment key={i20}>
-                              <div
-                                data-gif={vv20?.key}
-                                role="link"
-                                tabIndex="0"
-                                onClick={vv20?.read}
-                                aria-label={vv20?.vtitle}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '10px',
-                                  cursor: 'pointer',
-                                  borderTop: '1px solid var(--border-secondary-enable)',
-                                  paddingTop: '16px',
-                                }}
-                              >
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                                  <div
-                                    style={{
-                                      flex: '1',
-                                      minWidth: '0',
-                                      display: 'flex',
-                                      flexDirection: 'column',
-                                      gap: '8px',
-                                    }}
-                                  >
-                                    <h3
-                                      style={{
-                                        margin: '0',
-                                        fontFamily: 'var(--font-heading)',
-                                        fontWeight: '500',
-                                        fontSize: 'var(--text-heading-4-font-size)',
-                                        lineHeight: 'var(--text-heading-4-line-height)',
+                                        fontSize: 'var(--text-heading-2-font-size)',
+                                        lineHeight: 'var(--text-heading-2-line-height)',
                                         color: 'var(--content-base-enable)',
                                         textWrap: 'pretty',
                                       }}
                                     >
                                       {t(vv20?.vtitle)}
                                     </h3>
-                                  </div>
-                                  <div
-                                    className="lt-gifbox"
-                                    style={{
-                                      position: 'relative',
-                                      flex: 'none',
-                                      width: '122px',
-                                      aspectRatio: '16 / 9',
-                                      overflow: 'hidden',
-                                      background: 'var(--background-static-dark-raised)',
-                                    }}
-                                  >
-                                    <div className={`lt-mont ${s(vv20?.fx)}`}>
-                                      <img src={vv20?.s1} alt="" draggable="false" className="lt-m1" />
-                                      <img src={vv20?.s2} alt="" draggable="false" className="lt-m2" />
-                                      <img src={vv20?.s3} alt="" draggable="false" className="lt-m3" />
-                                      <span className="lt-fxl" aria-hidden="true" />
+                                    <div
+                                      style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        gap: '8px',
+                                      }}
+                                    >
+                                      <span
+                                        style={{
+                                          fontFamily: 'var(--font-sans)',
+                                          fontSize: 'var(--text-xs-font-size)',
+                                          lineHeight: 'var(--text-xs-line-height)',
+                                          color: 'var(--content-tertiary-enable)',
+                                        }}
+                                      >
+                                        {t(vv20?.rt)} min. de lecture
+                                      </span>
+                                      <DS.CardActions show={v.cardShow} />
                                     </div>
                                   </div>
-                                </div>
-                                <div
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: '8px',
-                                  }}
-                                >
-                                  <span
+                                </Fragment>
+                              ))}
+                              {v.notTabHome ? (
+                                <>
+                                  <div className="lt-notitle">
+                                    <DS.Section
+                                      variant="regions"
+                                      label="Le Temps fort"
+                                      mobile={v.mob}
+                                      items={v.vb?.fort?.rest}
+                                    />
+                                  </div>
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  <div
                                     style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      lineHeight: 'var(--text-xs-line-height)',
-                                      color: 'var(--content-tertiary-enable)',
+                                      display: 'grid',
+                                      gridTemplateColumns: 'repeat(2, minmax(0,1fr))',
+                                      columnGap: '32px',
                                     }}
                                   >
-                                    {t(vv20?.rt)} min. de lecture
-                                  </span>
-                                  <DS.CardActions show={v.cardShow} />
+                                    {(v.dh?.t_fort || []).map((it21, i21) => (
+                                      <Fragment key={i21}>
+                                        <div
+                                          style={{
+                                            padding: '16px 0',
+                                            borderBottom: '1px solid var(--border-secondary-enable)',
+                                          }}
+                                        >
+                                          <div
+                                            data-gif={it21?.key}
+                                            role="link"
+                                            tabIndex="0"
+                                            onClick={it21?.read}
+                                            aria-label={it21?.title}
+                                            style={{
+                                              display: 'flex',
+                                              gap: '14px',
+                                              alignItems: 'flex-start',
+                                              cursor: 'pointer',
+                                              minWidth: '0',
+                                            }}
+                                          >
+                                            <div
+                                              style={{
+                                                flex: '1',
+                                                minWidth: '0',
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                gap: '8px',
+                                              }}
+                                            >
+                                              <h3
+                                                style={{
+                                                  margin: '0',
+                                                  fontFamily: 'var(--font-heading)',
+                                                  fontWeight: '500',
+                                                  fontSize: 'var(--text-lg-font-size)',
+                                                  lineHeight: '1.2',
+                                                  color: 'var(--content-base-enable)',
+                                                  textWrap: 'pretty',
+                                                }}
+                                              >
+                                                {it21?.live ? (
+                                                  <>
+                                                    <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                      ● En direct –{' '}
+                                                    </span>
+                                                  </>
+                                                ) : null}
+                                                {t(it21?.title)}
+                                              </h3>
+                                              <span
+                                                style={{
+                                                  fontFamily: 'var(--font-sans)',
+                                                  fontSize: 'var(--text-xs-font-size)',
+                                                  lineHeight: 'var(--text-xs-line-height)',
+                                                  color: 'var(--content-tertiary-enable)',
+                                                }}
+                                              >
+                                                {t(it21?.meta)}
+                                              </span>
+                                            </div>
+                                            <div
+                                              style={{
+                                                position: 'relative',
+                                                flex: 'none',
+                                                width: '132px',
+                                                aspectRatio: '3 / 2',
+                                                overflow: 'hidden',
+                                                background: 'var(--background-secondary-enable)',
+                                              }}
+                                            >
+                                              <img
+                                                src={it21?.img}
+                                                alt=""
+                                                draggable="false"
+                                                style={{
+                                                  position: 'absolute',
+                                                  inset: '0',
+                                                  width: '100%',
+                                                  height: '100%',
+                                                  objectFit: 'cover',
+                                                }}
+                                              />
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                  </div>
+                                </>
+                              ) : null}
+                              <DS.Section variant="opinions" label="Chroniques" mobile={v.mob} />
+                              <DS.Section variant="regions" mobile={v.mob} items={v.vb?.regions?.rest} />
+                              {(v.vb?.regions?.list || []).map((vv22, i22) => (
+                                <Fragment key={i22}>
+                                  <div
+                                    data-gif={vv22?.key}
+                                    role="link"
+                                    tabIndex="0"
+                                    onClick={vv22?.read}
+                                    aria-label={vv22?.vtitle}
+                                    style={{
+                                      display: 'flex',
+                                      flexDirection: 'column',
+                                      gap: '10px',
+                                      cursor: 'pointer',
+                                      borderTop: '1px solid var(--border-secondary-enable)',
+                                      paddingTop: '16px',
+                                    }}
+                                  >
+                                    <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                      <div
+                                        style={{
+                                          flex: '1',
+                                          minWidth: '0',
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '8px',
+                                        }}
+                                      >
+                                        <h3
+                                          style={{
+                                            margin: '0',
+                                            fontFamily: 'var(--font-heading)',
+                                            fontWeight: '500',
+                                            fontSize: 'var(--text-heading-4-font-size)',
+                                            lineHeight: 'var(--text-heading-4-line-height)',
+                                            color: 'var(--content-base-enable)',
+                                            textWrap: 'pretty',
+                                          }}
+                                        >
+                                          {t(vv22?.vtitle)}
+                                        </h3>
+                                      </div>
+                                      <div
+                                        className="lt-gifbox"
+                                        style={{
+                                          position: 'relative',
+                                          flex: 'none',
+                                          width: '122px',
+                                          aspectRatio: '16 / 9',
+                                          overflow: 'hidden',
+                                          background: 'var(--background-static-dark-raised)',
+                                        }}
+                                      >
+                                        <div className={`lt-mont ${s(vv22?.fx)}`}>
+                                          <img src={vv22?.s1} alt="" draggable="false" className="lt-m1" />
+                                          <img src={vv22?.s2} alt="" draggable="false" className="lt-m2" />
+                                          <img src={vv22?.s3} alt="" draggable="false" className="lt-m3" />
+                                          <span className="lt-fxl" aria-hidden="true" />
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div
+                                      style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        gap: '8px',
+                                      }}
+                                    >
+                                      <span
+                                        style={{
+                                          fontFamily: 'var(--font-sans)',
+                                          fontSize: 'var(--text-xs-font-size)',
+                                          lineHeight: 'var(--text-xs-line-height)',
+                                          color: 'var(--content-tertiary-enable)',
+                                        }}
+                                      >
+                                        {t(vv22?.rt)} min. de lecture
+                                      </span>
+                                      <DS.CardActions show={v.cardShow} />
+                                    </div>
+                                  </div>
+                                </Fragment>
+                              ))}
+                              <DS.Section variant="suggestedRail" />
+                              <section
+                                data-home-vids="1"
+                                style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}
+                              >
+                                <DS.Title label="Vidéos" linkLabel="Voir plus" showLink={v.yes} />
+                                <div
+                                  onScroll={v.hvOnScroll}
+                                  onPointerDown={v.hvDown}
+                                  onPointerMove={v.hvMove}
+                                  onPointerUp={v.hvUp}
+                                  onPointerCancel={v.hvUp}
+                                  style={{
+                                    margin: '0 -16px',
+                                    padding: '0 16px',
+                                    display: 'flex',
+                                    gap: '10px',
+                                    overflowX: 'auto',
+                                    scrollSnapType: 'x mandatory',
+                                    cursor: 'grab',
+                                    touchAction: 'pan-x pan-y',
+                                    overscrollBehaviorX: 'contain',
+                                    scrollPadding: '0 16px',
+                                    scrollbarWidth: 'none',
+                                  }}
+                                >
+                                  {(v.homeVids || []).map((hv23, i23) => (
+                                    <Fragment key={i23}>
+                                      <div
+                                        role="link"
+                                        tabIndex="0"
+                                        aria-label={hv23?.aria}
+                                        style={{
+                                          flex: '0 0 calc(100% - 28px)',
+                                          scrollSnapAlign: 'start',
+                                          cursor: 'pointer',
+                                        }}
+                                      >
+                                        <div
+                                          data-hvmedia="1"
+                                          style={{
+                                            position: 'relative',
+                                            width: '100%',
+                                            aspectRatio: '4 / 5',
+                                            overflow: 'hidden',
+                                            borderRadius: '4px',
+                                            background: 'var(--background-static-dark-raised)',
+                                          }}
+                                        >
+                                          <img
+                                            src={hv23?.poster}
+                                            alt=""
+                                            draggable="false"
+                                            style={{
+                                              position: 'absolute',
+                                              inset: '0',
+                                              width: '100%',
+                                              height: '100%',
+                                              objectFit: 'cover',
+                                            }}
+                                          />
+                                          {hv23?.hasClip ? (
+                                            <>
+                                              <video
+                                                data-hv={hv23?.i}
+                                                src={hv23?.clip}
+                                                muted
+                                                loop
+                                                playsInline
+                                                preload="metadata"
+                                                style={{
+                                                  position: 'absolute',
+                                                  inset: '0',
+                                                  width: '100%',
+                                                  height: '100%',
+                                                  objectFit: 'cover',
+                                                  pointerEvents: 'none',
+                                                }}
+                                              />
+                                            </>
+                                          ) : null}
+                                          <div
+                                            aria-hidden="true"
+                                            style={{
+                                              position: 'absolute',
+                                              inset: '0',
+                                              background:
+                                                'linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
+                                              pointerEvents: 'none',
+                                            }}
+                                          />
+                                          {hv23?.bigPlay ? (
+                                            <>
+                                              <span
+                                                aria-hidden="true"
+                                                style={{
+                                                  position: 'absolute',
+                                                  zIndex: '2',
+                                                  left: '50%',
+                                                  top: '42%',
+                                                  transform: 'translate(-50%, -50%)',
+                                                  height: '52px',
+                                                  padding: '0 20px 0 14px',
+                                                  borderRadius: '9999px',
+                                                  background:
+                                                    'color-mix(in srgb, var(--background-static-dark) 72%, transparent)',
+                                                  backdropFilter: 'blur(8px)',
+                                                  WebkitBackdropFilter: 'blur(8px)',
+                                                  color: 'var(--content-static-light)',
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  gap: '8px',
+                                                  fontFamily: 'var(--font-sans)',
+                                                  fontSize: 'var(--text-md-font-size)',
+                                                  fontWeight: '500',
+                                                  pointerEvents: 'none',
+                                                }}
+                                              >
+                                                <DS.Glyph name="Play" size="24" />
+                                                {t(hv23?.dur)}
+                                              </span>
+                                            </>
+                                          ) : null}
+                                          {hv23?.smallDur ? (
+                                            <>
+                                              <span
+                                                style={{
+                                                  position: 'absolute',
+                                                  left: '10px',
+                                                  top: '10px',
+                                                  height: '24px',
+                                                  padding: '0 8px 0 4px',
+                                                  borderRadius: '9999px',
+                                                  background: 'var(--background-scrim)',
+                                                  color: 'var(--content-static-light)',
+                                                  fontSize: 'var(--text-xs-font-size)',
+                                                  fontWeight: '600',
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  gap: '2px',
+                                                }}
+                                              >
+                                                <DS.Glyph name="Play" size="16" />
+                                                {t(hv23?.dur)}
+                                              </span>
+                                            </>
+                                          ) : null}
+                                          <div
+                                            style={{
+                                              position: 'absolute',
+                                              left: '14px',
+                                              right: '14px',
+                                              bottom: '22px',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                              color: 'var(--content-static-light)',
+                                              pointerEvents: 'none',
+                                            }}
+                                          >
+                                            {hv23?.subOn ? (
+                                              <>
+                                                <span
+                                                  style={{
+                                                    alignSelf: 'center',
+                                                    textAlign: 'center',
+                                                    padding: '3px 8px',
+                                                    borderRadius: '4px',
+                                                    background: 'var(--background-scrim)',
+                                                    fontSize: 'var(--text-sm-font-size)',
+                                                    lineHeight: 'var(--text-sm-line-height)',
+                                                    fontWeight: '500',
+                                                  }}
+                                                >
+                                                  {t(hv23?.sub)}
+                                                </span>
+                                              </>
+                                            ) : null}
+                                            {hv23?.showTitle ? (
+                                              <>
+                                                <span
+                                                  style={{
+                                                    fontSize: 'var(--text-xs-font-size)',
+                                                    lineHeight: 'var(--text-xs-line-height)',
+                                                    fontWeight: '600',
+                                                    letterSpacing: '.04em',
+                                                    textTransform: 'uppercase',
+                                                  }}
+                                                >
+                                                  Vidéo · {t(hv23?.rub)}
+                                                </span>
+                                                <span
+                                                  style={{
+                                                    fontFamily: 'var(--font-heading)',
+                                                    fontSize: 'var(--text-lg-font-size)',
+                                                    lineHeight: 'var(--text-lg-line-height)',
+                                                    fontWeight: '500',
+                                                    textWrap: 'pretty',
+                                                  }}
+                                                >
+                                                  {t(hv23?.title)}
+                                                </span>
+                                              </>
+                                            ) : null}
+                                          </div>
+                                          <button
+                                            type="button"
+                                            data-hvmute="1"
+                                            aria-label="Activer le son"
+                                            style={{
+                                              position: 'absolute',
+                                              zIndex: '3',
+                                              right: '6px',
+                                              top: '6px',
+                                              width: '44px',
+                                              height: '44px',
+                                              padding: '0',
+                                              border: '0',
+                                              borderRadius: '9999px',
+                                              background: 'transparent',
+                                              color: 'var(--content-static-light)',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'center',
+                                              cursor: 'pointer',
+                                              pointerEvents: 'auto',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                width: '32px',
+                                                height: '32px',
+                                                borderRadius: '9999px',
+                                                background: 'var(--background-scrim)',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                              }}
+                                            >
+                                              <span className="hvm-off" style={{ display: 'flex' }}>
+                                                <DS.Glyph name="Mute" size="18" />
+                                              </span>
+                                              <span className="hvm-on" style={{ display: 'flex' }}>
+                                                <DS.Glyph name="Volume" size="18" />
+                                              </span>
+                                            </span>
+                                          </button>
+                                          <div
+                                            data-hvprog="1"
+                                            data-scrub="1"
+                                            role="slider"
+                                            aria-label="Progression de la vidéo"
+                                            style={{
+                                              position: 'absolute',
+                                              zIndex: '4',
+                                              left: '0',
+                                              right: '0',
+                                              bottom: '0',
+                                              height: '32px',
+                                              display: 'flex',
+                                              alignItems: 'flex-end',
+                                              opacity: '0',
+                                              transition: 'opacity .2s',
+                                              pointerEvents: 'auto',
+                                            }}
+                                          >
+                                            <div
+                                              className="lt-trk"
+                                              style={{
+                                                width: '100%',
+                                                background:
+                                                  'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
+                                              }}
+                                            >
+                                              <div
+                                                data-fill="1"
+                                                style={{
+                                                  height: '100%',
+                                                  width: '0%',
+                                                  background: 'var(--content-static-light)',
+                                                  transition: 'width .4s linear',
+                                                }}
+                                              />
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
                                 </div>
-                              </div>
-                            </Fragment>
-                          ))}
-                          {(v.ovs || []).map((o21, i21) => (
-                            <Fragment key={i21}>
+                                <div
+                                  aria-hidden="true"
+                                  style={{
+                                    position: 'relative',
+                                    height: '4px',
+                                    margin: '0 auto',
+                                    width: '120px',
+                                    borderRadius: '9999px',
+                                    background: 'var(--border-secondary-enable)',
+                                    overflow: 'hidden',
+                                  }}
+                                >
+                                  <div
+                                    data-hvthumb="1"
+                                    style={{
+                                      position: 'absolute',
+                                      top: '0',
+                                      bottom: '0',
+                                      left: `${s(v.hvBar?.left)}`,
+                                      width: `${s(v.hvBar?.width)}`,
+                                      borderRadius: '9999px',
+                                      background: 'var(--content-base-enable)',
+                                      transition: 'left .12s linear',
+                                    }}
+                                  />
+                                </div>
+                                <span
+                                  style={{
+                                    alignSelf: 'center',
+                                    marginTop: '-8px',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-xs-font-size)',
+                                    lineHeight: 'var(--text-xs-line-height)',
+                                    color: 'var(--content-secondary-enable)',
+                                  }}
+                                  data-hvlabel="1"
+                                >
+                                  {t(v.hvBar?.label)}
+                                </span>
+                              </section>
+                              <DS.Section variant="editorsRail" />
+                              {v.notTabHome ? (
+                                <>
+                                  <DS.Section
+                                    variant="dossier"
+                                    label="Guerre en Ukraine"
+                                    mobile={v.mob}
+                                    items={v.vb?.dossier?.rest}
+                                  />
+                                  {(v.vb?.dossier?.leads || []).map((vv24, i24) => (
+                                    <Fragment key={i24}>
+                                      <div
+                                        className="lt-lead"
+                                        data-gif={vv24?.key}
+                                        role="link"
+                                        tabIndex="0"
+                                        onClick={vv24?.read}
+                                        aria-label={vv24?.vtitle}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '10px',
+                                          cursor: 'pointer',
+                                          borderTop: '1px solid var(--border-secondary-enable)',
+                                          paddingTop: '16px',
+                                        }}
+                                      >
+                                        <div
+                                          className="lt-gifbox"
+                                          style={{
+                                            position: 'relative',
+                                            width: '100%',
+                                            aspectRatio: '16 / 9',
+                                            overflow: 'hidden',
+                                            background: 'var(--background-static-dark-raised)',
+                                          }}
+                                        >
+                                          <div className={`lt-mont ${s(vv24?.fx)}`}>
+                                            <img src={vv24?.s1} alt="" draggable="false" className="lt-m1" />
+                                            <img src={vv24?.s2} alt="" draggable="false" className="lt-m2" />
+                                            <img src={vv24?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <span className="lt-fxl" aria-hidden="true" />
+                                          </div>
+                                        </div>
+                                        <h3
+                                          style={{
+                                            margin: '0',
+                                            fontFamily: 'var(--font-heading)',
+                                            fontWeight: '500',
+                                            fontSize: 'var(--text-heading-2-font-size)',
+                                            lineHeight: 'var(--text-heading-2-line-height)',
+                                            color: 'var(--content-base-enable)',
+                                            textWrap: 'pretty',
+                                          }}
+                                        >
+                                          {t(vv24?.vtitle)}
+                                        </h3>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '8px',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(vv24?.rt)} min. de lecture
+                                          </span>
+                                          <DS.CardActions show={v.cardShow} />
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  {(v.dh?.t_dossier || []).map((sx25, i25) => (
+                                    <Fragment key={i25}>
+                                      <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <DS.Title label="Guerre en Ukraine" linkLabel="Voir plus" showLink={v.yes} />
+                                        <div
+                                          style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)',
+                                            gap: '24px',
+                                            alignItems: 'start',
+                                          }}
+                                        >
+                                          <div>
+                                            {(sx25?.big || []).map((it26, i26) => (
+                                              <Fragment key={i26}>
+                                                <div
+                                                  data-gif={it26?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it26?.read}
+                                                  aria-label={it26?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it26?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it26?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it26?.fx)}`}>
+                                                          <img
+                                                            src={it26?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it26?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it26?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it26?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it26?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it26?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it26?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it26?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it26?.title)}
+                                                  </h3>
+                                                  {it26?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it26?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it26?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '20px',
+                                              paddingLeft: '24px',
+                                              borderLeft: '1px solid var(--border-secondary-enable)',
+                                            }}
+                                          >
+                                            {(sx25?.side || []).map((it27, i27) => (
+                                              <Fragment key={i27}>
+                                                <div
+                                                  data-gif={it27?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it27?.read}
+                                                  aria-label={it27?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it27?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it27?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it27?.fx)}`}>
+                                                          <img
+                                                            src={it27?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it27?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it27?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it27?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it27?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it27?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it27?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it27?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it27?.title)}
+                                                  </h3>
+                                                  {it27?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it27?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it27?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </div>
+                                        {sx25?.hasMore ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                                gap: '24px',
+                                                paddingTop: '16px',
+                                                borderTop: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              {(sx25?.more || []).map((it28, i28) => (
+                                                <Fragment key={i28}>
+                                                  <div
+                                                    data-gif={it28?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it28?.read}
+                                                    aria-label={it28?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it28?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it28?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it28?.fx)}`}>
+                                                            <img
+                                                              src={it28?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it28?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it28?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it28?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it28?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it28?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it28?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it28?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it28?.title)}
+                                                    </h3>
+                                                    {it28?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it28?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it28?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </>
+                                        ) : null}
+                                      </section>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              <DS.Section variant="mostReadRail" />
+                              {v.notTabHome ? (
+                                <>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                    <DS.Title label="Monde" linkLabel="Voir plus" showLink={v.yes} />
+                                    {(v.vb?.monde?.leads || []).map((vv29, i29) => (
+                                      <Fragment key={i29}>
+                                        <div
+                                          className="lt-lead"
+                                          data-gif={vv29?.key}
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={vv29?.read}
+                                          aria-label={vv29?.vtitle}
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '10px',
+                                            cursor: 'pointer',
+                                            borderBottom: '1px solid var(--border-secondary-enable)',
+                                            paddingBottom: '16px',
+                                          }}
+                                        >
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              width: '100%',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv29?.fx)}`}>
+                                              <img src={vv29?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv29?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv29?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                          <h3
+                                            style={{
+                                              margin: '0',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontWeight: '500',
+                                              fontSize: 'var(--text-heading-2-font-size)',
+                                              lineHeight: 'var(--text-heading-2-line-height)',
+                                              color: 'var(--content-base-enable)',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {t(vv29?.vtitle)}
+                                          </h3>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'space-between',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(vv29?.rt)} min. de lecture
+                                            </span>
+                                            <DS.CardActions show={v.cardShow} />
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                    <div className="lt-notitle">
+                                      <DS.Section variant="monde" mobile={v.mob} items={v.vb?.monde?.rest} />
+                                    </div>
+                                  </div>
+                                  {(v.vb?.monde?.list || []).map((vv30, i30) => (
+                                    <Fragment key={i30}>
+                                      <div
+                                        data-gif={vv30?.key}
+                                        role="link"
+                                        tabIndex="0"
+                                        onClick={vv30?.read}
+                                        aria-label={vv30?.vtitle}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '10px',
+                                          cursor: 'pointer',
+                                          borderTop: '1px solid var(--border-secondary-enable)',
+                                          paddingTop: '16px',
+                                        }}
+                                      >
+                                        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                          <div
+                                            style={{
+                                              flex: '1',
+                                              minWidth: '0',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: 'var(--text-heading-4-font-size)',
+                                                lineHeight: 'var(--text-heading-4-line-height)',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {t(vv30?.vtitle)}
+                                            </h3>
+                                          </div>
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              flex: 'none',
+                                              width: '122px',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv30?.fx)}`}>
+                                              <img src={vv30?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv30?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv30?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '8px',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(vv30?.rt)} min. de lecture
+                                          </span>
+                                          <DS.CardActions show={v.cardShow} />
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  {(v.dh?.t_monde || []).map((sx31, i31) => (
+                                    <Fragment key={i31}>
+                                      <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <DS.Title label="Monde" linkLabel="Voir plus" showLink={v.yes} />
+                                        <div
+                                          style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)',
+                                            gap: '24px',
+                                            alignItems: 'start',
+                                          }}
+                                        >
+                                          <div>
+                                            {(sx31?.big || []).map((it32, i32) => (
+                                              <Fragment key={i32}>
+                                                <div
+                                                  data-gif={it32?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it32?.read}
+                                                  aria-label={it32?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it32?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it32?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it32?.fx)}`}>
+                                                          <img
+                                                            src={it32?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it32?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it32?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it32?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it32?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it32?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it32?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it32?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it32?.title)}
+                                                  </h3>
+                                                  {it32?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it32?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it32?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '20px',
+                                              paddingLeft: '24px',
+                                              borderLeft: '1px solid var(--border-secondary-enable)',
+                                            }}
+                                          >
+                                            {(sx31?.side || []).map((it33, i33) => (
+                                              <Fragment key={i33}>
+                                                <div
+                                                  data-gif={it33?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it33?.read}
+                                                  aria-label={it33?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it33?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it33?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it33?.fx)}`}>
+                                                          <img
+                                                            src={it33?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it33?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it33?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it33?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it33?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it33?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it33?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it33?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it33?.title)}
+                                                  </h3>
+                                                  {it33?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it33?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it33?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </div>
+                                        {sx31?.hasMore ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                                gap: '24px',
+                                                paddingTop: '16px',
+                                                borderTop: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              {(sx31?.more || []).map((it34, i34) => (
+                                                <Fragment key={i34}>
+                                                  <div
+                                                    data-gif={it34?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it34?.read}
+                                                    aria-label={it34?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it34?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it34?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it34?.fx)}`}>
+                                                            <img
+                                                              src={it34?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it34?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it34?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it34?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it34?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it34?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it34?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it34?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it34?.title)}
+                                                    </h3>
+                                                    {it34?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it34?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it34?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </>
+                                        ) : null}
+                                      </section>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.notTabHome ? (
+                                <>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                    <DS.Title label="Suisse" linkLabel="Voir plus" showLink={v.yes} />
+                                    {(v.vb?.suisse?.leads || []).map((vv35, i35) => (
+                                      <Fragment key={i35}>
+                                        <div
+                                          className="lt-lead"
+                                          data-gif={vv35?.key}
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={vv35?.read}
+                                          aria-label={vv35?.vtitle}
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '10px',
+                                            cursor: 'pointer',
+                                            borderBottom: '1px solid var(--border-secondary-enable)',
+                                            paddingBottom: '16px',
+                                          }}
+                                        >
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              width: '100%',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv35?.fx)}`}>
+                                              <img src={vv35?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv35?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv35?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                          <h3
+                                            style={{
+                                              margin: '0',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontWeight: '500',
+                                              fontSize: 'var(--text-heading-2-font-size)',
+                                              lineHeight: 'var(--text-heading-2-line-height)',
+                                              color: 'var(--content-base-enable)',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {t(vv35?.vtitle)}
+                                          </h3>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'space-between',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(vv35?.rt)} min. de lecture
+                                            </span>
+                                            <DS.CardActions show={v.cardShow} />
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                    <div className="lt-notitle">
+                                      <DS.Section variant="suisse" mobile={v.mob} items={v.vb?.suisse?.rest} />
+                                    </div>
+                                  </div>
+                                  {(v.vb?.suisse?.list || []).map((vv36, i36) => (
+                                    <Fragment key={i36}>
+                                      <div
+                                        data-gif={vv36?.key}
+                                        role="link"
+                                        tabIndex="0"
+                                        onClick={vv36?.read}
+                                        aria-label={vv36?.vtitle}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '10px',
+                                          cursor: 'pointer',
+                                          borderTop: '1px solid var(--border-secondary-enable)',
+                                          paddingTop: '16px',
+                                        }}
+                                      >
+                                        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                          <div
+                                            style={{
+                                              flex: '1',
+                                              minWidth: '0',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: 'var(--text-heading-4-font-size)',
+                                                lineHeight: 'var(--text-heading-4-line-height)',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {t(vv36?.vtitle)}
+                                            </h3>
+                                          </div>
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              flex: 'none',
+                                              width: '122px',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv36?.fx)}`}>
+                                              <img src={vv36?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv36?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv36?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '8px',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(vv36?.rt)} min. de lecture
+                                          </span>
+                                          <DS.CardActions show={v.cardShow} />
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  {(v.dh?.t_suisse || []).map((sx37, i37) => (
+                                    <Fragment key={i37}>
+                                      <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <DS.Title label="Suisse" linkLabel="Voir plus" showLink={v.yes} />
+                                        <div
+                                          style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)',
+                                            gap: '24px',
+                                            alignItems: 'start',
+                                          }}
+                                        >
+                                          <div>
+                                            {(sx37?.big || []).map((it38, i38) => (
+                                              <Fragment key={i38}>
+                                                <div
+                                                  data-gif={it38?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it38?.read}
+                                                  aria-label={it38?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it38?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it38?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it38?.fx)}`}>
+                                                          <img
+                                                            src={it38?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it38?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it38?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it38?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it38?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it38?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it38?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it38?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it38?.title)}
+                                                  </h3>
+                                                  {it38?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it38?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it38?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '20px',
+                                              paddingLeft: '24px',
+                                              borderLeft: '1px solid var(--border-secondary-enable)',
+                                            }}
+                                          >
+                                            {(sx37?.side || []).map((it39, i39) => (
+                                              <Fragment key={i39}>
+                                                <div
+                                                  data-gif={it39?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it39?.read}
+                                                  aria-label={it39?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it39?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it39?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it39?.fx)}`}>
+                                                          <img
+                                                            src={it39?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it39?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it39?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it39?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it39?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it39?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it39?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it39?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it39?.title)}
+                                                  </h3>
+                                                  {it39?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it39?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it39?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </div>
+                                        {sx37?.hasMore ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                                gap: '24px',
+                                                paddingTop: '16px',
+                                                borderTop: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              {(sx37?.more || []).map((it40, i40) => (
+                                                <Fragment key={i40}>
+                                                  <div
+                                                    data-gif={it40?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it40?.read}
+                                                    aria-label={it40?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it40?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it40?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it40?.fx)}`}>
+                                                            <img
+                                                              src={it40?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it40?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it40?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it40?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it40?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it40?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it40?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it40?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it40?.title)}
+                                                    </h3>
+                                                    {it40?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it40?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it40?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </>
+                                        ) : null}
+                                      </section>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.notTabHome ? (
+                                <>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                    <DS.Title label="Économie" linkLabel="Voir plus" showLink={v.yes} />
+                                    {(v.vb?.economie?.leads || []).map((vv41, i41) => (
+                                      <Fragment key={i41}>
+                                        <div
+                                          className="lt-lead"
+                                          data-gif={vv41?.key}
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={vv41?.read}
+                                          aria-label={vv41?.vtitle}
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '10px',
+                                            cursor: 'pointer',
+                                            borderBottom: '1px solid var(--border-secondary-enable)',
+                                            paddingBottom: '16px',
+                                          }}
+                                        >
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              width: '100%',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv41?.fx)}`}>
+                                              <img src={vv41?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv41?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv41?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                          <h3
+                                            style={{
+                                              margin: '0',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontWeight: '500',
+                                              fontSize: 'var(--text-heading-2-font-size)',
+                                              lineHeight: 'var(--text-heading-2-line-height)',
+                                              color: 'var(--content-base-enable)',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {t(vv41?.vtitle)}
+                                          </h3>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'space-between',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(vv41?.rt)} min. de lecture
+                                            </span>
+                                            <DS.CardActions show={v.cardShow} />
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                    <div className="lt-notitle">
+                                      <DS.Section variant="economie" mobile={v.mob} items={v.vb?.economie?.rest} />
+                                    </div>
+                                  </div>
+                                  {(v.vb?.economie?.list || []).map((vv42, i42) => (
+                                    <Fragment key={i42}>
+                                      <div
+                                        data-gif={vv42?.key}
+                                        role="link"
+                                        tabIndex="0"
+                                        onClick={vv42?.read}
+                                        aria-label={vv42?.vtitle}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '10px',
+                                          cursor: 'pointer',
+                                          borderTop: '1px solid var(--border-secondary-enable)',
+                                          paddingTop: '16px',
+                                        }}
+                                      >
+                                        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                          <div
+                                            style={{
+                                              flex: '1',
+                                              minWidth: '0',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: 'var(--text-heading-4-font-size)',
+                                                lineHeight: 'var(--text-heading-4-line-height)',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {t(vv42?.vtitle)}
+                                            </h3>
+                                          </div>
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              flex: 'none',
+                                              width: '122px',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv42?.fx)}`}>
+                                              <img src={vv42?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv42?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv42?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '8px',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(vv42?.rt)} min. de lecture
+                                          </span>
+                                          <DS.CardActions show={v.cardShow} />
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  {(v.dh?.t_economie || []).map((sx43, i43) => (
+                                    <Fragment key={i43}>
+                                      <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <DS.Title label="Économie" linkLabel="Voir plus" showLink={v.yes} />
+                                        <div
+                                          style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)',
+                                            gap: '24px',
+                                            alignItems: 'start',
+                                          }}
+                                        >
+                                          <div>
+                                            {(sx43?.big || []).map((it44, i44) => (
+                                              <Fragment key={i44}>
+                                                <div
+                                                  data-gif={it44?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it44?.read}
+                                                  aria-label={it44?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it44?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it44?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it44?.fx)}`}>
+                                                          <img
+                                                            src={it44?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it44?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it44?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it44?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it44?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it44?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it44?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it44?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it44?.title)}
+                                                  </h3>
+                                                  {it44?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it44?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it44?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '20px',
+                                              paddingLeft: '24px',
+                                              borderLeft: '1px solid var(--border-secondary-enable)',
+                                            }}
+                                          >
+                                            {(sx43?.side || []).map((it45, i45) => (
+                                              <Fragment key={i45}>
+                                                <div
+                                                  data-gif={it45?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it45?.read}
+                                                  aria-label={it45?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it45?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it45?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it45?.fx)}`}>
+                                                          <img
+                                                            src={it45?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it45?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it45?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it45?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it45?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it45?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it45?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it45?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it45?.title)}
+                                                  </h3>
+                                                  {it45?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it45?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it45?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </div>
+                                        {sx43?.hasMore ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                                gap: '24px',
+                                                paddingTop: '16px',
+                                                borderTop: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              {(sx43?.more || []).map((it46, i46) => (
+                                                <Fragment key={i46}>
+                                                  <div
+                                                    data-gif={it46?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it46?.read}
+                                                    aria-label={it46?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it46?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it46?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it46?.fx)}`}>
+                                                            <img
+                                                              src={it46?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it46?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it46?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it46?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it46?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it46?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it46?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it46?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it46?.title)}
+                                                    </h3>
+                                                    {it46?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it46?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it46?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </>
+                                        ) : null}
+                                      </section>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              <DS.Section variant="chappatte" mobile={v.mob} />
+                              {v.notTabHome ? (
+                                <>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                    <DS.Title label="Sciences" linkLabel="Voir plus" showLink={v.yes} />
+                                    {(v.vb?.sciences?.leads || []).map((vv47, i47) => (
+                                      <Fragment key={i47}>
+                                        <div
+                                          className="lt-lead"
+                                          data-gif={vv47?.key}
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={vv47?.read}
+                                          aria-label={vv47?.vtitle}
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '10px',
+                                            cursor: 'pointer',
+                                            borderBottom: '1px solid var(--border-secondary-enable)',
+                                            paddingBottom: '16px',
+                                          }}
+                                        >
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              width: '100%',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv47?.fx)}`}>
+                                              <img src={vv47?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv47?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv47?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                          <h3
+                                            style={{
+                                              margin: '0',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontWeight: '500',
+                                              fontSize: 'var(--text-heading-2-font-size)',
+                                              lineHeight: 'var(--text-heading-2-line-height)',
+                                              color: 'var(--content-base-enable)',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {t(vv47?.vtitle)}
+                                          </h3>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'space-between',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(vv47?.rt)} min. de lecture
+                                            </span>
+                                            <DS.CardActions show={v.cardShow} />
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                    <div className="lt-notitle">
+                                      <DS.Section variant="sciences" mobile={v.mob} items={v.vb?.sciences?.rest} />
+                                    </div>
+                                  </div>
+                                  {(v.vb?.sciences?.list || []).map((vv48, i48) => (
+                                    <Fragment key={i48}>
+                                      <div
+                                        data-gif={vv48?.key}
+                                        role="link"
+                                        tabIndex="0"
+                                        onClick={vv48?.read}
+                                        aria-label={vv48?.vtitle}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '10px',
+                                          cursor: 'pointer',
+                                          borderTop: '1px solid var(--border-secondary-enable)',
+                                          paddingTop: '16px',
+                                        }}
+                                      >
+                                        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                          <div
+                                            style={{
+                                              flex: '1',
+                                              minWidth: '0',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: 'var(--text-heading-4-font-size)',
+                                                lineHeight: 'var(--text-heading-4-line-height)',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {t(vv48?.vtitle)}
+                                            </h3>
+                                          </div>
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              flex: 'none',
+                                              width: '122px',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv48?.fx)}`}>
+                                              <img src={vv48?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv48?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv48?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '8px',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(vv48?.rt)} min. de lecture
+                                          </span>
+                                          <DS.CardActions show={v.cardShow} />
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  {(v.dh?.t_sciences || []).map((sx49, i49) => (
+                                    <Fragment key={i49}>
+                                      <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <DS.Title label="Sciences" linkLabel="Voir plus" showLink={v.yes} />
+                                        <div
+                                          style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)',
+                                            gap: '24px',
+                                            alignItems: 'start',
+                                          }}
+                                        >
+                                          <div>
+                                            {(sx49?.big || []).map((it50, i50) => (
+                                              <Fragment key={i50}>
+                                                <div
+                                                  data-gif={it50?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it50?.read}
+                                                  aria-label={it50?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it50?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it50?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it50?.fx)}`}>
+                                                          <img
+                                                            src={it50?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it50?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it50?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it50?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it50?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it50?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it50?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it50?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it50?.title)}
+                                                  </h3>
+                                                  {it50?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it50?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it50?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '20px',
+                                              paddingLeft: '24px',
+                                              borderLeft: '1px solid var(--border-secondary-enable)',
+                                            }}
+                                          >
+                                            {(sx49?.side || []).map((it51, i51) => (
+                                              <Fragment key={i51}>
+                                                <div
+                                                  data-gif={it51?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it51?.read}
+                                                  aria-label={it51?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it51?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it51?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it51?.fx)}`}>
+                                                          <img
+                                                            src={it51?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it51?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it51?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it51?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it51?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it51?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it51?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it51?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it51?.title)}
+                                                  </h3>
+                                                  {it51?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it51?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it51?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </div>
+                                        {sx49?.hasMore ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                                gap: '24px',
+                                                paddingTop: '16px',
+                                                borderTop: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              {(sx49?.more || []).map((it52, i52) => (
+                                                <Fragment key={i52}>
+                                                  <div
+                                                    data-gif={it52?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it52?.read}
+                                                    aria-label={it52?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it52?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it52?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it52?.fx)}`}>
+                                                            <img
+                                                              src={it52?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it52?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it52?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it52?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it52?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it52?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it52?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it52?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it52?.title)}
+                                                    </h3>
+                                                    {it52?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it52?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it52?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </>
+                                        ) : null}
+                                      </section>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.notTabHome ? (
+                                <>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                    <DS.Title label="Culture" linkLabel="Voir plus" showLink={v.yes} />
+                                    {(v.vb?.culture?.leads || []).map((vv53, i53) => (
+                                      <Fragment key={i53}>
+                                        <div
+                                          className="lt-lead"
+                                          data-gif={vv53?.key}
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={vv53?.read}
+                                          aria-label={vv53?.vtitle}
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '10px',
+                                            cursor: 'pointer',
+                                            borderBottom: '1px solid var(--border-secondary-enable)',
+                                            paddingBottom: '16px',
+                                          }}
+                                        >
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              width: '100%',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv53?.fx)}`}>
+                                              <img src={vv53?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv53?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv53?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                          <h3
+                                            style={{
+                                              margin: '0',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontWeight: '500',
+                                              fontSize: 'var(--text-heading-2-font-size)',
+                                              lineHeight: 'var(--text-heading-2-line-height)',
+                                              color: 'var(--content-base-enable)',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {t(vv53?.vtitle)}
+                                          </h3>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'space-between',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(vv53?.rt)} min. de lecture
+                                            </span>
+                                            <DS.CardActions show={v.cardShow} />
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                    <div className="lt-notitle">
+                                      <DS.Section variant="culture" mobile={v.mob} items={v.vb?.culture?.rest} />
+                                    </div>
+                                  </div>
+                                  {(v.vb?.culture?.list || []).map((vv54, i54) => (
+                                    <Fragment key={i54}>
+                                      <div
+                                        data-gif={vv54?.key}
+                                        role="link"
+                                        tabIndex="0"
+                                        onClick={vv54?.read}
+                                        aria-label={vv54?.vtitle}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '10px',
+                                          cursor: 'pointer',
+                                          borderTop: '1px solid var(--border-secondary-enable)',
+                                          paddingTop: '16px',
+                                        }}
+                                      >
+                                        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                          <div
+                                            style={{
+                                              flex: '1',
+                                              minWidth: '0',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: 'var(--text-heading-4-font-size)',
+                                                lineHeight: 'var(--text-heading-4-line-height)',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {t(vv54?.vtitle)}
+                                            </h3>
+                                          </div>
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              flex: 'none',
+                                              width: '122px',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv54?.fx)}`}>
+                                              <img src={vv54?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv54?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv54?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '8px',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(vv54?.rt)} min. de lecture
+                                          </span>
+                                          <DS.CardActions show={v.cardShow} />
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  {(v.dh?.t_culture || []).map((sx55, i55) => (
+                                    <Fragment key={i55}>
+                                      <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <DS.Title label="Culture" linkLabel="Voir plus" showLink={v.yes} />
+                                        <div
+                                          style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)',
+                                            gap: '24px',
+                                            alignItems: 'start',
+                                          }}
+                                        >
+                                          <div>
+                                            {(sx55?.big || []).map((it56, i56) => (
+                                              <Fragment key={i56}>
+                                                <div
+                                                  data-gif={it56?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it56?.read}
+                                                  aria-label={it56?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it56?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it56?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it56?.fx)}`}>
+                                                          <img
+                                                            src={it56?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it56?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it56?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it56?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it56?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it56?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it56?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it56?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it56?.title)}
+                                                  </h3>
+                                                  {it56?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it56?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it56?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '20px',
+                                              paddingLeft: '24px',
+                                              borderLeft: '1px solid var(--border-secondary-enable)',
+                                            }}
+                                          >
+                                            {(sx55?.side || []).map((it57, i57) => (
+                                              <Fragment key={i57}>
+                                                <div
+                                                  data-gif={it57?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it57?.read}
+                                                  aria-label={it57?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it57?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it57?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it57?.fx)}`}>
+                                                          <img
+                                                            src={it57?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it57?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it57?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it57?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it57?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it57?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it57?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it57?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it57?.title)}
+                                                  </h3>
+                                                  {it57?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it57?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it57?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </div>
+                                        {sx55?.hasMore ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                                gap: '24px',
+                                                paddingTop: '16px',
+                                                borderTop: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              {(sx55?.more || []).map((it58, i58) => (
+                                                <Fragment key={i58}>
+                                                  <div
+                                                    data-gif={it58?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it58?.read}
+                                                    aria-label={it58?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it58?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it58?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it58?.fx)}`}>
+                                                            <img
+                                                              src={it58?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it58?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it58?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it58?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it58?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it58?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it58?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it58?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it58?.title)}
+                                                    </h3>
+                                                    {it58?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it58?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it58?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </>
+                                        ) : null}
+                                      </section>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              <DS.Section variant="podcastsRail" />
+                              {v.notTabHome ? (
+                                <>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                    <DS.Title label="Sport" linkLabel="Voir plus" showLink={v.yes} />
+                                    {(v.vb?.sport?.leads || []).map((vv59, i59) => (
+                                      <Fragment key={i59}>
+                                        <div
+                                          className="lt-lead"
+                                          data-gif={vv59?.key}
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={vv59?.read}
+                                          aria-label={vv59?.vtitle}
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '10px',
+                                            cursor: 'pointer',
+                                            borderBottom: '1px solid var(--border-secondary-enable)',
+                                            paddingBottom: '16px',
+                                          }}
+                                        >
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              width: '100%',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv59?.fx)}`}>
+                                              <img src={vv59?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv59?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv59?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                          <h3
+                                            style={{
+                                              margin: '0',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontWeight: '500',
+                                              fontSize: 'var(--text-heading-2-font-size)',
+                                              lineHeight: 'var(--text-heading-2-line-height)',
+                                              color: 'var(--content-base-enable)',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {t(vv59?.vtitle)}
+                                          </h3>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'space-between',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                lineHeight: 'var(--text-xs-line-height)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(vv59?.rt)} min. de lecture
+                                            </span>
+                                            <DS.CardActions show={v.cardShow} />
+                                          </div>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                    <div className="lt-notitle">
+                                      <DS.Section variant="sport" mobile={v.mob} items={v.vb?.sport?.rest} />
+                                    </div>
+                                  </div>
+                                  {(v.vb?.sport?.list || []).map((vv60, i60) => (
+                                    <Fragment key={i60}>
+                                      <div
+                                        data-gif={vv60?.key}
+                                        role="link"
+                                        tabIndex="0"
+                                        onClick={vv60?.read}
+                                        aria-label={vv60?.vtitle}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '10px',
+                                          cursor: 'pointer',
+                                          borderTop: '1px solid var(--border-secondary-enable)',
+                                          paddingTop: '16px',
+                                        }}
+                                      >
+                                        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                          <div
+                                            style={{
+                                              flex: '1',
+                                              minWidth: '0',
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                            }}
+                                          >
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: 'var(--text-heading-4-font-size)',
+                                                lineHeight: 'var(--text-heading-4-line-height)',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {t(vv60?.vtitle)}
+                                            </h3>
+                                          </div>
+                                          <div
+                                            className="lt-gifbox"
+                                            style={{
+                                              position: 'relative',
+                                              flex: 'none',
+                                              width: '122px',
+                                              aspectRatio: '16 / 9',
+                                              overflow: 'hidden',
+                                              background: 'var(--background-static-dark-raised)',
+                                            }}
+                                          >
+                                            <div className={`lt-mont ${s(vv60?.fx)}`}>
+                                              <img src={vv60?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv60?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv60?.s3} alt="" draggable="false" className="lt-m3" />
+                                              <span className="lt-fxl" aria-hidden="true" />
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '8px',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: 'var(--text-xs-line-height)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            {t(vv60?.rt)} min. de lecture
+                                          </span>
+                                          <DS.CardActions show={v.cardShow} />
+                                        </div>
+                                      </div>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                              {v.tabHome ? (
+                                <>
+                                  {(v.dh?.t_sport || []).map((sx61, i61) => (
+                                    <Fragment key={i61}>
+                                      <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <DS.Title label="Sport" linkLabel="Voir plus" showLink={v.yes} />
+                                        <div
+                                          style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'minmax(0,2fr) minmax(0,1fr)',
+                                            gap: '24px',
+                                            alignItems: 'start',
+                                          }}
+                                        >
+                                          <div>
+                                            {(sx61?.big || []).map((it62, i62) => (
+                                              <Fragment key={i62}>
+                                                <div
+                                                  data-gif={it62?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it62?.read}
+                                                  aria-label={it62?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it62?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it62?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it62?.fx)}`}>
+                                                          <img
+                                                            src={it62?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it62?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it62?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it62?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it62?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it62?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it62?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it62?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it62?.title)}
+                                                  </h3>
+                                                  {it62?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it62?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it62?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '20px',
+                                              paddingLeft: '24px',
+                                              borderLeft: '1px solid var(--border-secondary-enable)',
+                                            }}
+                                          >
+                                            {(sx61?.side || []).map((it63, i63) => (
+                                              <Fragment key={i63}>
+                                                <div
+                                                  data-gif={it63?.key}
+                                                  role="link"
+                                                  tabIndex="0"
+                                                  onClick={it63?.read}
+                                                  aria-label={it63?.title}
+                                                  className=""
+                                                  style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    gap: '8px',
+                                                    cursor: 'pointer',
+                                                    minWidth: '0',
+                                                  }}
+                                                >
+                                                  {it63?.isVid ? (
+                                                    <>
+                                                      <div
+                                                        className="lt-gifbox"
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it63?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-static-dark-raised)',
+                                                        }}
+                                                      >
+                                                        <div className={`lt-mont ${s(it63?.fx)}`}>
+                                                          <img
+                                                            src={it63?.s1}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m1"
+                                                          />
+                                                          <img
+                                                            src={it63?.s2}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m2"
+                                                          />
+                                                          <img
+                                                            src={it63?.s3}
+                                                            alt=""
+                                                            draggable="false"
+                                                            className="lt-m3"
+                                                          />
+                                                          <span className="lt-fxl" aria-hidden="true" />
+                                                        </div>
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  {it63?.isImg ? (
+                                                    <>
+                                                      <div
+                                                        style={{
+                                                          position: 'relative',
+                                                          width: '100%',
+                                                          aspectRatio: `${s(it63?.ar)}`,
+                                                          overflow: 'hidden',
+                                                          background: 'var(--background-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        <img
+                                                          src={it63?.img}
+                                                          alt=""
+                                                          draggable="false"
+                                                          style={{
+                                                            position: 'absolute',
+                                                            inset: '0',
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                          }}
+                                                        />
+                                                      </div>
+                                                    </>
+                                                  ) : null}
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: `${s(it63?.fs)}`,
+                                                      lineHeight: '1.2',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                    }}
+                                                  >
+                                                    {it63?.live ? (
+                                                      <>
+                                                        <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                          ● En direct –{' '}
+                                                        </span>
+                                                      </>
+                                                    ) : null}
+                                                    {t(it63?.title)}
+                                                  </h3>
+                                                  {it63?.hasChapo ? (
+                                                    <>
+                                                      <p
+                                                        style={{
+                                                          margin: '0',
+                                                          fontFamily: 'var(--font-sans)',
+                                                          fontSize: 'var(--text-sm-font-size)',
+                                                          lineHeight: 'var(--text-sm-line-height)',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(it63?.chapo)}
+                                                      </p>
+                                                    </>
+                                                  ) : null}
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it63?.meta)}
+                                                  </span>
+                                                </div>
+                                              </Fragment>
+                                            ))}
+                                          </div>
+                                        </div>
+                                        {sx61?.hasMore ? (
+                                          <>
+                                            <div
+                                              style={{
+                                                display: 'grid',
+                                                gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                                gap: '24px',
+                                                paddingTop: '16px',
+                                                borderTop: '1px solid var(--border-secondary-enable)',
+                                              }}
+                                            >
+                                              {(sx61?.more || []).map((it64, i64) => (
+                                                <Fragment key={i64}>
+                                                  <div
+                                                    data-gif={it64?.key}
+                                                    role="link"
+                                                    tabIndex="0"
+                                                    onClick={it64?.read}
+                                                    aria-label={it64?.title}
+                                                    className=""
+                                                    style={{
+                                                      display: 'flex',
+                                                      flexDirection: 'column',
+                                                      gap: '8px',
+                                                      cursor: 'pointer',
+                                                      minWidth: '0',
+                                                    }}
+                                                  >
+                                                    {it64?.isVid ? (
+                                                      <>
+                                                        <div
+                                                          className="lt-gifbox"
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it64?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-static-dark-raised)',
+                                                          }}
+                                                        >
+                                                          <div className={`lt-mont ${s(it64?.fx)}`}>
+                                                            <img
+                                                              src={it64?.s1}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m1"
+                                                            />
+                                                            <img
+                                                              src={it64?.s2}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m2"
+                                                            />
+                                                            <img
+                                                              src={it64?.s3}
+                                                              alt=""
+                                                              draggable="false"
+                                                              className="lt-m3"
+                                                            />
+                                                            <span className="lt-fxl" aria-hidden="true" />
+                                                          </div>
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    {it64?.isImg ? (
+                                                      <>
+                                                        <div
+                                                          style={{
+                                                            position: 'relative',
+                                                            width: '100%',
+                                                            aspectRatio: `${s(it64?.ar)}`,
+                                                            overflow: 'hidden',
+                                                            background: 'var(--background-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          <img
+                                                            src={it64?.img}
+                                                            alt=""
+                                                            draggable="false"
+                                                            style={{
+                                                              position: 'absolute',
+                                                              inset: '0',
+                                                              width: '100%',
+                                                              height: '100%',
+                                                              objectFit: 'cover',
+                                                            }}
+                                                          />
+                                                        </div>
+                                                      </>
+                                                    ) : null}
+                                                    <h3
+                                                      style={{
+                                                        margin: '0',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontWeight: '500',
+                                                        fontSize: `${s(it64?.fs)}`,
+                                                        lineHeight: '1.2',
+                                                        color: 'var(--content-base-enable)',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {it64?.live ? (
+                                                        <>
+                                                          <span style={{ color: 'var(--content-primary-enable)' }}>
+                                                            ● En direct –{' '}
+                                                          </span>
+                                                        </>
+                                                      ) : null}
+                                                      {t(it64?.title)}
+                                                    </h3>
+                                                    {it64?.hasChapo ? (
+                                                      <>
+                                                        <p
+                                                          style={{
+                                                            margin: '0',
+                                                            fontFamily: 'var(--font-sans)',
+                                                            fontSize: 'var(--text-sm-font-size)',
+                                                            lineHeight: 'var(--text-sm-line-height)',
+                                                            color: 'var(--content-secondary-enable)',
+                                                          }}
+                                                        >
+                                                          {t(it64?.chapo)}
+                                                        </p>
+                                                      </>
+                                                    ) : null}
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-sans)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        color: 'var(--content-tertiary-enable)',
+                                                      }}
+                                                    >
+                                                      {t(it64?.meta)}
+                                                    </span>
+                                                  </div>
+                                                </Fragment>
+                                              ))}
+                                            </div>
+                                          </>
+                                        ) : null}
+                                      </section>
+                                    </Fragment>
+                                  ))}
+                                </>
+                              ) : null}
+                            </>
+                          ) : null}
+                          {(v.ovs || []).map((o65, i65) => (
+                            <Fragment key={i65}>
                               <div
                                 style={{
                                   position: 'absolute',
                                   zIndex: '2',
-                                  left: `${s(o21?.x)}px`,
-                                  top: `${s(o21?.y)}px`,
-                                  width: `${s(o21?.w)}px`,
-                                  height: `${s(o21?.h)}px`,
+                                  left: `${s(o65?.x)}px`,
+                                  top: `${s(o65?.y)}px`,
+                                  width: `${s(o65?.w)}px`,
+                                  height: `${s(o65?.h)}px`,
                                   overflow: 'hidden',
                                   borderRadius: '2px',
-                                  background: `${s(o21?.bg)}`,
-                                  pointerEvents: `${s(o21?.pe)}`,
+                                  background: `${s(o65?.bg)}`,
+                                  pointerEvents: `${s(o65?.pe)}`,
                                 }}
                               >
-                                {o21?.full ? (
+                                {o65?.full ? (
                                   <>
                                     <div
                                       style={{
                                         position: 'absolute',
                                         inset: '0',
-                                        transform: `${s(o21?.shot)}`,
-                                        transformOrigin: `${s(o21?.origin)}`,
+                                        transform: `${s(o65?.shot)}`,
+                                        transformOrigin: `${s(o65?.origin)}`,
                                       }}
                                     >
-                                      <div className={o21?.drift} style={{ position: 'absolute', inset: '0' }}>
+                                      <div className={o65?.drift} style={{ position: 'absolute', inset: '0' }}>
                                         <img
                                           data-ov="1"
-                                          src={o21?.img}
+                                          src={o65?.img}
                                           alt=""
                                           style={{
                                             position: 'absolute',
@@ -2194,16 +7911,16 @@ export default function VideoPrototypeView(v) {
                                             width: '100%',
                                             height: '100%',
                                             objectFit: 'cover',
-                                            filter: `${s(o21?.grade)}`,
+                                            filter: `${s(o65?.grade)}`,
                                           }}
                                         />
                                       </div>
                                     </div>
-                                    {o21?.playing ? (
+                                    {o65?.playing ? (
                                       <>
                                         <div
                                           aria-hidden="true"
-                                          className={o21?.cut}
+                                          className={o65?.cut}
                                           style={{
                                             position: 'absolute',
                                             inset: '0',
@@ -2223,8 +7940,8 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     />
                                     <button
-                                      onClick={o21?.open}
-                                      aria-label={o21?.aria}
+                                      onClick={o65?.open}
+                                      aria-label={o65?.aria}
                                       style={{
                                         position: 'absolute',
                                         inset: '0',
@@ -2235,7 +7952,7 @@ export default function VideoPrototypeView(v) {
                                     />
                                   </>
                                 ) : null}
-                                {o21?.vert ? (
+                                {o65?.vert ? (
                                   <>
                                     <div
                                       data-hvmedia="1"
@@ -2250,7 +7967,7 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       <img
-                                        src={o21?.vposter}
+                                        src={o65?.vposter}
                                         alt=""
                                         draggable="false"
                                         style={{
@@ -2263,7 +7980,7 @@ export default function VideoPrototypeView(v) {
                                       />
                                       <video
                                         data-hv="top"
-                                        src={o21?.vclip}
+                                        src={o65?.vclip}
                                         muted
                                         loop
                                         playsInline
@@ -2287,7 +8004,7 @@ export default function VideoPrototypeView(v) {
                                           pointerEvents: 'none',
                                         }}
                                       />
-                                      {o21?.showDur ? (
+                                      {o65?.showDur ? (
                                         <>
                                           <span
                                             style={{
@@ -2307,7 +8024,7 @@ export default function VideoPrototypeView(v) {
                                             }}
                                           >
                                             <DS.Glyph name="Play" size="16" />
-                                            {t(o21?.dur)}
+                                            {t(o65?.dur)}
                                           </span>
                                         </>
                                       ) : null}
@@ -2324,20 +8041,24 @@ export default function VideoPrototypeView(v) {
                                           pointerEvents: 'none',
                                         }}
                                       >
-                                        <span
-                                          style={{
-                                            alignSelf: 'center',
-                                            textAlign: 'center',
-                                            padding: '3px 8px',
-                                            borderRadius: '4px',
-                                            background: 'var(--background-scrim)',
-                                            fontSize: 'var(--text-sm-font-size)',
-                                            lineHeight: 'var(--text-sm-line-height)',
-                                            fontWeight: '500',
-                                          }}
-                                        >
-                                          {t(o21?.vsub)}
-                                        </span>
+                                        {o65?.playing ? (
+                                          <>
+                                            <span
+                                              style={{
+                                                alignSelf: 'center',
+                                                textAlign: 'center',
+                                                padding: '3px 8px',
+                                                borderRadius: '4px',
+                                                background: 'var(--background-scrim)',
+                                                fontSize: 'var(--text-sm-font-size)',
+                                                lineHeight: 'var(--text-sm-line-height)',
+                                                fontWeight: '500',
+                                              }}
+                                            >
+                                              {t(o65?.vsub)}
+                                            </span>
+                                          </>
+                                        ) : null}
                                         <span
                                           style={{
                                             fontSize: 'var(--text-xs-font-size)',
@@ -2346,7 +8067,7 @@ export default function VideoPrototypeView(v) {
                                             letterSpacing: '.04em',
                                           }}
                                         >
-                                          {t(o21?.vrub)}
+                                          {t(o65?.vrub)}
                                         </span>
                                         <span
                                           style={{
@@ -2357,7 +8078,7 @@ export default function VideoPrototypeView(v) {
                                             textWrap: 'pretty',
                                           }}
                                         >
-                                          {t(o21?.vtitle)}
+                                          {t(o65?.vtitle)}
                                         </span>
                                       </div>
                                       <button
@@ -2443,15 +8164,15 @@ export default function VideoPrototypeView(v) {
                                     </div>
                                   </>
                                 ) : null}
-                                {o21?.topCard ? (
+                                {o65?.topCard ? (
                                   <>
                                     <div
-                                      onClick={o21?.open}
-                                      className={`lt-topvc ${s(o21?.vcCls)}`}
+                                      onClick={o65?.open}
+                                      className={`lt-topvc ${s(o65?.vcCls)}`}
                                       style={{ position: 'absolute', inset: '0', cursor: 'pointer' }}
                                     >
-                                      <DS.VideoCard title={o21?.vtitle} duration={o21?.dur} still={o21?.vstill} />
-                                      {o21?.preview ? (
+                                      <DS.VideoCard title={o65?.vtitle} duration={o65?.dur} still={o65?.vstill} />
+                                      {o65?.preview ? (
                                         <>
                                           <div
                                             data-theme="dark"
@@ -2463,7 +8184,7 @@ export default function VideoPrototypeView(v) {
                                               display: 'flex',
                                             }}
                                           >
-                                            <DS.Button variant="secondary" size="sm" onClick={o21?.open}>
+                                            <DS.Button variant="secondary" size="sm" onClick={o65?.open}>
                                               Lire l’article
                                             </DS.Button>
                                           </div>
@@ -2472,15 +8193,15 @@ export default function VideoPrototypeView(v) {
                                     </div>
                                   </>
                                 ) : null}
-                                {o21?.playing ? (
+                                {o65?.playing ? (
                                   <>
                                     <span
                                       aria-hidden="true"
                                       style={{
                                         position: 'absolute',
                                         zIndex: '2',
-                                        right: `${s(o21?.eqR)}px`,
-                                        top: `${s(o21?.eqT)}px`,
+                                        right: `${s(o65?.eqR)}px`,
+                                        top: `${s(o65?.eqT)}px`,
                                         height: '14px',
                                         display: 'flex',
                                         alignItems: 'flex-end',
@@ -2504,8 +8225,8 @@ export default function VideoPrototypeView(v) {
                                     position: 'absolute',
                                     zIndex: '2',
                                     pointerEvents: 'auto',
-                                    right: `${s(o21?.muteR)}px`,
-                                    top: `${s(o21?.muteT)}px`,
+                                    right: `${s(o65?.muteR)}px`,
+                                    top: `${s(o65?.muteT)}px`,
                                     width: '44px',
                                     height: '44px',
                                     border: '0',
@@ -2529,9 +8250,9 @@ export default function VideoPrototypeView(v) {
                                     </>
                                   ) : null}
                                 </button>
-                                {o21?.playing ? (
+                                {o65?.playing ? (
                                   <>
-                                    {o21?.hasSub ? (
+                                    {o65?.hasSub ? (
                                       <>
                                         <span
                                           style={{
@@ -2550,13 +8271,13 @@ export default function VideoPrototypeView(v) {
                                             pointerEvents: 'none',
                                           }}
                                         >
-                                          {t(o21?.sub)}
+                                          {t(o65?.sub)}
                                         </span>
                                       </>
                                     ) : null}
                                   </>
                                 ) : null}
-                                {o21?.pill ? (
+                                {o65?.pill ? (
                                   <>
                                     <span
                                       style={{
@@ -2578,11 +8299,11 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       <DS.Glyph name="Play" size="16" />
-                                      Regarder · {t(o21?.dur)}
+                                      Regarder · {t(o65?.dur)}
                                     </span>
                                   </>
                                 ) : null}
-                                {o21?.pausedPill ? (
+                                {o65?.pausedPill ? (
                                   <>
                                     <span
                                       style={{
@@ -2603,7 +8324,7 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       <DS.Glyph name="Play" size="16" />
-                                      {t(o21?.dur)}
+                                      {t(o65?.dur)}
                                     </span>
                                   </>
                                 ) : null}
@@ -2612,169 +8333,183 @@ export default function VideoPrototypeView(v) {
                           ))}
                         </div>
                       </div>
-                      <div
-                        className="lt-iostab"
-                        style={{ position: 'absolute', left: '0', right: '0', bottom: '0', zIndex: '1' }}
-                      >
-                        {v.notSearching ? (
-                          <>
-                            <div
-                              style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px 16px' }}
-                            >
-                              <div
-                                style={{
-                                  position: 'relative',
-                                  flex: '1',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  height: '62px',
-                                  borderRadius: '31px',
-                                  padding: '0 6px',
-                                  background:
-                                    'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
-                                  backdropFilter: 'blur(40px) saturate(180%)',
-                                  WebkitBackdropFilter: 'blur(40px) saturate(180%)',
-                                  boxShadow:
-                                    'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
-                                }}
-                              >
+                      {v.notDesk ? (
+                        <>
+                          <div
+                            className="lt-iostab"
+                            style={{ position: 'absolute', left: '0', right: '0', bottom: '0', zIndex: '1' }}
+                          >
+                            {v.notSearching ? (
+                              <>
                                 <div
-                                  aria-hidden="true"
                                   style={{
-                                    position: 'absolute',
-                                    top: '5px',
-                                    height: '52px',
-                                    left: `${s(v.pillX)}px`,
-                                    width: `${s(v.pillW)}px`,
-                                    borderRadius: '26px',
-                                    pointerEvents: 'none',
-                                    background: 'color-mix(in srgb, var(--content-base-enable) 7%, transparent)',
-                                    transition:
-                                      'left .42s cubic-bezier(.22,1.5,.36,1), width .42s cubic-bezier(.22,1.5,.36,1)',
-                                  }}
-                                />
-                                {(v.iosTabs || []).map((t22, i22) => (
-                                  <Fragment key={i22}>
-                                    <button
-                                      onClick={t22?.go}
-                                      aria-current={t22?.current}
-                                      style={{
-                                        position: 'relative',
-                                        flex: '1',
-                                        border: '0',
-                                        background: 'transparent',
-                                        cursor: 'pointer',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        alignItems: 'center',
-                                        gap: '3px',
-                                        padding: '0',
-                                        color: 'var(--content-base-enable)',
-                                        fontFamily: 'var(--font-sans)',
-                                      }}
-                                    >
-                                      <DS.Glyph name={t22?.icon} size="24" />
-                                      <span
-                                        style={{
-                                          fontSize: 'var(--text-xs-font-size)',
-                                          lineHeight: '1.1',
-                                          fontWeight: `${s(t22?.weight)}`,
-                                        }}
-                                      >
-                                        {t(t22?.label)}
-                                      </span>
-                                    </button>
-                                  </Fragment>
-                                ))}
-                              </div>
-                              <button
-                                onClick={v.startSearch}
-                                aria-label="Rechercher"
-                                style={{
-                                  width: '62px',
-                                  height: '62px',
-                                  borderRadius: '31px',
-                                  border: '0',
-                                  cursor: 'pointer',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  color: 'var(--content-base-enable)',
-                                  flexShrink: '0',
-                                  background:
-                                    'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
-                                  backdropFilter: 'blur(40px) saturate(180%)',
-                                  WebkitBackdropFilter: 'blur(40px) saturate(180%)',
-                                  boxShadow:
-                                    'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
-                                }}
-                              >
-                                <DS.Glyph name="Search" size="24" />
-                              </button>
-                            </div>
-                          </>
-                        ) : null}
-                        {v.searching ? (
-                          <>
-                            <div
-                              style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px 16px' }}
-                            >
-                              <button
-                                onClick={v.stopSearch}
-                                aria-label="À la Une"
-                                style={{
-                                  width: '62px',
-                                  height: '62px',
-                                  borderRadius: '31px',
-                                  border: '0',
-                                  cursor: 'pointer',
-                                  flexShrink: '0',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  color: 'var(--content-base-enable)',
-                                  background:
-                                    'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
-                                  backdropFilter: 'blur(40px) saturate(180%)',
-                                  WebkitBackdropFilter: 'blur(40px) saturate(180%)',
-                                  boxShadow:
-                                    'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
-                                }}
-                              >
-                                <DS.Glyph name="Home" size="24" />
-                              </button>
-                              <div
-                                style={{
-                                  flex: '1',
-                                  height: '62px',
-                                  borderRadius: '31px',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '10px',
-                                  padding: '0 22px',
-                                  color: 'var(--content-secondary-enable)',
-                                  background:
-                                    'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
-                                  backdropFilter: 'blur(40px) saturate(180%)',
-                                  WebkitBackdropFilter: 'blur(40px) saturate(180%)',
-                                  boxShadow:
-                                    'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
-                                }}
-                              >
-                                <DS.Glyph name="Search" size="21" />
-                                <span
-                                  style={{
-                                    fontSize: 'var(--text-md-font-size)',
-                                    color: 'var(--content-secondary-enable)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '10px',
+                                    padding: '10px 12px 16px',
                                   }}
                                 >
-                                  Rechercher un article
-                                </span>
-                              </div>
-                            </div>
-                          </>
-                        ) : null}
-                      </div>
+                                  <div
+                                    style={{
+                                      position: 'relative',
+                                      flex: '1',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      height: '62px',
+                                      borderRadius: '31px',
+                                      padding: '0 6px',
+                                      background:
+                                        'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
+                                      backdropFilter: 'blur(40px) saturate(180%)',
+                                      WebkitBackdropFilter: 'blur(40px) saturate(180%)',
+                                      boxShadow:
+                                        'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
+                                    }}
+                                  >
+                                    <div
+                                      aria-hidden="true"
+                                      style={{
+                                        position: 'absolute',
+                                        top: '5px',
+                                        height: '52px',
+                                        left: `${s(v.pillL)}`,
+                                        width: `${s(v.pillWc)}`,
+                                        borderRadius: '26px',
+                                        pointerEvents: 'none',
+                                        background: 'color-mix(in srgb, var(--content-base-enable) 7%, transparent)',
+                                        transition:
+                                          'left .42s cubic-bezier(.22,1.5,.36,1), width .42s cubic-bezier(.22,1.5,.36,1)',
+                                      }}
+                                    />
+                                    {(v.iosTabs || []).map((t66, i66) => (
+                                      <Fragment key={i66}>
+                                        <button
+                                          onClick={t66?.go}
+                                          aria-current={t66?.current}
+                                          style={{
+                                            position: 'relative',
+                                            flex: '1',
+                                            border: '0',
+                                            background: 'transparent',
+                                            cursor: 'pointer',
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'center',
+                                            gap: '3px',
+                                            padding: '0',
+                                            color: 'var(--content-base-enable)',
+                                            fontFamily: 'var(--font-sans)',
+                                          }}
+                                        >
+                                          <DS.Glyph name={t66?.icon} size="24" />
+                                          <span
+                                            style={{
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              lineHeight: '1.1',
+                                              fontWeight: `${s(t66?.weight)}`,
+                                            }}
+                                          >
+                                            {t(t66?.label)}
+                                          </span>
+                                        </button>
+                                      </Fragment>
+                                    ))}
+                                  </div>
+                                  <button
+                                    onClick={v.startSearch}
+                                    aria-label="Rechercher"
+                                    style={{
+                                      width: '62px',
+                                      height: '62px',
+                                      borderRadius: '31px',
+                                      border: '0',
+                                      cursor: 'pointer',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      color: 'var(--content-base-enable)',
+                                      flexShrink: '0',
+                                      background:
+                                        'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
+                                      backdropFilter: 'blur(40px) saturate(180%)',
+                                      WebkitBackdropFilter: 'blur(40px) saturate(180%)',
+                                      boxShadow:
+                                        'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Search" size="24" />
+                                  </button>
+                                </div>
+                              </>
+                            ) : null}
+                            {v.searching ? (
+                              <>
+                                <div
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '10px',
+                                    padding: '10px 12px 16px',
+                                  }}
+                                >
+                                  <button
+                                    onClick={v.stopSearch}
+                                    aria-label="À la Une"
+                                    style={{
+                                      width: '62px',
+                                      height: '62px',
+                                      borderRadius: '31px',
+                                      border: '0',
+                                      cursor: 'pointer',
+                                      flexShrink: '0',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      color: 'var(--content-base-enable)',
+                                      background:
+                                        'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
+                                      backdropFilter: 'blur(40px) saturate(180%)',
+                                      WebkitBackdropFilter: 'blur(40px) saturate(180%)',
+                                      boxShadow:
+                                        'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Home" size="24" />
+                                  </button>
+                                  <div
+                                    style={{
+                                      flex: '1',
+                                      height: '62px',
+                                      borderRadius: '31px',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: '10px',
+                                      padding: '0 22px',
+                                      color: 'var(--content-secondary-enable)',
+                                      background:
+                                        'linear-gradient(color-mix(in srgb, var(--content-static-light) 50%, transparent),color-mix(in srgb, var(--content-static-light) 50%, transparent)),color-mix(in srgb, var(--background-static-dark-raised) 4%, transparent)',
+                                      backdropFilter: 'blur(40px) saturate(180%)',
+                                      WebkitBackdropFilter: 'blur(40px) saturate(180%)',
+                                      boxShadow:
+                                        'inset 0 0 0 .5px color-mix(in srgb, var(--content-static-light) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--background-static-dark-raised) 14%, transparent)',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Search" size="21" />
+                                    <span
+                                      style={{
+                                        fontSize: 'var(--text-md-font-size)',
+                                        color: 'var(--content-secondary-enable)',
+                                      }}
+                                    >
+                                      Rechercher un article
+                                    </span>
+                                  </div>
+                                </div>
+                              </>
+                            ) : null}
+                          </div>
+                        </>
+                      ) : null}
                     </div>
                   </>
                 ) : null}
@@ -2798,296 +8533,1384 @@ export default function VideoPrototypeView(v) {
                           minHeight: '0',
                           overflowY: 'auto',
                           scrollbarWidth: 'none',
-                          paddingTop: '50px',
+                          paddingTop: `${s(v.artPadTop)}px`,
+                          background: `${s(v.artPageBg)}`,
                         }}
                       >
-                        <div style={{ padding: '20px 20px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                          <h1
-                            style={{
-                              margin: '0',
-                              fontFamily: 'var(--text-heading-1-font-family)',
-                              fontSize: 'var(--text-heading-1-font-size)',
-                              lineHeight: 'var(--text-heading-1-line-height)',
-                              letterSpacing: 'var(--text-heading-1-letter-spacing)',
-                              fontWeight: 'var(--font-weight-medium)',
-                              color: 'var(--content-base-enable)',
-                              textWrap: 'pretty',
-                            }}
-                          >
-                            {t(v.art?.title)}
-                          </h1>
-                          <figure style={{ margin: '4px -20px 0' }}>
+                        {v.isDeskDev ? (
+                          <>
                             <div
                               style={{
                                 position: 'relative',
-                                aspectRatio: '16 / 9',
-                                overflow: 'hidden',
-                                background: 'var(--background-static-dark-raised)',
-                              }}
-                            >
-                              <div className={`lt-mont ${s(v.artFx)}`}>
-                                <img src={v.artS1} alt="" className="lt-m1" />
-                                <img src={v.artS2} alt="" className="lt-m2" />
-                                <img src={v.artS3} alt="" className="lt-m3" />
-                                <span className="lt-fxl" aria-hidden="true" />
-                              </div>
-                            </div>
-                          </figure>
-                          <p
-                            style={{
-                              margin: '0',
-                              fontFamily: 'var(--text-title-4-font-family)',
-                              fontSize: 'var(--text-title-4-font-size)',
-                              lineHeight: 'var(--text-title-4-line-height)',
-                              letterSpacing: 'var(--text-title-4-letter-spacing)',
-                              fontWeight: 'var(--font-weight-medium)',
-                              color: 'var(--content-secondary-enable)',
-                            }}
-                          >
-                            {t(v.art?.chapo)}
-                          </p>
-                          <div style={{ display: 'flex' }}>
-                            <DS.Button variant="secondary" size="sm" leftIcon={v.audioIcon}>
-                              Écouter
-                            </DS.Button>
-                          </div>
-                          <div
-                            style={{
-                              marginTop: '8px',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              gap: '16px',
-                              fontFamily: 'var(--font-sans)',
-                            }}
-                          >
-                            <DS.Authors authors={v.art?.authors} roles={v.art?.location} />
-                            <div
-                              style={{
+                                width: '100%',
+                                maxWidth: '1040px',
+                                margin: '0 auto',
+                                padding: '0 0 72px',
                                 display: 'flex',
                                 flexDirection: 'column',
-                                gap: '8px',
-                                fontSize: 'var(--text-xs-font-size)',
-                                lineHeight: 'var(--text-xs-line-height)',
-                                color: 'var(--content-secondary-enable)',
+                                gap: '20px',
                               }}
                             >
-                              <span>
-                                {t(v.art?.published)} / {t(v.art?.modified)}
-                              </span>
-                              <span
+                              <div
                                 style={{
+                                  width: '100%',
+                                  maxWidth: '620px',
+                                  margin: '0 auto',
+                                  paddingTop: '24px',
                                   display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '4px',
-                                  '--content-base-enable': 'var(--content-secondary-enable)',
+                                  flexDirection: 'column',
+                                  gap: '14px',
                                 }}
                               >
-                                <DS.Glyph name="Stopwatch" size={v.twelve} />
-                                {t(v.art?.readTime)}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          style={{
-                            padding: '16px 20px 0',
-                            fontFamily: 'var(--font-serif)',
-                            fontSize: 'var(--text-md-font-size)',
-                            lineHeight: '1.6',
-                            color: 'var(--content-base-enable)',
-                          }}
-                        >
-                          {(v.artBlocks || []).map((b23, i23) => (
-                            <Fragment key={i23}>
-                              {b23?.isP ? (
-                                <>
-                                  <p style={{ margin: '0 0 20px' }}>{t(b23?.text)}</p>
-                                </>
-                              ) : null}
-                              {b23?.isH ? (
-                                <>
-                                  <h2
+                                <nav
+                                  aria-label="Fil d’Ariane"
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-xs-font-size)',
+                                    color: 'var(--content-primary-enable)',
+                                  }}
+                                >
+                                  <a
+                                    href="#"
+                                    onClick={v.closeArticle}
+                                    style={{ color: 'inherit', textDecoration: 'none' }}
+                                  >
+                                    Accueil
+                                  </a>
+                                  <DS.Glyph name="ChevronRight" size="12" />
+                                  <span>{t(v.artRub)}</span>
+                                </nav>
+                                <h1
+                                  style={{
+                                    margin: '0',
+                                    fontFamily: 'var(--text-heading-1-font-family)',
+                                    fontSize: 'var(--text-heading-1-font-size)',
+                                    lineHeight: 'var(--text-heading-1-line-height)',
+                                    letterSpacing: 'var(--text-heading-1-letter-spacing)',
+                                    fontWeight: 'var(--font-weight-medium)',
+                                    color: 'var(--content-base-enable)',
+                                    textWrap: 'pretty',
+                                  }}
+                                >
+                                  {t(v.art?.title)}
+                                </h1>
+                                <p
+                                  style={{
+                                    margin: '0',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-md-font-size)',
+                                    lineHeight: 'var(--text-md-line-height)',
+                                    color: 'var(--content-secondary-enable)',
+                                  }}
+                                >
+                                  {t(v.art?.chapo)}
+                                </p>
+                              </div>
+                              <figure style={{ width: '100%', maxWidth: '780px', margin: '8px auto 0' }}>
+                                <div
+                                  style={{
+                                    position: 'relative',
+                                    aspectRatio: '16 / 9',
+                                    overflow: 'hidden',
+                                    background: 'var(--background-static-dark-raised)',
+                                  }}
+                                >
+                                  <div className={`lt-mont ${s(v.artFx)}`}>
+                                    <img src={v.artS1} alt="" className="lt-m1" />
+                                    <img src={v.artS2} alt="" className="lt-m2" />
+                                    <img src={v.artS3} alt="" className="lt-m3" />
+                                    <span className="lt-fxl" aria-hidden="true" />
+                                  </div>
+                                </div>
+                                <figcaption
+                                  style={{
+                                    marginTop: '6px',
+                                    textAlign: 'right',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-xs-font-size)',
+                                    lineHeight: 'var(--text-xs-line-height)',
+                                    color: 'var(--content-tertiary-enable)',
+                                  }}
+                                >
+                                  Image d’illustration du prototype. — © Le Temps
+                                </figcaption>
+                              </figure>
+                              <div
+                                style={{
+                                  width: '100%',
+                                  maxWidth: '620px',
+                                  margin: '0 auto',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '12px',
+                                }}
+                              >
+                                <div
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '10px',
+                                    fontFamily: 'var(--font-sans)',
+                                  }}
+                                >
+                                  <span
                                     style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      margin: '8px 0 14px',
-                                      fontSize: 'var(--text-xl-font-size)',
-                                      lineHeight: '1.2',
+                                      width: '32px',
+                                      height: '32px',
+                                      borderRadius: '50%',
+                                      background: 'var(--background-secondary-enable)',
+                                      color: 'var(--content-secondary-enable)',
+                                      fontSize: 'var(--text-xs-font-size)',
+                                      fontWeight: '600',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                    }}
+                                  >
+                                    LT
+                                  </span>
+                                  <span
+                                    style={{
+                                      fontSize: 'var(--text-sm-font-size)',
                                       fontWeight: '600',
                                       color: 'var(--content-base-enable)',
                                     }}
                                   >
-                                    {t(b23?.text)}
-                                  </h2>
-                                </>
-                              ) : null}
-                              {b23?.isPub ? (
-                                <>
-                                  <div
+                                    Le Temps
+                                  </span>
+                                </div>
+                                <span
+                                  style={{
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-xs-font-size)',
+                                    lineHeight: 'var(--text-xs-line-height)',
+                                    color: 'var(--content-secondary-enable)',
+                                  }}
+                                >
+                                  {t(v.art?.published)}
+                                  <br />
+                                  {t(v.art?.readTime)}
+                                </span>
+                                <div
+                                  style={{
+                                    display: 'flex',
+                                    gap: '20px',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-sm-font-size)',
+                                    fontWeight: '600',
+                                  }}
+                                >
+                                  <a
+                                    href="#"
                                     style={{
-                                      height: '250px',
-                                      margin: '4px -20px 24px',
-                                      background: 'var(--background-secondary-enable)',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: '6px',
+                                      color: 'var(--content-primary-enable)',
+                                      textDecoration: 'underline',
+                                      textUnderlineOffset: '3px',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Share" size="16" />
+                                    Partager
+                                  </a>
+                                  <a
+                                    href="#"
+                                    style={{
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: '6px',
+                                      color: 'var(--content-primary-enable)',
+                                      textDecoration: 'underline',
+                                      textUnderlineOffset: '3px',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Save" size="16" />
+                                    Lire plus tard
+                                  </a>
+                                </div>
+                                <div
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '14px',
+                                    padding: '12px 16px',
+                                    borderRadius: '4px',
+                                    background: 'var(--background-primary-enable)',
+                                    color: 'var(--content-static-light)',
+                                    fontFamily: 'var(--font-sans)',
+                                  }}
+                                >
+                                  <button
+                                    aria-label="Écouter l’article"
+                                    style={{
+                                      flex: 'none',
+                                      width: '40px',
+                                      height: '40px',
+                                      border: '0',
+                                      borderRadius: '50%',
+                                      background: 'var(--content-static-light)',
+                                      color: 'var(--background-primary-enable)',
                                       display: 'flex',
                                       alignItems: 'center',
                                       justifyContent: 'center',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Play" size="20" />
+                                  </button>
+                                  <div
+                                    style={{
+                                      flex: '1',
+                                      minWidth: '0',
+                                      display: 'flex',
+                                      flexDirection: 'column',
+                                      gap: '6px',
+                                    }}
+                                  >
+                                    <span
+                                      style={{
+                                        fontSize: 'var(--text-xs-font-size)',
+                                        fontWeight: '600',
+                                        whiteSpace: 'nowrap',
+                                        overflow: 'hidden',
+                                        textOverflow: 'ellipsis',
+                                      }}
+                                    >
+                                      Écouter l’article · voix de synthèse
+                                    </span>
+                                    <span
+                                      style={{
+                                        display: 'block',
+                                        height: '3px',
+                                        borderRadius: '2px',
+                                        background: 'color-mix(in srgb, var(--content-static-light) 35%, transparent)',
+                                      }}
+                                    />
+                                  </div>
+                                  <span style={{ fontSize: 'var(--text-xs-font-size)', opacity: '.85' }}>
+                                    {t(v.artAudio)}
+                                  </span>
+                                </div>
+                              </div>
+                              <div
+                                style={{
+                                  width: '100%',
+                                  maxWidth: '620px',
+                                  margin: '0 auto',
+                                  fontFamily: 'var(--font-serif)',
+                                  fontSize: 'var(--text-lg-font-size)',
+                                  lineHeight: '1.6',
+                                  color: 'var(--content-base-enable)',
+                                }}
+                              >
+                                {(v.artBlocks || []).map((b67, i67) => (
+                                  <Fragment key={i67}>
+                                    {b67?.isP ? (
+                                      <>
+                                        <p style={{ margin: '0 0 20px' }}>{t(b67?.text)}</p>
+                                      </>
+                                    ) : null}
+                                    {b67?.isH ? (
+                                      <>
+                                        <h2
+                                          style={{
+                                            fontFamily: 'var(--font-sans)',
+                                            margin: '8px 0 12px',
+                                            fontSize: 'var(--text-lg-font-size)',
+                                            lineHeight: '1.3',
+                                            fontWeight: '600',
+                                          }}
+                                        >
+                                          {t(b67?.text)}
+                                        </h2>
+                                      </>
+                                    ) : null}
+                                    {b67?.isPub ? (
+                                      <>
+                                        <div style={{ margin: '8px 0 28px' }}>
+                                          <div
+                                            style={{
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              gap: '10px',
+                                              marginTop: '8px',
+                                              marginBottom: '12px',
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              color: 'var(--content-tertiary-enable)',
+                                            }}
+                                          >
+                                            <span
+                                              style={{
+                                                flex: '1',
+                                                height: '1px',
+                                                background: 'var(--border-secondary-enable)',
+                                              }}
+                                            />
+                                            Publicité
+                                            <span
+                                              style={{
+                                                flex: '1',
+                                                height: '1px',
+                                                background: 'var(--border-secondary-enable)',
+                                              }}
+                                            />
+                                          </div>
+                                          <div
+                                            style={{
+                                              height: '250px',
+                                              background: 'var(--background-secondary-enable)',
+                                            }}
+                                          />
+                                          <div
+                                            style={{
+                                              height: '1px',
+                                              marginTop: '12px',
+                                              background: 'var(--border-secondary-enable)',
+                                            }}
+                                          />
+                                        </div>
+                                      </>
+                                    ) : null}
+                                    {b67?.isLire ? (
+                                      <>
+                                        <p
+                                          style={{
+                                            margin: '0 0 20px',
+                                            fontFamily: 'var(--font-sans)',
+                                            fontSize: 'var(--text-md-font-size)',
+                                            lineHeight: '1.4',
+                                            fontWeight: '600',
+                                          }}
+                                        >
+                                          Lire aussi:
+                                          <a
+                                            href="#"
+                                            style={{
+                                              color: 'var(--content-primary-enable)',
+                                              textDecoration: 'underline',
+                                              textUnderlineOffset: '3px',
+                                            }}
+                                          >
+                                            {t(b67?.text)}
+                                          </a>
+                                        </p>
+                                      </>
+                                    ) : null}
+                                  </Fragment>
+                                ))}
+                              </div>
+                              <div
+                                style={{
+                                  width: '100%',
+                                  maxWidth: '620px',
+                                  margin: '0 auto',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '16px',
+                                }}
+                              >
+                                <div style={{ display: 'flex' }}>
+                                  <span
+                                    style={{
+                                      height: '28px',
+                                      padding: '0 12px',
+                                      borderRadius: '4px',
+                                      background: 'var(--background-secondary-enable)',
                                       fontFamily: 'var(--font-sans)',
                                       fontSize: 'var(--text-xs-font-size)',
-                                      letterSpacing: '.08em',
-                                      textTransform: 'uppercase',
+                                      fontWeight: '500',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                    }}
+                                  >
+                                    {t(v.artRub)}
+                                  </span>
+                                </div>
+                                <div
+                                  style={{
+                                    display: 'flex',
+                                    gap: '20px',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-sm-font-size)',
+                                    fontWeight: '600',
+                                  }}
+                                >
+                                  <a
+                                    href="#"
+                                    style={{
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: '6px',
+                                      color: 'var(--content-primary-enable)',
+                                      textDecoration: 'underline',
+                                      textUnderlineOffset: '3px',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Share" size="16" />
+                                    Partager
+                                  </a>
+                                  <a
+                                    href="#"
+                                    style={{
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: '6px',
+                                      color: 'var(--content-primary-enable)',
+                                      textDecoration: 'underline',
+                                      textUnderlineOffset: '3px',
+                                    }}
+                                  >
+                                    <DS.Glyph name="Save" size="16" />
+                                    Lire plus tard
+                                  </a>
+                                </div>
+                                <div
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '16px',
+                                    padding: '14px 16px',
+                                    borderRadius: '4px',
+                                    background: 'var(--background-primary-enable)',
+                                    color: 'var(--content-static-light)',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-sm-font-size)',
+                                    lineHeight: 'var(--text-sm-line-height)',
+                                  }}
+                                >
+                                  <span style={{ flex: '1' }}>
+                                    Accédez à l’intégralité du Temps sur le site et l’application
+                                    <strong>pour 2.–/mois</strong>– sans engagement.
+                                  </span>
+                                  <DS.Button variant="secondary" size="sm">
+                                    J’en profite
+                                  </DS.Button>
+                                </div>
+                              </div>
+                              <div
+                                style={{
+                                  marginTop: '32px',
+                                  display: 'grid',
+                                  gridTemplateColumns: 'minmax(0,1fr) 260px',
+                                  gap: '40px',
+                                  alignItems: 'start',
+                                }}
+                              >
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+                                  <section>
+                                    <div style={{ marginBottom: '20px' }}>
+                                      <DS.Title
+                                        label="Nos lecteurs ont lu ensuite"
+                                        linkLabel="Voir plus"
+                                        showLink={v.no}
+                                      />
+                                    </div>
+                                    <div
+                                      style={{
+                                        display: 'grid',
+                                        gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+                                        gap: '24px 16px',
+                                      }}
+                                    >
+                                      {(v.artNext || []).map((it68, i68) => (
+                                        <Fragment key={i68}>
+                                          <div
+                                            role="link"
+                                            tabIndex="0"
+                                            onClick={it68?.read}
+                                            style={{
+                                              display: 'flex',
+                                              flexDirection: 'column',
+                                              gap: '8px',
+                                              cursor: 'pointer',
+                                              minWidth: '0',
+                                            }}
+                                          >
+                                            <div
+                                              style={{
+                                                position: 'relative',
+                                                width: '100%',
+                                                aspectRatio: '16 / 9',
+                                                overflow: 'hidden',
+                                                background: 'var(--background-secondary-enable)',
+                                              }}
+                                            >
+                                              <img
+                                                src={it68?.img}
+                                                alt=""
+                                                draggable="false"
+                                                style={{
+                                                  position: 'absolute',
+                                                  inset: '0',
+                                                  width: '100%',
+                                                  height: '100%',
+                                                  objectFit: 'cover',
+                                                }}
+                                              />
+                                            </div>
+                                            <h3
+                                              style={{
+                                                margin: '0',
+                                                fontFamily: 'var(--font-heading)',
+                                                fontWeight: '500',
+                                                fontSize: 'var(--text-md-font-size)',
+                                                lineHeight: '1.25',
+                                                color: 'var(--content-base-enable)',
+                                                textWrap: 'pretty',
+                                              }}
+                                            >
+                                              {t(it68?.title)}
+                                            </h3>
+                                            <span
+                                              style={{
+                                                fontFamily: 'var(--font-sans)',
+                                                fontSize: 'var(--text-xs-font-size)',
+                                                color: 'var(--content-tertiary-enable)',
+                                              }}
+                                            >
+                                              {t(it68?.meta)}
+                                            </span>
+                                          </div>
+                                        </Fragment>
+                                      ))}
+                                    </div>
+                                  </section>
+                                  <section
+                                    data-artvids="1"
+                                    style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}
+                                  >
+                                    <DS.Title label="Vidéos" linkLabel="Voir plus" showLink={v.yes} />
+                                    <div
+                                      onScroll={v.hvOnScroll}
+                                      onPointerDown={v.hvDown}
+                                      onPointerMove={v.hvMove}
+                                      onPointerUp={v.hvUp}
+                                      onPointerCancel={v.hvUp}
+                                      style={{
+                                        margin: '0 -16px',
+                                        padding: '0 16px',
+                                        display: 'flex',
+                                        gap: '10px',
+                                        overflowX: 'auto',
+                                        scrollSnapType: 'x mandatory',
+                                        cursor: 'grab',
+                                        touchAction: 'pan-x pan-y',
+                                        overscrollBehaviorX: 'contain',
+                                        scrollPadding: '0 16px',
+                                        scrollbarWidth: 'none',
+                                      }}
+                                    >
+                                      {(v.avVids || []).map((av69, i69) => (
+                                        <Fragment key={i69}>
+                                          <div
+                                            role="link"
+                                            tabIndex="0"
+                                            data-avi={av69?.i}
+                                            onClick={av69?.open}
+                                            aria-label={av69?.aria}
+                                            style={{
+                                              flex: '0 0 calc(33.333% - 7px)',
+                                              scrollSnapAlign: 'start',
+                                              cursor: 'pointer',
+                                            }}
+                                          >
+                                            <div
+                                              data-hvmedia="1"
+                                              style={{
+                                                position: 'relative',
+                                                width: '100%',
+                                                aspectRatio: '4 / 5',
+                                                overflow: 'hidden',
+                                                borderRadius: '4px',
+                                                background: 'var(--background-static-dark-raised)',
+                                              }}
+                                            >
+                                              <img
+                                                src={av69?.poster}
+                                                alt=""
+                                                draggable="false"
+                                                style={{
+                                                  position: 'absolute',
+                                                  inset: '0',
+                                                  width: '100%',
+                                                  height: '100%',
+                                                  objectFit: 'cover',
+                                                }}
+                                              />
+                                              {av69?.hasClip ? (
+                                                <>
+                                                  <video
+                                                    data-av={av69?.i}
+                                                    src={av69?.clip}
+                                                    muted
+                                                    loop
+                                                    playsInline
+                                                    preload="metadata"
+                                                    style={{
+                                                      position: 'absolute',
+                                                      inset: '0',
+                                                      width: '100%',
+                                                      height: '100%',
+                                                      objectFit: 'cover',
+                                                      pointerEvents: 'none',
+                                                    }}
+                                                  />
+                                                </>
+                                              ) : null}
+                                              <div
+                                                aria-hidden="true"
+                                                style={{
+                                                  position: 'absolute',
+                                                  inset: '0',
+                                                  background:
+                                                    'linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
+                                                  pointerEvents: 'none',
+                                                }}
+                                              />
+                                              {av69?.bigPlay ? (
+                                                <>
+                                                  <span
+                                                    aria-hidden="true"
+                                                    style={{
+                                                      position: 'absolute',
+                                                      zIndex: '2',
+                                                      left: '50%',
+                                                      top: '42%',
+                                                      transform: 'translate(-50%, -50%)',
+                                                      height: '52px',
+                                                      padding: '0 20px 0 14px',
+                                                      borderRadius: '9999px',
+                                                      background:
+                                                        'color-mix(in srgb, var(--background-static-dark) 72%, transparent)',
+                                                      backdropFilter: 'blur(8px)',
+                                                      WebkitBackdropFilter: 'blur(8px)',
+                                                      color: 'var(--content-static-light)',
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: '8px',
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-md-font-size)',
+                                                      fontWeight: '500',
+                                                      pointerEvents: 'none',
+                                                    }}
+                                                  >
+                                                    <DS.Glyph name="Play" size="24" />
+                                                    {t(av69?.dur)}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                              {av69?.smallDur ? (
+                                                <>
+                                                  <span
+                                                    style={{
+                                                      position: 'absolute',
+                                                      left: '10px',
+                                                      top: '10px',
+                                                      height: '24px',
+                                                      padding: '0 8px 0 4px',
+                                                      borderRadius: '9999px',
+                                                      background: 'var(--background-scrim)',
+                                                      color: 'var(--content-static-light)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      fontWeight: '600',
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: '2px',
+                                                    }}
+                                                  >
+                                                    <DS.Glyph name="Play" size="16" />
+                                                    {t(av69?.dur)}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                              <div
+                                                style={{
+                                                  position: 'absolute',
+                                                  left: '14px',
+                                                  right: '14px',
+                                                  bottom: '22px',
+                                                  display: 'flex',
+                                                  flexDirection: 'column',
+                                                  gap: '8px',
+                                                  color: 'var(--content-static-light)',
+                                                  pointerEvents: 'none',
+                                                }}
+                                              >
+                                                {av69?.subOn ? (
+                                                  <>
+                                                    <span
+                                                      style={{
+                                                        alignSelf: 'center',
+                                                        textAlign: 'center',
+                                                        padding: '3px 8px',
+                                                        borderRadius: '4px',
+                                                        background: 'var(--background-scrim)',
+                                                        fontSize: 'var(--text-sm-font-size)',
+                                                        lineHeight: 'var(--text-sm-line-height)',
+                                                        fontWeight: '500',
+                                                      }}
+                                                    >
+                                                      {t(av69?.sub)}
+                                                    </span>
+                                                  </>
+                                                ) : null}
+                                                {av69?.showTitle ? (
+                                                  <>
+                                                    <span
+                                                      style={{
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        fontWeight: '600',
+                                                        letterSpacing: '.04em',
+                                                        textTransform: 'uppercase',
+                                                      }}
+                                                    >
+                                                      Vidéo · {t(av69?.rub)}
+                                                    </span>
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontSize: 'var(--text-lg-font-size)',
+                                                        lineHeight: 'var(--text-lg-line-height)',
+                                                        fontWeight: '500',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {t(av69?.title)}
+                                                    </span>
+                                                  </>
+                                                ) : null}
+                                              </div>
+                                              <button
+                                                type="button"
+                                                data-hvmute="1"
+                                                aria-label="Activer le son"
+                                                style={{
+                                                  position: 'absolute',
+                                                  zIndex: '3',
+                                                  right: '6px',
+                                                  top: '6px',
+                                                  width: '44px',
+                                                  height: '44px',
+                                                  padding: '0',
+                                                  border: '0',
+                                                  borderRadius: '9999px',
+                                                  background: 'transparent',
+                                                  color: 'var(--content-static-light)',
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'center',
+                                                  cursor: 'pointer',
+                                                  pointerEvents: 'auto',
+                                                }}
+                                              >
+                                                <span
+                                                  style={{
+                                                    width: '32px',
+                                                    height: '32px',
+                                                    borderRadius: '9999px',
+                                                    background: 'var(--background-scrim)',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                  }}
+                                                >
+                                                  <span className="hvm-off" style={{ display: 'flex' }}>
+                                                    <DS.Glyph name="Mute" size="18" />
+                                                  </span>
+                                                  <span className="hvm-on" style={{ display: 'flex' }}>
+                                                    <DS.Glyph name="Volume" size="18" />
+                                                  </span>
+                                                </span>
+                                              </button>
+                                              <div
+                                                data-hvprog="1"
+                                                data-scrub="1"
+                                                role="slider"
+                                                aria-label="Progression de la vidéo"
+                                                style={{
+                                                  position: 'absolute',
+                                                  zIndex: '4',
+                                                  left: '0',
+                                                  right: '0',
+                                                  bottom: '0',
+                                                  height: '32px',
+                                                  display: 'flex',
+                                                  alignItems: 'flex-end',
+                                                  opacity: '0',
+                                                  transition: 'opacity .2s',
+                                                  pointerEvents: 'auto',
+                                                }}
+                                              >
+                                                <div
+                                                  className="lt-trk"
+                                                  style={{
+                                                    width: '100%',
+                                                    background:
+                                                      'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
+                                                  }}
+                                                >
+                                                  <div
+                                                    data-fill="1"
+                                                    style={{
+                                                      height: '100%',
+                                                      width: '0%',
+                                                      background: 'var(--content-static-light)',
+                                                      transition: 'width .4s linear',
+                                                    }}
+                                                  />
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </Fragment>
+                                      ))}
+                                    </div>
+                                    <div
+                                      aria-hidden="true"
+                                      style={{
+                                        position: 'relative',
+                                        height: '4px',
+                                        margin: '0 auto',
+                                        width: '120px',
+                                        borderRadius: '9999px',
+                                        background: 'var(--border-secondary-enable)',
+                                        overflow: 'hidden',
+                                      }}
+                                    >
+                                      <div
+                                        data-hvthumb="1"
+                                        style={{
+                                          position: 'absolute',
+                                          top: '0',
+                                          bottom: '0',
+                                          left: `${s(v.hvBar?.left)}`,
+                                          width: `${s(v.hvBar?.width)}`,
+                                          borderRadius: '9999px',
+                                          background: 'var(--content-base-enable)',
+                                          transition: 'left .12s linear',
+                                        }}
+                                      />
+                                    </div>
+                                    <span
+                                      style={{
+                                        alignSelf: 'center',
+                                        marginTop: '-8px',
+                                        fontFamily: 'var(--font-sans)',
+                                        fontSize: 'var(--text-xs-font-size)',
+                                        lineHeight: 'var(--text-xs-line-height)',
+                                        color: 'var(--content-secondary-enable)',
+                                      }}
+                                      data-hvlabel="1"
+                                    >
+                                      {t(v.hvBar?.label)}
+                                    </span>
+                                  </section>
+                                </div>
+                                <aside>
+                                  <div style={{ marginBottom: '16px' }}>
+                                    <DS.Title label="Articles les plus lus" linkLabel="Voir plus" showLink={v.no} />
+                                  </div>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                                    {(v.dh?.plus || []).map((pl70, i70) => (
+                                      <Fragment key={i70}>
+                                        <div
+                                          role="link"
+                                          tabIndex="0"
+                                          onClick={pl70?.read}
+                                          style={{
+                                            display: 'flex',
+                                            gap: '12px',
+                                            alignItems: 'flex-start',
+                                            cursor: 'pointer',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              flex: 'none',
+                                              width: '22px',
+                                              paddingBottom: '2px',
+                                              borderBottom: '2px solid var(--border-premium-enable)',
+                                              fontFamily: 'var(--font-heading)',
+                                              fontSize: 'var(--text-xl-font-size)',
+                                              lineHeight: '1',
+                                              textAlign: 'center',
+                                              color: 'var(--content-base-enable)',
+                                            }}
+                                          >
+                                            {t(pl70?.n)}
+                                          </span>
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-heading)',
+                                              fontSize: 'var(--text-sm-font-size)',
+                                              lineHeight: '1.3',
+                                              color: 'var(--content-base-enable)',
+                                            }}
+                                          >
+                                            {t(pl70?.title)}
+                                          </span>
+                                        </div>
+                                      </Fragment>
+                                    ))}
+                                  </div>
+                                </aside>
+                              </div>
+                            </div>
+                          </>
+                        ) : null}
+                        {v.notDesk ? (
+                          <>
+                            <div
+                              style={{
+                                width: '100%',
+                                maxWidth: `${s(v.artMax)}`,
+                                margin: '0 auto',
+                                padding: `${s(v.artWrapPad)}`,
+                              }}
+                            >
+                              {v.isDeskDev ? (
+                                <>
+                                  <button
+                                    onClick={v.closeArticle}
+                                    style={{
+                                      margin: '0 0 8px',
+                                      padding: '0',
+                                      border: '0',
+                                      background: 'transparent',
+                                      color: 'var(--content-secondary-enable)',
+                                      fontFamily: 'var(--font-sans)',
+                                      fontSize: 'var(--text-sm-font-size)',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: '4px',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    <DS.Glyph name="ChevronLeft" size="16" />
+                                    Retour
+                                  </button>
+                                </>
+                              ) : null}
+                              <div
+                                style={{
+                                  maxWidth: `${s(v.artHeadMax)}`,
+                                  padding: `${s(v.artInPad)}`,
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '12px',
+                                }}
+                              >
+                                <h1
+                                  style={{
+                                    margin: '0',
+                                    maxWidth: `${s(v.artTxtMax)}`,
+                                    fontFamily: 'var(--text-heading-1-font-family)',
+                                    fontSize: 'var(--text-heading-1-font-size)',
+                                    lineHeight: 'var(--text-heading-1-line-height)',
+                                    letterSpacing: 'var(--text-heading-1-letter-spacing)',
+                                    fontWeight: 'var(--font-weight-medium)',
+                                    color: 'var(--content-base-enable)',
+                                    textWrap: 'pretty',
+                                  }}
+                                >
+                                  {t(v.art?.title)}
+                                </h1>
+                                <figure style={{ margin: `${s(v.artFigM)}` }}>
+                                  <div
+                                    style={{
+                                      position: 'relative',
+                                      aspectRatio: '16 / 9',
+                                      overflow: 'hidden',
+                                      background: 'var(--background-static-dark-raised)',
+                                    }}
+                                  >
+                                    <div className={`lt-mont ${s(v.artFx)}`}>
+                                      <img src={v.artS1} alt="" className="lt-m1" />
+                                      <img src={v.artS2} alt="" className="lt-m2" />
+                                      <img src={v.artS3} alt="" className="lt-m3" />
+                                      <span className="lt-fxl" aria-hidden="true" />
+                                    </div>
+                                  </div>
+                                </figure>
+                                <p
+                                  style={{
+                                    margin: '0',
+                                    maxWidth: `${s(v.artTxtMax)}`,
+                                    fontFamily: 'var(--text-title-4-font-family)',
+                                    fontSize: 'var(--text-title-4-font-size)',
+                                    lineHeight: 'var(--text-title-4-line-height)',
+                                    letterSpacing: 'var(--text-title-4-letter-spacing)',
+                                    fontWeight: 'var(--font-weight-medium)',
+                                    color: 'var(--content-secondary-enable)',
+                                  }}
+                                >
+                                  {t(v.art?.chapo)}
+                                </p>
+                                <div style={{ display: 'flex' }}>
+                                  <DS.Button variant="secondary" size="sm" leftIcon={v.audioIcon}>
+                                    Écouter
+                                  </DS.Button>
+                                </div>
+                                <div
+                                  style={{
+                                    marginTop: '8px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '16px',
+                                    fontFamily: 'var(--font-sans)',
+                                  }}
+                                >
+                                  <DS.Authors authors={v.art?.authors} roles={v.art?.location} />
+                                  <div
+                                    style={{
+                                      display: 'flex',
+                                      flexDirection: 'column',
+                                      gap: '8px',
+                                      fontSize: 'var(--text-xs-font-size)',
+                                      lineHeight: 'var(--text-xs-line-height)',
                                       color: 'var(--content-secondary-enable)',
                                     }}
                                   >
-                                    Publicité
-                                  </div>
-                                </>
-                              ) : null}
-                              {b23?.isLire ? (
-                                <>
-                                  <p
-                                    style={{
-                                      margin: '0 0 20px',
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-md-font-size)',
-                                      lineHeight: '1.4',
-                                      fontWeight: '600',
-                                    }}
-                                  >
-                                    <span style={{ color: 'var(--content-base-enable)' }}>Lire aussi: </span>
-                                    <a
-                                      href="#"
+                                    <span>
+                                      {t(v.art?.published)} / {t(v.art?.modified)}
+                                    </span>
+                                    <span
                                       style={{
-                                        color: 'var(--content-primary-enable)',
-                                        fontWeight: '400',
-                                        textDecoration: 'underline',
-                                        textUnderlineOffset: '3px',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '4px',
+                                        '--content-base-enable': 'var(--content-secondary-enable)',
                                       }}
                                     >
-                                      {t(b23?.text)}
-                                    </a>
-                                  </p>
-                                </>
-                              ) : null}
-                            </Fragment>
-                          ))}
-                        </div>
-                        <DS.CarouselRecirculation
-                          title="Pour vous"
-                          variant="dark"
-                          layout="carousel"
-                          items={v.pourVous}
-                        />
-                        <DS.CarouselRecirculation
-                          title="Lire aussi"
-                          variant="partner"
-                          layout="carousel"
-                          items={v.partenaires}
-                        />
-                        <div style={{ height: '84px', background: 'var(--background-secondary-enable)' }} />
+                                      <DS.Glyph name="Stopwatch" size={v.twelve} />
+                                      {t(v.art?.readTime)}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div style={{ display: 'flex', gap: '40px', alignItems: 'flex-start' }}>
+                                <div
+                                  style={{
+                                    flex: '1',
+                                    minWidth: '0',
+                                    maxWidth: `${s(v.artCol)}`,
+                                    padding: `${s(v.artBodyPad)}`,
+                                    fontFamily: 'var(--font-serif)',
+                                    fontSize: `${s(v.artBodyFs)}`,
+                                    lineHeight: '1.6',
+                                    color: 'var(--content-base-enable)',
+                                  }}
+                                >
+                                  {(v.artBlocks || []).map((b71, i71) => (
+                                    <Fragment key={i71}>
+                                      {b71?.isP ? (
+                                        <>
+                                          <p style={{ margin: '0 0 20px' }}>{t(b71?.text)}</p>
+                                        </>
+                                      ) : null}
+                                      {b71?.isH ? (
+                                        <>
+                                          <h2
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              margin: '8px 0 14px',
+                                              fontSize: 'var(--text-xl-font-size)',
+                                              lineHeight: '1.2',
+                                              fontWeight: '600',
+                                              color: 'var(--content-base-enable)',
+                                            }}
+                                          >
+                                            {t(b71?.text)}
+                                          </h2>
+                                        </>
+                                      ) : null}
+                                      {b71?.isPub ? (
+                                        <>
+                                          <div
+                                            style={{
+                                              height: '250px',
+                                              margin: `${s(v.artPubM)}`,
+                                              background: 'var(--background-secondary-enable)',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'center',
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              letterSpacing: '.08em',
+                                              textTransform: 'uppercase',
+                                              color: 'var(--content-secondary-enable)',
+                                            }}
+                                          >
+                                            Publicité
+                                          </div>
+                                        </>
+                                      ) : null}
+                                      {b71?.isLire ? (
+                                        <>
+                                          <p
+                                            style={{
+                                              margin: '0 0 20px',
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-md-font-size)',
+                                              lineHeight: '1.4',
+                                              fontWeight: '600',
+                                            }}
+                                          >
+                                            <span style={{ color: 'var(--content-base-enable)' }}>Lire aussi: </span>
+                                            <a
+                                              href="#"
+                                              style={{
+                                                color: 'var(--content-primary-enable)',
+                                                fontWeight: '400',
+                                                textDecoration: 'underline',
+                                                textUnderlineOffset: '3px',
+                                              }}
+                                            >
+                                              {t(b71?.text)}
+                                            </a>
+                                          </p>
+                                        </>
+                                      ) : null}
+                                    </Fragment>
+                                  ))}
+                                </div>
+                                {v.isDeskDev ? (
+                                  <>
+                                    <aside
+                                      style={{
+                                        flex: '0 0 280px',
+                                        paddingTop: '24px',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '28px',
+                                        position: 'sticky',
+                                        top: '0',
+                                      }}
+                                    >
+                                      <div>
+                                        <div style={{ marginBottom: '16px' }}>
+                                          <DS.Title label="Les plus lus" linkLabel="Voir plus" showLink={v.no} />
+                                        </div>
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                                          {(v.dh?.plus || []).map((pl72, i72) => (
+                                            <Fragment key={i72}>
+                                              <div
+                                                role="link"
+                                                tabIndex="0"
+                                                onClick={pl72?.read}
+                                                style={{
+                                                  display: 'flex',
+                                                  gap: '12px',
+                                                  alignItems: 'flex-start',
+                                                  cursor: 'pointer',
+                                                }}
+                                              >
+                                                <span
+                                                  style={{
+                                                    flex: 'none',
+                                                    width: '22px',
+                                                    paddingBottom: '2px',
+                                                    borderBottom: '2px solid var(--border-premium-enable)',
+                                                    fontFamily: 'var(--font-heading)',
+                                                    fontSize: 'var(--text-xl-font-size)',
+                                                    lineHeight: '1',
+                                                    textAlign: 'center',
+                                                    color: 'var(--content-base-enable)',
+                                                  }}
+                                                >
+                                                  {t(pl72?.n)}
+                                                </span>
+                                                <span
+                                                  style={{
+                                                    fontFamily: 'var(--font-heading)',
+                                                    fontSize: 'var(--text-sm-font-size)',
+                                                    lineHeight: '1.3',
+                                                    color: 'var(--content-base-enable)',
+                                                  }}
+                                                >
+                                                  {t(pl72?.title)}
+                                                </span>
+                                              </div>
+                                            </Fragment>
+                                          ))}
+                                        </div>
+                                      </div>
+                                      <div
+                                        aria-label="Publicité"
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          alignItems: 'center',
+                                          gap: '6px',
+                                        }}
+                                      >
+                                        <span
+                                          style={{
+                                            fontFamily: 'var(--font-sans)',
+                                            fontSize: 'var(--text-xs-font-size)',
+                                            color: 'var(--content-tertiary-enable)',
+                                          }}
+                                        >
+                                          Publicité
+                                        </span>
+                                        <div
+                                          style={{
+                                            width: '280px',
+                                            height: '280px',
+                                            background: 'var(--background-secondary-enable)',
+                                          }}
+                                        />
+                                      </div>
+                                    </aside>
+                                  </>
+                                ) : null}
+                              </div>
+                              <DS.CarouselRecirculation
+                                title="Pour vous"
+                                variant="dark"
+                                layout="carousel"
+                                items={v.pourVous}
+                              />
+                              <DS.CarouselRecirculation
+                                title="Lire aussi"
+                                variant="partner"
+                                layout="carousel"
+                                items={v.partenaires}
+                              />
+                            </div>
+                          </>
+                        ) : null}
+                        {v.notDesk ? (
+                          <>
+                            <div style={{ height: '84px', background: 'var(--background-secondary-enable)' }} />
+                          </>
+                        ) : null}
                       </div>
-                      <div style={{ position: 'absolute', left: '0', right: '0', bottom: '0', zIndex: '5' }}>
-                        <DS.BottomNavArticleIOS connected={v.no} onClose={v.closeArticle} />
-                      </div>
+                      {v.notDesk ? (
+                        <>
+                          <div style={{ position: 'absolute', left: '0', right: '0', bottom: '0', zIndex: '5' }}>
+                            <DS.BottomNavArticleIOS connected={v.no} onClose={v.closeArticle} />
+                          </div>
+                        </>
+                      ) : null}
                     </div>
                   </>
                 ) : null}
                 {v.isMosaic ? (
                   <>
                     <div
-                      className={v.mosAnim}
-                      data-theme="dark"
+                      className={`${s(v.mosAnim)} lt-mos`}
+                      data-theme={v.mosTheme}
                       style={{
                         position: 'absolute',
                         inset: '0',
                         zIndex: '45',
                         display: 'flex',
                         flexDirection: 'column',
-                        background: 'var(--background-static-dark-raised)',
+                        background: `${s(v.mosBg)}`,
                         color: 'var(--content-base-enable)',
                       }}
                     >
-                      <div
-                        style={{ flex: 'none', paddingTop: '54px', background: 'var(--background-static-dark-raised)' }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', height: '52px', padding: '0 4px 0 16px' }}>
-                          <h1
+                      {v.notDesk ? (
+                        <>
+                          <div
                             style={{
-                              flex: '1',
-                              margin: '0',
-                              fontFamily: 'var(--font-sans)',
-                              fontSize: 'var(--text-3xl-font-size)',
-                              lineHeight: 'var(--text-3xl-line-height)',
-                              fontWeight: '600',
+                              flex: 'none',
+                              paddingTop: '54px',
+                              background: 'var(--background-static-dark-raised)',
                             }}
                           >
-                            Vidéos
-                          </h1>
-                          <button
-                            onClick={v.goHome}
-                            aria-label="Fermer et revenir à l’accueil"
-                            style={{
-                              width: '44px',
-                              height: '44px',
-                              border: '0',
-                              background: 'transparent',
-                              color: 'var(--content-base-enable)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            <DS.Glyph name="Close" size="24" />
-                          </button>
-                        </div>
-                        <div
-                          role="tablist"
-                          aria-label="Toutes les vidéos"
-                          onPointerDown={v.chipDown}
-                          onPointerMove={v.chipMove}
-                          onPointerUp={v.chipUp}
-                          onPointerLeave={v.chipUp}
-                          onWheel={v.chipWheel}
-                          style={{
-                            display: 'flex',
-                            gap: '8px',
-                            overflowX: 'auto',
-                            padding: '4px 16px 12px',
-                            scrollbarWidth: 'none',
-                            touchAction: 'pan-x',
-                            cursor: 'grab',
-                            userSelect: 'none',
-                          }}
-                        >
-                          {(v.mosCats || []).map((mc24, i24) => (
-                            <Fragment key={i24}>
-                              <button
-                                role="tab"
-                                aria-selected={mc24?.on}
-                                aria-disabled={mc24?.dis}
-                                onClick={mc24?.pick}
+                            <div
+                              style={{ display: 'flex', alignItems: 'center', height: '52px', padding: '0 4px 0 16px' }}
+                            >
+                              <h1
                                 style={{
-                                  opacity: `${s(mc24?.op)}`,
-                                  flex: 'none',
-                                  height: '34px',
-                                  padding: '0 14px',
-                                  borderRadius: '9999px',
-                                  border: `1px solid ${s(mc24?.bd)}`,
-                                  background: `${s(mc24?.bg)}`,
-                                  color: `${s(mc24?.fg)}`,
+                                  flex: '1',
+                                  margin: '0',
                                   fontFamily: 'var(--font-sans)',
-                                  fontSize: 'var(--text-sm-font-size)',
+                                  fontSize: 'var(--text-3xl-font-size)',
+                                  lineHeight: 'var(--text-3xl-line-height)',
                                   fontWeight: '600',
-                                  whiteSpace: 'nowrap',
-                                  cursor: `${s(mc24?.cur)}`,
                                 }}
                               >
-                                {t(mc24?.name)}
+                                Vidéos
+                              </h1>
+                              <button
+                                onClick={v.goHome}
+                                aria-label="Fermer et revenir à l’accueil"
+                                style={{
+                                  width: '44px',
+                                  height: '44px',
+                                  border: '0',
+                                  background: 'transparent',
+                                  color: 'var(--content-base-enable)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                <DS.Glyph name="Close" size="24" />
                               </button>
-                            </Fragment>
-                          ))}
-                        </div>
-                      </div>
+                            </div>
+                            <div
+                              role="tablist"
+                              aria-label="Toutes les vidéos"
+                              onPointerDown={v.chipDown}
+                              onPointerMove={v.chipMove}
+                              onPointerUp={v.chipUp}
+                              onPointerLeave={v.chipUp}
+                              onWheel={v.chipWheel}
+                              style={{
+                                display: 'flex',
+                                gap: '8px',
+                                overflowX: 'auto',
+                                padding: '4px 16px 12px',
+                                scrollbarWidth: 'none',
+                                touchAction: 'pan-x',
+                                cursor: 'grab',
+                                userSelect: 'none',
+                              }}
+                            >
+                              {(v.mosCats || []).map((mc73, i73) => (
+                                <Fragment key={i73}>
+                                  <button
+                                    role="tab"
+                                    aria-selected={mc73?.on}
+                                    aria-disabled={mc73?.dis}
+                                    onClick={mc73?.pick}
+                                    style={{
+                                      opacity: `${s(mc73?.op)}`,
+                                      flex: 'none',
+                                      height: '34px',
+                                      padding: '0 14px',
+                                      borderRadius: '9999px',
+                                      border: `1px solid ${s(mc73?.bd)}`,
+                                      background: `${s(mc73?.bg)}`,
+                                      color: `${s(mc73?.fg)}`,
+                                      fontFamily: 'var(--font-sans)',
+                                      fontSize: 'var(--text-sm-font-size)',
+                                      fontWeight: '600',
+                                      whiteSpace: 'nowrap',
+                                      cursor: `${s(mc73?.cur)}`,
+                                    }}
+                                  >
+                                    {t(mc73?.name)}
+                                  </button>
+                                </Fragment>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      ) : null}
                       <div
+                        className="lt-mosbody"
                         style={{
                           flex: '1',
                           minHeight: '0',
@@ -3096,177 +9919,493 @@ export default function VideoPrototypeView(v) {
                           padding: '12px 12px 96px',
                         }}
                       >
-                        <button
-                          onClick={v.openRevue}
-                          aria-label={`Regarder ${s(v.rev?.name)}`}
-                          style={{
-                            position: 'relative',
-                            display: 'block',
-                            width: '100%',
-                            aspectRatio: '16 / 9',
-                            marginBottom: '12px',
-                            padding: '0',
-                            border: '0',
-                            borderRadius: '8px',
-                            overflow: 'hidden',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            background: '#111',
-                          }}
-                        >
-                          <div className={`lt-mont ${s(v.rev?.cover?.fx)}`}>
-                            <img src={v.rev?.cover?.s1} alt="" className="lt-m1" />
-                            <img src={v.rev?.cover?.s2} alt="" className="lt-m2" />
-                            <img src={v.rev?.cover?.s3} alt="" className="lt-m3" />
-                            <span className="lt-fxl" aria-hidden="true" />
-                          </div>
-                          <span
-                            aria-hidden="true"
-                            style={{
-                              position: 'absolute',
-                              inset: '0',
-                              background:
-                                'linear-gradient(180deg, color-mix(in srgb, var(--background-static-dark-raised) 20%, transparent) 0%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
-                            }}
-                          />
-                          <span
-                            style={{
-                              position: 'absolute',
-                              left: '14px',
-                              top: '12px',
-                              height: '24px',
-                              padding: '0 10px',
-                              borderRadius: '9999px',
-                              background: 'var(--background-primary-enable)',
-                              color: 'var(--content-static-light)',
-                              fontFamily: 'var(--font-sans)',
-                              fontSize: 'var(--text-xs-font-size)',
-                              fontWeight: '600',
-                              display: 'flex',
-                              alignItems: 'center',
-                            }}
-                          >
-                            {t(v.rev?.badge)}
-                          </span>
-                          <span
-                            style={{
-                              position: 'absolute',
-                              left: '14px',
-                              right: '14px',
-                              bottom: '12px',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              gap: '4px',
-                              color: 'var(--content-static-light)',
-                            }}
-                          >
-                            <span
+                        {v.isDeskDev ? (
+                          <>
+                            <div
+                              data-artvids="1"
                               style={{
-                                fontFamily: 'var(--font-heading)',
-                                fontSize: 'var(--text-xl-font-size)',
-                                lineHeight: 'var(--text-xl-line-height)',
-                                fontWeight: '500',
+                                width: '100%',
+                                maxWidth: '1040px',
+                                margin: '0 auto',
+                                paddingTop: '24px',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '36px',
                               }}
                             >
-                              {t(v.rev?.name)}
-                            </span>
-                            <span
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                                <DS.Title label="Vidéos" linkLabel="Voir plus" showLink={v.no} />
+                                <p
+                                  style={{
+                                    margin: '0',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-md-font-size)',
+                                    lineHeight: 'var(--text-md-line-height)',
+                                    color: 'var(--content-secondary-enable)',
+                                  }}
+                                >
+                                  Toutes nos vidéos, jour par jour. Survolez pour un aperçu, cliquez pour regarder.
+                                </p>
+                              </div>
+                              {(v.mosDays || []).map((md74, i74) => (
+                                <Fragment key={i74}>
+                                  <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                                    <h2
+                                      style={{
+                                        margin: '0',
+                                        display: 'flex',
+                                        alignItems: 'baseline',
+                                        gap: '12px',
+                                        paddingBottom: '8px',
+                                        borderBottom: '1px solid var(--border-secondary-enable)',
+                                        fontFamily: 'var(--font-heading)',
+                                        fontSize: 'var(--text-xl-font-size)',
+                                        lineHeight: 'var(--text-xl-line-height)',
+                                        fontWeight: '500',
+                                        color: 'var(--content-base-enable)',
+                                      }}
+                                    >
+                                      {t(md74?.label)}
+                                      <span
+                                        style={{
+                                          fontFamily: 'var(--font-sans)',
+                                          fontSize: 'var(--text-xs-font-size)',
+                                          fontWeight: '500',
+                                          color: 'var(--content-tertiary-enable)',
+                                        }}
+                                      >
+                                        {t(md74?.count)}
+                                      </span>
+                                    </h2>
+                                    <div
+                                      style={{
+                                        display: 'grid',
+                                        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                                        gap: '20px 16px',
+                                      }}
+                                    >
+                                      {(md74?.items || []).map((av75, i75) => (
+                                        <Fragment key={i75}>
+                                          <div
+                                            role="link"
+                                            tabIndex="0"
+                                            data-avi={av75?.i}
+                                            onClick={av75?.open}
+                                            aria-label={av75?.aria}
+                                            style={{ minWidth: '0', cursor: 'pointer' }}
+                                          >
+                                            <div
+                                              data-hvmedia="1"
+                                              style={{
+                                                position: 'relative',
+                                                width: '100%',
+                                                aspectRatio: '4 / 5',
+                                                overflow: 'hidden',
+                                                borderRadius: '4px',
+                                                background: 'var(--background-static-dark-raised)',
+                                              }}
+                                            >
+                                              <img
+                                                src={av75?.poster}
+                                                alt=""
+                                                draggable="false"
+                                                style={{
+                                                  position: 'absolute',
+                                                  inset: '0',
+                                                  width: '100%',
+                                                  height: '100%',
+                                                  objectFit: 'cover',
+                                                }}
+                                              />
+                                              {av75?.hasClip ? (
+                                                <>
+                                                  <video
+                                                    data-av={av75?.i}
+                                                    src={av75?.clip}
+                                                    muted
+                                                    loop
+                                                    playsInline
+                                                    preload="metadata"
+                                                    style={{
+                                                      position: 'absolute',
+                                                      inset: '0',
+                                                      width: '100%',
+                                                      height: '100%',
+                                                      objectFit: 'cover',
+                                                      pointerEvents: 'none',
+                                                    }}
+                                                  />
+                                                </>
+                                              ) : null}
+                                              <div
+                                                aria-hidden="true"
+                                                style={{
+                                                  position: 'absolute',
+                                                  inset: '0',
+                                                  background:
+                                                    'linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
+                                                  pointerEvents: 'none',
+                                                }}
+                                              />
+                                              {av75?.bigPlay ? (
+                                                <>
+                                                  <span
+                                                    aria-hidden="true"
+                                                    style={{
+                                                      position: 'absolute',
+                                                      zIndex: '2',
+                                                      left: '50%',
+                                                      top: '42%',
+                                                      transform: 'translate(-50%, -50%)',
+                                                      height: '52px',
+                                                      padding: '0 20px 0 14px',
+                                                      borderRadius: '9999px',
+                                                      background:
+                                                        'color-mix(in srgb, var(--background-static-dark) 72%, transparent)',
+                                                      backdropFilter: 'blur(8px)',
+                                                      WebkitBackdropFilter: 'blur(8px)',
+                                                      color: 'var(--content-static-light)',
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: '8px',
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-md-font-size)',
+                                                      fontWeight: '500',
+                                                      pointerEvents: 'none',
+                                                    }}
+                                                  >
+                                                    <DS.Glyph name="Play" size="24" />
+                                                    {t(av75?.dur)}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                              {av75?.smallDur ? (
+                                                <>
+                                                  <span
+                                                    style={{
+                                                      position: 'absolute',
+                                                      left: '10px',
+                                                      top: '10px',
+                                                      height: '24px',
+                                                      padding: '0 8px 0 4px',
+                                                      borderRadius: '9999px',
+                                                      background: 'var(--background-scrim)',
+                                                      color: 'var(--content-static-light)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      fontWeight: '600',
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: '2px',
+                                                    }}
+                                                  >
+                                                    <DS.Glyph name="Play" size="16" />
+                                                    {t(av75?.dur)}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                              <div
+                                                style={{
+                                                  position: 'absolute',
+                                                  left: '14px',
+                                                  right: '14px',
+                                                  bottom: '22px',
+                                                  display: 'flex',
+                                                  flexDirection: 'column',
+                                                  gap: '8px',
+                                                  color: 'var(--content-static-light)',
+                                                  pointerEvents: 'none',
+                                                }}
+                                              >
+                                                {av75?.subOn ? (
+                                                  <>
+                                                    <span
+                                                      style={{
+                                                        alignSelf: 'center',
+                                                        textAlign: 'center',
+                                                        padding: '3px 8px',
+                                                        borderRadius: '4px',
+                                                        background: 'var(--background-scrim)',
+                                                        fontSize: 'var(--text-sm-font-size)',
+                                                        lineHeight: 'var(--text-sm-line-height)',
+                                                        fontWeight: '500',
+                                                      }}
+                                                    >
+                                                      {t(av75?.sub)}
+                                                    </span>
+                                                  </>
+                                                ) : null}
+                                                {av75?.showTitle ? (
+                                                  <>
+                                                    <span
+                                                      style={{
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        lineHeight: 'var(--text-xs-line-height)',
+                                                        fontWeight: '600',
+                                                        letterSpacing: '.04em',
+                                                        textTransform: 'uppercase',
+                                                      }}
+                                                    >
+                                                      Vidéo · {t(av75?.rub)}
+                                                    </span>
+                                                    <span
+                                                      style={{
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontSize: 'var(--text-lg-font-size)',
+                                                        lineHeight: 'var(--text-lg-line-height)',
+                                                        fontWeight: '500',
+                                                        textWrap: 'pretty',
+                                                      }}
+                                                    >
+                                                      {t(av75?.title)}
+                                                    </span>
+                                                  </>
+                                                ) : null}
+                                              </div>
+                                              <button
+                                                type="button"
+                                                data-hvmute="1"
+                                                aria-label="Activer le son"
+                                                style={{
+                                                  position: 'absolute',
+                                                  zIndex: '3',
+                                                  right: '6px',
+                                                  top: '6px',
+                                                  width: '44px',
+                                                  height: '44px',
+                                                  padding: '0',
+                                                  border: '0',
+                                                  borderRadius: '9999px',
+                                                  background: 'transparent',
+                                                  color: 'var(--content-static-light)',
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'center',
+                                                  cursor: 'pointer',
+                                                  pointerEvents: 'auto',
+                                                }}
+                                              >
+                                                <span
+                                                  style={{
+                                                    width: '32px',
+                                                    height: '32px',
+                                                    borderRadius: '9999px',
+                                                    background: 'var(--background-scrim)',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                  }}
+                                                >
+                                                  <span className="hvm-off" style={{ display: 'flex' }}>
+                                                    <DS.Glyph name="Mute" size="18" />
+                                                  </span>
+                                                  <span className="hvm-on" style={{ display: 'flex' }}>
+                                                    <DS.Glyph name="Volume" size="18" />
+                                                  </span>
+                                                </span>
+                                              </button>
+                                              <div
+                                                data-hvprog="1"
+                                                data-scrub="1"
+                                                role="slider"
+                                                aria-label="Progression de la vidéo"
+                                                style={{
+                                                  position: 'absolute',
+                                                  zIndex: '4',
+                                                  left: '0',
+                                                  right: '0',
+                                                  bottom: '0',
+                                                  height: '32px',
+                                                  display: 'flex',
+                                                  alignItems: 'flex-end',
+                                                  opacity: '0',
+                                                  transition: 'opacity .2s',
+                                                  pointerEvents: 'auto',
+                                                }}
+                                              >
+                                                <div
+                                                  className="lt-trk"
+                                                  style={{
+                                                    width: '100%',
+                                                    background:
+                                                      'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
+                                                  }}
+                                                >
+                                                  <div
+                                                    data-fill="1"
+                                                    style={{
+                                                      height: '100%',
+                                                      width: '0%',
+                                                      background: 'var(--content-static-light)',
+                                                      transition: 'width .4s linear',
+                                                    }}
+                                                  />
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </Fragment>
+                                      ))}
+                                    </div>
+                                  </section>
+                                </Fragment>
+                              ))}
+                            </div>
+                          </>
+                        ) : null}
+                        {v.notDesk ? (
+                          <>
+                            {v.mosShowSub ? (
+                              <>
+                                <div style={{ maxWidth: '1040px', margin: '0 auto 8px' }}>
+                                  <DS.Title label="Vidéos" linkLabel="Voir plus" showLink={v.no} />
+                                </div>
+                                <p
+                                  className="lt-mossub"
+                                  style={{
+                                    maxWidth: '1040px',
+                                    margin: '0 auto 20px',
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-md-font-size)',
+                                    lineHeight: 'var(--text-md-line-height)',
+                                    color: 'var(--content-secondary-enable)',
+                                  }}
+                                >
+                                  Toutes nos vidéos, de la plus récente à la plus ancienne. Survolez pour un aperçu,
+                                  cliquez pour regarder.
+                                </p>
+                              </>
+                            ) : null}
+                            <div
+                              className="lt-mosgrid"
                               style={{
-                                fontFamily: 'var(--font-sans)',
-                                fontSize: 'var(--text-sm-font-size)',
-                                lineHeight: 'var(--text-sm-line-height)',
-                                opacity: '.85',
+                                maxWidth: `${s(v.mosMax)}`,
+                                margin: '0 auto',
+                                display: 'grid',
+                                gridTemplateColumns: `${s(v.mosCols)}`,
+                                gap: `${s(v.mosGap)}`,
                               }}
                             >
-                              {t(v.rev?.sub)}
-                            </span>
-                          </span>
-                        </button>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                          {(v.mosTiles || []).map((mt25, i25) => (
-                            <Fragment key={i25}>
-                              <button
-                                onClick={mt25?.open}
-                                aria-label={mt25?.aria}
-                                style={{
-                                  position: 'relative',
-                                  display: 'block',
-                                  aspectRatio: '9 / 16',
-                                  padding: '0',
-                                  border: '0',
-                                  borderRadius: '6px',
-                                  overflow: 'hidden',
-                                  background: 'var(--background-static-dark-raised)',
-                                  cursor: 'pointer',
-                                  textAlign: 'left',
-                                }}
-                              >
-                                <img
-                                  src={mt25?.img}
-                                  alt=""
-                                  draggable="false"
-                                  className={mt25?.kb}
-                                  style={{
-                                    position: 'absolute',
-                                    inset: '0',
-                                    width: '100%',
-                                    height: '100%',
-                                    objectFit: 'cover',
-                                  }}
-                                />
-                                <span
-                                  aria-hidden="true"
-                                  style={{
-                                    position: 'absolute',
-                                    inset: '0',
-                                    background:
-                                      'linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
-                                  }}
-                                />
-                                <span
-                                  style={{
-                                    position: 'absolute',
-                                    left: '8px',
-                                    top: '8px',
-                                    height: '24px',
-                                    padding: '0 8px 0 4px',
-                                    borderRadius: '9999px',
-                                    background: 'var(--background-scrim)',
-                                    color: 'var(--content-static-light)',
-                                    fontFamily: 'var(--font-sans)',
-                                    fontSize: 'var(--text-xs-font-size)',
-                                    fontWeight: '500',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '2px',
-                                  }}
-                                >
-                                  <DS.Glyph name="Play" size="16" />
-                                  {t(mt25?.dur)}
-                                </span>
-                                <span
-                                  style={{
-                                    position: 'absolute',
-                                    left: '10px',
-                                    right: '10px',
-                                    bottom: '10px',
-                                    color: 'var(--content-static-light)',
-                                    fontFamily: 'var(--font-sans)',
-                                    fontSize: 'var(--text-sm-font-size)',
-                                    lineHeight: 'var(--text-sm-line-height)',
-                                    fontWeight: '600',
-                                    display: '-webkit-box',
-                                    WebkitLineClamp: '4',
-                                    WebkitBoxOrient: 'vertical',
-                                    overflow: 'hidden',
-                                  }}
-                                >
-                                  {t(mt25?.title)}
-                                </span>
-                              </button>
-                            </Fragment>
-                          ))}
-                        </div>
+                              {(v.mosTiles || []).map((mt76, i76) => (
+                                <Fragment key={i76}>
+                                  <button
+                                    data-mostile="1"
+                                    onClick={mt76?.open}
+                                    aria-label={mt76?.aria}
+                                    style={{
+                                      position: 'relative',
+                                      display: 'block',
+                                      aspectRatio: '9 / 16',
+                                      padding: '0',
+                                      border: '0',
+                                      borderRadius: '6px',
+                                      overflow: 'hidden',
+                                      background: 'var(--background-static-dark-raised)',
+                                      cursor: 'pointer',
+                                      textAlign: 'left',
+                                    }}
+                                  >
+                                    <img
+                                      src={mt76?.img}
+                                      alt=""
+                                      draggable="false"
+                                      className={mt76?.kb}
+                                      style={{
+                                        position: 'absolute',
+                                        inset: '0',
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'cover',
+                                      }}
+                                    />
+                                    {mt76?.hasClip ? (
+                                      <>
+                                        <video
+                                          data-mosv="1"
+                                          src={mt76?.clip}
+                                          muted
+                                          loop
+                                          playsInline
+                                          preload="none"
+                                          style={{
+                                            position: 'absolute',
+                                            inset: '0',
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'cover',
+                                            opacity: '0',
+                                            transition: 'opacity .2s',
+                                            pointerEvents: 'none',
+                                          }}
+                                        />
+                                      </>
+                                    ) : null}
+                                    <span
+                                      aria-hidden="true"
+                                      style={{
+                                        position: 'absolute',
+                                        inset: '0',
+                                        background:
+                                          'linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
+                                      }}
+                                    />
+                                    <span
+                                      style={{
+                                        position: 'absolute',
+                                        left: '8px',
+                                        top: '8px',
+                                        height: '24px',
+                                        padding: '0 8px 0 4px',
+                                        borderRadius: '9999px',
+                                        background: 'var(--background-scrim)',
+                                        color: 'var(--content-static-light)',
+                                        fontFamily: 'var(--font-sans)',
+                                        fontSize: 'var(--text-xs-font-size)',
+                                        fontWeight: '500',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '2px',
+                                      }}
+                                    >
+                                      <DS.Glyph name="Play" size="16" />
+                                      {t(mt76?.dur)}
+                                    </span>
+                                    <span
+                                      style={{
+                                        position: 'absolute',
+                                        left: '10px',
+                                        right: '10px',
+                                        bottom: '10px',
+                                        color: 'var(--content-static-light)',
+                                        fontFamily: 'var(--font-sans)',
+                                        fontSize: 'var(--text-sm-font-size)',
+                                        lineHeight: 'var(--text-sm-line-height)',
+                                        fontWeight: '600',
+                                        display: '-webkit-box',
+                                        WebkitLineClamp: '4',
+                                        WebkitBoxOrient: 'vertical',
+                                        overflow: 'hidden',
+                                      }}
+                                    >
+                                      {t(mt76?.title)}
+                                      <span
+                                        style={{
+                                          display: 'block',
+                                          marginTop: '4px',
+                                          fontSize: 'var(--text-xs-font-size)',
+                                          lineHeight: 'var(--text-xs-line-height)',
+                                          fontWeight: '500',
+                                          opacity: '.8',
+                                        }}
+                                      >
+                                        {t(mt76?.meta)}
+                                      </span>
+                                    </span>
+                                  </button>
+                                </Fragment>
+                              ))}
+                            </div>
+                          </>
+                        ) : null}
                       </div>
                     </div>
                   </>
@@ -3284,190 +10423,496 @@ export default function VideoPrototypeView(v) {
                         overflow: 'hidden',
                       }}
                     >
-                      {(v.revItems || []).map((ri26, i26) => (
-                        <Fragment key={i26}>
-                          {ri26?.on ? (
-                            <>
-                              <div className="lt-in" style={{ position: 'absolute', inset: '0' }}>
-                                <div className={`lt-mont ${s(ri26?.fx)}`}>
-                                  <img src={ri26?.s1} alt="" className="lt-m1" />
-                                  <img src={ri26?.s2} alt="" className="lt-m2" />
-                                  <img src={ri26?.s3} alt="" className="lt-m3" />
-                                  <span className="lt-fxl" aria-hidden="true" />
-                                </div>
-                                <span
-                                  aria-hidden="true"
-                                  style={{
-                                    position: 'absolute',
-                                    inset: '0',
-                                    background:
-                                      'linear-gradient(180deg, color-mix(in srgb, var(--background-static-dark-raised) 70%, transparent) 0%, transparent 28%, transparent 42%, color-mix(in srgb, var(--background-static-dark-raised) 95%, transparent) 100%)',
-                                  }}
-                                />
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    left: '20px',
-                                    right: '20px',
-                                    bottom: '44px',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '10px',
-                                  }}
-                                >
-                                  <span
-                                    style={{
-                                      alignSelf: 'flex-start',
-                                      height: '24px',
-                                      padding: '0 10px',
-                                      borderRadius: '4px',
-                                      background: 'var(--background-scrim)',
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-xs-font-size)',
-                                      fontWeight: '600',
-                                      letterSpacing: '.04em',
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                    }}
-                                  >
-                                    {t(ri26?.n)} · {t(ri26?.rub)}
-                                  </span>
+                      {v.isDeskDev ? (
+                        <>
+                          <div
+                            style={{
+                              position: 'absolute',
+                              inset: '0',
+                              overflowY: 'auto',
+                              scrollbarWidth: 'none',
+                              fontFamily: 'var(--font-sans)',
+                            }}
+                          >
+                            <div
+                              style={{
+                                width: '100%',
+                                maxWidth: '1040px',
+                                margin: '0 auto',
+                                padding: '28px 0 48px',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '20px',
+                              }}
+                            >
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                <div style={{ flex: '1', display: 'flex', flexDirection: 'column', gap: '2px' }}>
                                   <span
                                     style={{
                                       fontFamily: 'var(--font-heading)',
                                       fontSize: 'var(--text-2xl-font-size)',
                                       lineHeight: 'var(--text-2xl-line-height)',
                                       fontWeight: '500',
-                                      textWrap: 'pretty',
                                     }}
                                   >
-                                    {t(ri26?.title)}
+                                    {t(v.rev?.name)}
                                   </span>
-                                  <span
-                                    style={{
-                                      fontFamily: 'var(--font-sans)',
-                                      fontSize: 'var(--text-md-font-size)',
-                                      lineHeight: 'var(--text-md-line-height)',
-                                      opacity: '.92',
-                                    }}
-                                  >
-                                    {t(ri26?.text)}
+                                  <span style={{ fontSize: 'var(--text-sm-font-size)', opacity: '.8' }}>
+                                    {t(v.rev?.sub)}
                                   </span>
-                                  <div data-theme="dark" style={{ display: 'flex', paddingTop: '4px' }}>
-                                    <DS.Button variant="secondary" size="sm" onClick={ri26?.read}>
-                                      Lire l’article
-                                    </DS.Button>
-                                  </div>
                                 </div>
+                                <span
+                                  style={{
+                                    height: '26px',
+                                    padding: '0 10px',
+                                    borderRadius: '9999px',
+                                    background: 'var(--background-primary-enable)',
+                                    fontSize: 'var(--text-xs-font-size)',
+                                    fontWeight: '600',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                  }}
+                                >
+                                  {t(v.rev?.badge)}
+                                </span>
+                                <button
+                                  onClick={v.closeRevue}
+                                  aria-label="Fermer la revue"
+                                  style={{
+                                    width: '44px',
+                                    height: '44px',
+                                    border: '0',
+                                    borderRadius: '9999px',
+                                    background: 'color-mix(in srgb, var(--content-static-light) 14%, transparent)',
+                                    color: 'var(--content-static-light)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  <DS.Glyph name="Close" size="22" />
+                                </button>
                               </div>
-                            </>
-                          ) : null}
-                        </Fragment>
-                      ))}
-                      <button
-                        onClick={v.revPrev}
-                        aria-label="Sujet précédent"
-                        style={{
-                          position: 'absolute',
-                          left: '0',
-                          top: '120px',
-                          bottom: '260px',
-                          width: '35%',
-                          border: '0',
-                          background: 'transparent',
-                          cursor: 'pointer',
-                        }}
-                      />
-                      <button
-                        onClick={v.revNext}
-                        aria-label="Sujet suivant"
-                        style={{
-                          position: 'absolute',
-                          right: '0',
-                          top: '120px',
-                          bottom: '260px',
-                          width: '65%',
-                          border: '0',
-                          background: 'transparent',
-                          cursor: 'pointer',
-                        }}
-                      />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: '12px',
-                          right: '12px',
-                          top: '56px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '10px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', gap: '4px' }}>
-                          {(v.revSegs || []).map((sg27, i27) => (
-                            <Fragment key={i27}>
-                              <span
+                              <div style={{ display: 'flex', gap: '6px' }}>
+                                {(v.revSegs || []).map((sg77, i77) => (
+                                  <Fragment key={i77}>
+                                    <span
+                                      style={{
+                                        flex: '1',
+                                        height: '4px',
+                                        borderRadius: '9999px',
+                                        background: 'color-mix(in srgb, var(--content-static-light) 25%, transparent)',
+                                        overflow: 'hidden',
+                                      }}
+                                    >
+                                      <span
+                                        className={sg77?.cls}
+                                        style={{
+                                          display: 'block',
+                                          height: '4px',
+                                          width: `${s(sg77?.w)}`,
+                                          background: 'var(--content-static-light)',
+                                        }}
+                                      />
+                                    </span>
+                                  </Fragment>
+                                ))}
+                              </div>
+                              {(v.revItems || []).map((ri78, i78) => (
+                                <Fragment key={i78}>
+                                  {ri78?.on ? (
+                                    <>
+                                      <div
+                                        style={{
+                                          display: 'grid',
+                                          gridTemplateColumns: '640px minmax(0,1fr)',
+                                          gap: '32px',
+                                          alignItems: 'stretch',
+                                        }}
+                                      >
+                                        <div
+                                          onClick={v.revNext}
+                                          style={{
+                                            position: 'relative',
+                                            aspectRatio: '16 / 9',
+                                            borderRadius: '8px',
+                                            overflow: 'hidden',
+                                            background: 'var(--background-static-dark)',
+                                            cursor: 'pointer',
+                                          }}
+                                        >
+                                          <div className={`lt-mont ${s(ri78?.fx)}`}>
+                                            <img src={ri78?.s1} alt="" className="lt-m1" />
+                                            <img src={ri78?.s2} alt="" className="lt-m2" />
+                                            <img src={ri78?.s3} alt="" className="lt-m3" />
+                                            <span className="lt-fxl" aria-hidden="true" />
+                                          </div>
+                                        </div>
+                                        <div
+                                          style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '14px',
+                                            padding: '8px 0',
+                                          }}
+                                        >
+                                          <span
+                                            style={{
+                                              alignSelf: 'flex-start',
+                                              height: '26px',
+                                              padding: '0 10px',
+                                              borderRadius: '4px',
+                                              background:
+                                                'color-mix(in srgb, var(--content-static-light) 14%, transparent)',
+                                              fontSize: 'var(--text-xs-font-size)',
+                                              fontWeight: '600',
+                                              letterSpacing: '.04em',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                            }}
+                                          >
+                                            {t(ri78?.n)} · {t(ri78?.rub)}
+                                          </span>
+                                          <span
+                                            style={{
+                                              fontFamily: 'var(--font-heading)',
+                                              fontSize: 'var(--text-3xl-font-size)',
+                                              lineHeight: 'var(--text-3xl-line-height)',
+                                              fontWeight: '500',
+                                              textWrap: 'pretty',
+                                            }}
+                                          >
+                                            {t(ri78?.title)}
+                                          </span>
+                                          <span
+                                            style={{
+                                              fontSize: 'var(--text-lg-font-size)',
+                                              lineHeight: 'var(--text-lg-line-height)',
+                                              opacity: '.9',
+                                            }}
+                                          >
+                                            {t(ri78?.text)}
+                                          </span>
+                                          <span style={{ flex: '1' }} />
+                                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                            <span className="lt-lightbtn" style={{ display: 'flex' }}>
+                                              <DS.Button variant="secondary" size="sm" onClick={ri78?.read}>
+                                                Lire l’article
+                                              </DS.Button>
+                                            </span>
+                                            <span style={{ flex: '1' }} />
+                                            <button
+                                              onClick={v.revPrev}
+                                              aria-label="Sujet précédent"
+                                              style={{
+                                                width: '48px',
+                                                height: '48px',
+                                                border: '0',
+                                                borderRadius: '9999px',
+                                                background:
+                                                  'color-mix(in srgb, var(--content-static-light) 14%, transparent)',
+                                                color: 'var(--content-static-light)',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                cursor: 'pointer',
+                                              }}
+                                            >
+                                              <DS.Glyph name="ChevronLeft" size="22" />
+                                            </button>
+                                            <button
+                                              onClick={v.revNext}
+                                              aria-label="Sujet suivant"
+                                              style={{
+                                                width: '48px',
+                                                height: '48px',
+                                                border: '0',
+                                                borderRadius: '9999px',
+                                                background:
+                                                  'color-mix(in srgb, var(--content-static-light) 14%, transparent)',
+                                                color: 'var(--content-static-light)',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                cursor: 'pointer',
+                                              }}
+                                            >
+                                              <DS.Glyph name="ChevronRight" size="22" />
+                                            </button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </>
+                                  ) : null}
+                                </Fragment>
+                              ))}
+                              <div
                                 style={{
-                                  flex: '1',
-                                  height: '3px',
-                                  borderRadius: '9999px',
-                                  background: 'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
-                                  overflow: 'hidden',
+                                  marginTop: '8px',
+                                  display: 'grid',
+                                  gridTemplateColumns: 'repeat(5, minmax(0,1fr))',
+                                  gap: '12px',
                                 }}
                               >
-                                <span
-                                  className={sg27?.cls}
-                                  style={{
-                                    display: 'block',
-                                    height: '3px',
-                                    width: `${s(sg27?.w)}`,
-                                    background: 'var(--content-static-light)',
-                                  }}
-                                />
-                              </span>
+                                {(v.revItems || []).map((ri79, i79) => (
+                                  <Fragment key={i79}>
+                                    <button
+                                      onClick={ri79?.go}
+                                      aria-current={ri79?.cur}
+                                      style={{
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '8px',
+                                        padding: '0',
+                                        border: '0',
+                                        background: 'transparent',
+                                        color: 'var(--content-static-light)',
+                                        fontFamily: 'var(--font-sans)',
+                                        textAlign: 'left',
+                                        cursor: 'pointer',
+                                        opacity: `${s(ri79?.op)}`,
+                                      }}
+                                    >
+                                      <span
+                                        style={{
+                                          position: 'relative',
+                                          display: 'block',
+                                          width: '100%',
+                                          aspectRatio: '16 / 9',
+                                          borderRadius: '6px',
+                                          overflow: 'hidden',
+                                          outline: `2px solid ${s(ri79?.ring)}`,
+                                          outlineOffset: '2px',
+                                        }}
+                                      >
+                                        <img
+                                          src={ri79?.s1}
+                                          alt=""
+                                          style={{
+                                            position: 'absolute',
+                                            inset: '0',
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'cover',
+                                          }}
+                                        />
+                                      </span>
+                                      <span
+                                        style={{
+                                          fontSize: 'var(--text-xs-font-size)',
+                                          fontWeight: '600',
+                                          letterSpacing: '.04em',
+                                          opacity: '.75',
+                                        }}
+                                      >
+                                        {t(ri79?.n)} · {t(ri79?.rub)}
+                                      </span>
+                                      <span
+                                        style={{
+                                          fontFamily: 'var(--font-heading)',
+                                          fontSize: 'var(--text-sm-font-size)',
+                                          lineHeight: '1.3',
+                                        }}
+                                      >
+                                        {t(ri79?.title)}
+                                      </span>
+                                    </button>
+                                  </Fragment>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </>
+                      ) : null}
+                      {v.notDesk ? (
+                        <>
+                          {(v.revItems || []).map((ri80, i80) => (
+                            <Fragment key={i80}>
+                              {ri80?.on ? (
+                                <>
+                                  <div className="lt-in" style={{ position: 'absolute', inset: '0' }}>
+                                    <div className={`lt-mont ${s(ri80?.fx)}`}>
+                                      <img src={ri80?.s1} alt="" className="lt-m1" />
+                                      <img src={ri80?.s2} alt="" className="lt-m2" />
+                                      <img src={ri80?.s3} alt="" className="lt-m3" />
+                                      <span className="lt-fxl" aria-hidden="true" />
+                                    </div>
+                                    <span
+                                      aria-hidden="true"
+                                      style={{
+                                        position: 'absolute',
+                                        inset: '0',
+                                        background:
+                                          'linear-gradient(180deg, color-mix(in srgb, var(--background-static-dark-raised) 70%, transparent) 0%, transparent 28%, transparent 42%, color-mix(in srgb, var(--background-static-dark-raised) 95%, transparent) 100%)',
+                                      }}
+                                    />
+                                    <div
+                                      style={{
+                                        position: 'absolute',
+                                        left: '20px',
+                                        right: '20px',
+                                        bottom: '44px',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '10px',
+                                      }}
+                                    >
+                                      <span
+                                        style={{
+                                          alignSelf: 'flex-start',
+                                          height: '24px',
+                                          padding: '0 10px',
+                                          borderRadius: '4px',
+                                          background: 'var(--background-scrim)',
+                                          fontFamily: 'var(--font-sans)',
+                                          fontSize: 'var(--text-xs-font-size)',
+                                          fontWeight: '600',
+                                          letterSpacing: '.04em',
+                                          display: 'flex',
+                                          alignItems: 'center',
+                                        }}
+                                      >
+                                        {t(ri80?.n)} · {t(ri80?.rub)}
+                                      </span>
+                                      <span
+                                        style={{
+                                          fontFamily: 'var(--font-heading)',
+                                          fontSize: 'var(--text-2xl-font-size)',
+                                          lineHeight: 'var(--text-2xl-line-height)',
+                                          fontWeight: '500',
+                                          textWrap: 'pretty',
+                                        }}
+                                      >
+                                        {t(ri80?.title)}
+                                      </span>
+                                      <span
+                                        style={{
+                                          fontFamily: 'var(--font-sans)',
+                                          fontSize: 'var(--text-md-font-size)',
+                                          lineHeight: 'var(--text-md-line-height)',
+                                          opacity: '.92',
+                                        }}
+                                      >
+                                        {t(ri80?.text)}
+                                      </span>
+                                      <div data-theme="dark" style={{ display: 'flex', paddingTop: '4px' }}>
+                                        <DS.Button variant="secondary" size="sm" onClick={ri80?.read}>
+                                          Lire l’article
+                                        </DS.Button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </>
+                              ) : null}
                             </Fragment>
                           ))}
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{ flex: '1', display: 'flex', flexDirection: 'column' }}>
-                            <span
-                              style={{
-                                fontFamily: 'var(--font-sans)',
-                                fontSize: 'var(--text-md-font-size)',
-                                fontWeight: '600',
-                              }}
-                            >
-                              {t(v.rev?.name)}
-                            </span>
-                            <span
-                              style={{
-                                fontFamily: 'var(--font-sans)',
-                                fontSize: 'var(--text-xs-font-size)',
-                                opacity: '.8',
-                              }}
-                            >
-                              {t(v.rev?.sub)}
-                            </span>
-                          </div>
                           <button
-                            onClick={v.closeRevue}
-                            aria-label="Fermer la revue"
+                            onClick={v.revPrev}
+                            aria-label="Sujet précédent"
                             style={{
-                              width: '44px',
-                              height: '44px',
+                              position: 'absolute',
+                              left: '0',
+                              top: '120px',
+                              bottom: '260px',
+                              width: '35%',
                               border: '0',
                               background: 'transparent',
-                              color: 'var(--content-static-light)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
                               cursor: 'pointer',
                             }}
+                          />
+                          <button
+                            onClick={v.revNext}
+                            aria-label="Sujet suivant"
+                            style={{
+                              position: 'absolute',
+                              right: '0',
+                              top: '120px',
+                              bottom: '260px',
+                              width: '65%',
+                              border: '0',
+                              background: 'transparent',
+                              cursor: 'pointer',
+                            }}
+                          />
+                          <div
+                            style={{
+                              position: 'absolute',
+                              left: '12px',
+                              right: '12px',
+                              top: '56px',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '10px',
+                            }}
                           >
-                            <DS.Glyph name="Close" size="24" />
-                          </button>
-                        </div>
-                      </div>
+                            <div style={{ display: 'flex', gap: '4px' }}>
+                              {(v.revSegs || []).map((sg81, i81) => (
+                                <Fragment key={i81}>
+                                  <span
+                                    style={{
+                                      flex: '1',
+                                      height: '3px',
+                                      borderRadius: '9999px',
+                                      background: 'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
+                                      overflow: 'hidden',
+                                    }}
+                                  >
+                                    <span
+                                      className={sg81?.cls}
+                                      style={{
+                                        display: 'block',
+                                        height: '3px',
+                                        width: `${s(sg81?.w)}`,
+                                        background: 'var(--content-static-light)',
+                                      }}
+                                    />
+                                  </span>
+                                </Fragment>
+                              ))}
+                            </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <div style={{ flex: '1', display: 'flex', flexDirection: 'column' }}>
+                                <span
+                                  style={{
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-md-font-size)',
+                                    fontWeight: '600',
+                                  }}
+                                >
+                                  {t(v.rev?.name)}
+                                </span>
+                                <span
+                                  style={{
+                                    fontFamily: 'var(--font-sans)',
+                                    fontSize: 'var(--text-xs-font-size)',
+                                    opacity: '.8',
+                                  }}
+                                >
+                                  {t(v.rev?.sub)}
+                                </span>
+                              </div>
+                              <button
+                                onClick={v.closeRevue}
+                                aria-label="Fermer la revue"
+                                style={{
+                                  width: '44px',
+                                  height: '44px',
+                                  border: '0',
+                                  background: 'transparent',
+                                  color: 'var(--content-static-light)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                <DS.Glyph name="Close" size="24" />
+                              </button>
+                            </div>
+                          </div>
+                        </>
+                      ) : null}
                     </div>
                   </>
                 ) : null}
@@ -3501,16 +10946,16 @@ export default function VideoPrototypeView(v) {
                           transition: 'transform .38s cubic-bezier(.2,.8,.2,1)',
                         }}
                       >
-                        {(v.slides || []).map((v28, i28) => (
-                          <Fragment key={i28}>
+                        {(v.slides || []).map((v82, i82) => (
+                          <Fragment key={i82}>
                             <div data-slide="1" style={{ position: 'relative', height: '100%', overflow: 'hidden' }}>
-                              {v28?.tall ? (
+                              {v82?.tall ? (
                                 <>
                                   <img
-                                    src={v28?.img}
+                                    src={v82?.img}
                                     alt=""
                                     draggable="false"
-                                    className={`${s(v28?.kb)} lt-media`}
+                                    className={`${s(v82?.kb)} lt-media`}
                                     style={{
                                       position: 'absolute',
                                       top: '0',
@@ -3523,13 +10968,13 @@ export default function VideoPrototypeView(v) {
                                   />
                                 </>
                               ) : null}
-                              {v28?.isGta ? (
+                              {v82?.isGta ? (
                                 <>
                                   <video
                                     data-short="1"
                                     className="lt-media"
-                                    data-on={v28?.onStr}
-                                    src={v28?.clipV}
+                                    data-on={v82?.onStr}
+                                    src={v82?.clipV}
                                     loop
                                     playsInline
                                     muted
@@ -3541,16 +10986,16 @@ export default function VideoPrototypeView(v) {
                                       left: `${s(v.mediaL)}`,
                                       width: `${s(v.mediaW)}`,
                                       height: '100%',
-                                      objectFit: `${s(v28?.clipFit)}`,
+                                      objectFit: `${s(v82?.clipFit)}`,
                                       background: 'var(--background-static-dark-raised)',
                                     }}
                                   />
                                 </>
                               ) : null}
-                              {v28?.wide ? (
+                              {v82?.wide ? (
                                 <>
                                   <img
-                                    src={v28?.img}
+                                    src={v82?.img}
                                     alt=""
                                     draggable="false"
                                     style={{
@@ -3574,16 +11019,16 @@ export default function VideoPrototypeView(v) {
                                     }}
                                   >
                                     <img
-                                      src={v28?.img}
+                                      src={v82?.img}
                                       alt=""
                                       draggable="false"
-                                      className={v28?.kb}
+                                      className={v82?.kb}
                                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                     />
                                   </div>
                                 </>
                               ) : null}
-                              {v28?.sprite ? (
+                              {v82?.sprite ? (
                                 <>
                                   <div
                                     aria-hidden="true"
@@ -3600,7 +11045,7 @@ export default function VideoPrototypeView(v) {
                                     }}
                                   >
                                     <img
-                                      src={v28?.img}
+                                      src={v82?.img}
                                       alt=""
                                       draggable="false"
                                       style={{
@@ -3608,8 +11053,8 @@ export default function VideoPrototypeView(v) {
                                         width: '800%',
                                         height: '800%',
                                         maxWidth: 'none',
-                                        left: `${s(v28?.sx)}`,
-                                        top: `${s(v28?.sy)}`,
+                                        left: `${s(v82?.sx)}`,
+                                        top: `${s(v82?.sy)}`,
                                       }}
                                     />
                                   </div>
@@ -3624,9 +11069,9 @@ export default function VideoPrototypeView(v) {
                                       overflow: 'hidden',
                                     }}
                                   >
-                                    <div className={v28?.kb} style={{ position: 'absolute', inset: '0' }}>
+                                    <div className={v82?.kb} style={{ position: 'absolute', inset: '0' }}>
                                       <img
-                                        src={v28?.img}
+                                        src={v82?.img}
                                         alt=""
                                         draggable="false"
                                         style={{
@@ -3634,15 +11079,15 @@ export default function VideoPrototypeView(v) {
                                           width: '800%',
                                           height: '800%',
                                           maxWidth: 'none',
-                                          left: `${s(v28?.sx)}`,
-                                          top: `${s(v28?.sy)}`,
+                                          left: `${s(v82?.sx)}`,
+                                          top: `${s(v82?.sy)}`,
                                         }}
                                       />
                                     </div>
                                   </div>
                                 </>
                               ) : null}
-                              {v28?.adOn ? (
+                              {v82?.adOn ? (
                                 <>
                                   <div
                                     role="region"
@@ -3669,7 +11114,7 @@ export default function VideoPrototypeView(v) {
                                   </div>
                                 </>
                               ) : null}
-                              {v28?.adOn ? (
+                              {v82?.adOn ? (
                                 <>
                                   <div
                                     style={{
@@ -3771,7 +11216,7 @@ export default function VideoPrototypeView(v) {
                                     'linear-gradient(180deg, color-mix(in srgb, var(--background-static-dark-raised) 60%, transparent) 0%, transparent 22%, transparent 48%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
                                 }}
                               />
-                              {v28?.active ? (
+                              {v82?.active ? (
                                 <>
                                   <div
                                     data-scrub="1"
@@ -3809,11 +11254,12 @@ export default function VideoPrototypeView(v) {
                                   </div>
                                 </>
                               ) : null}
-                              {v28?.subOn ? (
+                              {v82?.subOn ? (
                                 <>
                                   {v.subWide ? (
                                     <>
                                       <span
+                                        className="lt-subw"
                                         style={{
                                           position: 'absolute',
                                           zIndex: '2',
@@ -3837,7 +11283,7 @@ export default function VideoPrototypeView(v) {
                                             WebkitBoxDecorationBreak: 'clone',
                                           }}
                                         >
-                                          {t(v28?.sub)}
+                                          {t(v82?.sub)}
                                         </span>
                                       </span>
                                     </>
@@ -3858,7 +11304,7 @@ export default function VideoPrototypeView(v) {
                                   gap: '10px',
                                 }}
                               >
-                                {v28?.subIn ? (
+                                {v82?.subIn ? (
                                   <>
                                     <span
                                       style={{
@@ -3872,11 +11318,11 @@ export default function VideoPrototypeView(v) {
                                         fontWeight: '500',
                                       }}
                                     >
-                                      {t(v28?.sub)}
+                                      {t(v82?.sub)}
                                     </span>
                                   </>
                                 ) : null}
-                                {v28?.hasSponsor ? (
+                                {v82?.hasSponsor ? (
                                   <>
                                     <span
                                       style={{
@@ -3887,7 +11333,7 @@ export default function VideoPrototypeView(v) {
                                         opacity: '.85',
                                       }}
                                     >
-                                      ⓘ {t(v28?.sponsor)}
+                                      ⓘ {t(v82?.sponsor)}
                                     </span>
                                   </>
                                 ) : null}
@@ -3900,7 +11346,7 @@ export default function VideoPrototypeView(v) {
                                     paddingTop: '4px',
                                   }}
                                 >
-                                  {v28?.hasLong ? (
+                                  {v82?.hasLong ? (
                                     <>
                                       <span
                                         style={{
@@ -3909,29 +11355,29 @@ export default function VideoPrototypeView(v) {
                                           color: 'var(--content-static-light)',
                                         }}
                                       >
-                                        Ce court est tiré du grand format « {t(v28?.longTitle)} » · {t(v28?.longDur)}
+                                        Ce court est tiré du grand format « {t(v82?.longTitle)} » · {t(v82?.longDur)}
                                       </span>
                                     </>
                                   ) : null}
                                   <div data-theme="dark" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                    {v28?.hasHoriz ? (
+                                    {v82?.hasHoriz ? (
                                       <>
-                                        <DS.Button variant="filled" size="sm" onClick={v28?.openHoriz}>
-                                          Voir la vidéo · {t(v28?.horizDur)}
+                                        <DS.Button variant="filled" size="sm" onClick={v82?.openHoriz}>
+                                          Voir la vidéo · {t(v82?.horizDur)}
                                         </DS.Button>
                                       </>
                                     ) : null}
-                                    {v28?.hasLong ? (
+                                    {v82?.hasLong ? (
                                       <>
                                         <span className="lt-lightbtn" style={{ display: 'flex' }}>
-                                          <DS.Button variant="secondary" size="sm" onClick={v28?.openLong}>
+                                          <DS.Button variant="secondary" size="sm" onClick={v82?.openLong}>
                                             Grand format
                                           </DS.Button>
                                         </span>
                                       </>
                                     ) : null}
                                     <span className="lt-lightbtn" style={{ display: 'flex' }}>
-                                      <DS.Button variant="secondary" size="sm" onClick={v28?.readArt}>
+                                      <DS.Button variant="secondary" size="sm" onClick={v82?.readArt}>
                                         Lire l’article
                                       </DS.Button>
                                     </span>
@@ -3939,6 +11385,7 @@ export default function VideoPrototypeView(v) {
                                 </div>
                               </div>
                               <div
+                                className="lt-ui"
                                 style={{
                                   position: 'absolute',
                                   right: `${s(v.railRight)}`,
@@ -3996,6 +11443,7 @@ export default function VideoPrototypeView(v) {
                       {v.navArrows ? (
                         <>
                           <div
+                            className="lt-ui"
                             style={{
                               position: 'absolute',
                               zIndex: '7',
@@ -4044,6 +11492,39 @@ export default function VideoPrototypeView(v) {
                               <DS.Glyph name="ArrowDown" size="22" />
                             </button>
                           </div>
+                        </>
+                      ) : null}
+                      {v.navArrows ? (
+                        <>
+                          <button
+                            className="lt-ui"
+                            onClick={v.openCats}
+                            aria-label="En continu : toutes les vidéos par date"
+                            style={{
+                              position: 'absolute',
+                              zIndex: '7',
+                              top: '40px',
+                              right: `${s(v.tlBtnR)}`,
+                              height: '44px',
+                              padding: '0 16px 0 12px',
+                              border: '0',
+                              borderRadius: '9999px',
+                              background: 'color-mix(in srgb, var(--content-static-light) 16%, transparent)',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '8px',
+                              fontFamily: 'var(--font-sans)',
+                              fontSize: 'var(--text-sm-font-size)',
+                              fontWeight: '600',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 640 640" fill="currentColor">
+                              <path d="M320 128C426 128 512 214 512 320C512 426 426 512 320 512C254.8 512 197.1 479.5 162.4 429.7C152.3 415.2 132.3 411.7 117.8 421.8C103.3 431.9 99.8 451.9 109.9 466.4C156.1 532.6 233 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C234.3 64 158.5 106.1 112 170.7L112 144C112 126.3 97.7 112 80 112C62.3 112 48 126.3 48 144L48 256C48 273.7 62.3 288 80 288L104.6 288C105.1 288 105.6 288 106.1 288L192.1 288C209.8 288 224.1 273.7 224.1 256C224.1 238.3 209.8 224 192.1 224L153.8 224C186.9 166.6 249 128 320 128zM344 216C344 202.7 333.3 192 320 192C306.7 192 296 202.7 296 216L296 320C296 326.4 298.5 332.5 303 337L375 409C384.4 418.4 399.6 418.4 408.9 409C418.2 399.6 418.3 384.4 408.9 375.1L343.9 310.1L343.9 216z" />
+                            </svg>
+                            En continu
+                          </button>
                         </>
                       ) : null}
                       {v.seekL ? (
@@ -4182,6 +11663,7 @@ export default function VideoPrototypeView(v) {
                         </>
                       ) : null}
                       <div
+                        className="lt-ui"
                         style={{
                           position: 'absolute',
                           left: '8px',
@@ -4214,6 +11696,29 @@ export default function VideoPrototypeView(v) {
                           </svg>
                         </button>
                         <span style={{ flex: '1' }} />
+                        {v.isDeskDev ? (
+                          <>
+                            <button
+                              onClick={v.toggleFs}
+                              aria-label="Plein écran"
+                              title="Plein écran (Échap pour quitter)"
+                              style={{
+                                width: '44px',
+                                height: '44px',
+                                border: '0',
+                                borderRadius: '9999px',
+                                background: 'transparent',
+                                color: 'var(--content-static-light)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <DS.Glyph name="Expand" size="22" />
+                            </button>
+                          </>
+                        ) : null}
                         <button
                           onClick={v.toggleMute}
                           aria-label={v.muteLabel}
@@ -4263,6 +11768,7 @@ export default function VideoPrototypeView(v) {
                       {v.showSwipeHint ? (
                         <>
                           <span
+                            data-hint="1"
                             style={{
                               position: 'absolute',
                               left: '50%',
@@ -4360,9 +11866,9 @@ export default function VideoPrototypeView(v) {
                                 maskImage: 'linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent)',
                               }}
                             >
-                              {(v.cats || []).map((c29, i29) => (
-                                <Fragment key={i29}>
-                                  {c29?.newDay ? (
+                              {(v.cats || []).map((c83, i83) => (
+                                <Fragment key={i83}>
+                                  {c83?.newDay ? (
                                     <>
                                       <span
                                         style={{
@@ -4378,15 +11884,15 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.7',
                                         }}
                                       >
-                                        {t(c29?.dayLabel)}
+                                        {t(c83?.dayLabel)}
                                       </span>
                                     </>
                                   ) : null}
                                   <button
-                                    onClick={c29?.pick}
-                                    aria-label={c29?.aria}
-                                    aria-current={c29?.current}
-                                    title={c29?.name}
+                                    onClick={c83?.pick}
+                                    aria-label={c83?.aria}
+                                    aria-current={c83?.current}
+                                    title={c83?.name}
                                     style={{
                                       flex: 'none',
                                       display: 'flex',
@@ -4405,28 +11911,28 @@ export default function VideoPrototypeView(v) {
                                       style={{
                                         flex: 'none',
                                         display: 'block',
-                                        width: `${s(c29?.tw)}`,
-                                        height: `${s(c29?.th)}`,
+                                        width: `${s(c83?.tw)}`,
+                                        height: `${s(c83?.th)}`,
                                         borderRadius: '2px',
-                                        background: `${s(c29?.tc)}`,
+                                        background: `${s(c83?.tc)}`,
                                         transition: 'height .2s ease',
                                       }}
                                     />
                                     <span
                                       style={{
-                                        fontSize: `${s(c29?.fs)}`,
+                                        fontSize: `${s(c83?.fs)}`,
                                         lineHeight: '18px',
-                                        fontWeight: `${s(c29?.fw)}`,
+                                        fontWeight: `${s(c83?.fw)}`,
                                         letterSpacing: '.04em',
-                                        color: `${s(c29?.fg)}`,
-                                        background: `${s(c29?.bg)}`,
+                                        color: `${s(c83?.fg)}`,
+                                        background: `${s(c83?.bg)}`,
                                         borderRadius: '11px',
-                                        padding: `${s(c29?.pad)}`,
+                                        padding: `${s(c83?.pad)}`,
                                         transition: 'all .2s ease',
                                         whiteSpace: 'nowrap',
                                       }}
                                     >
-                                      {t(c29?.time)}
+                                      {t(c83?.time)}
                                     </span>
                                   </button>
                                 </Fragment>
@@ -4654,12 +12160,12 @@ export default function VideoPrototypeView(v) {
                         >
                           Chapitres
                         </h2>
-                        {(v.longChaps || []).map((ch30, i30) => (
-                          <Fragment key={i30}>
+                        {(v.longChaps || []).map((ch84, i84) => (
+                          <Fragment key={i84}>
                             <button
-                              onClick={ch30?.go}
-                              aria-label={ch30?.aria}
-                              aria-current={ch30?.on}
+                              onClick={ch84?.go}
+                              aria-label={ch84?.aria}
+                              aria-current={ch84?.on}
                               style={{
                                 width: '100%',
                                 textAlign: 'left',
@@ -4671,12 +12177,12 @@ export default function VideoPrototypeView(v) {
                                 alignItems: 'center',
                                 padding: '12px 0 12px 10px',
                                 borderBottom: '1px solid var(--border-secondary-enable)',
-                                borderLeft: `2px solid ${s(ch30?.mark)}`,
+                                borderLeft: `2px solid ${s(ch84?.mark)}`,
                                 fontSize: 'var(--text-sm-font-size)',
                                 lineHeight: 'var(--text-sm-line-height)',
                                 textDecoration: 'none',
-                                color: `${s(ch30?.col)}`,
-                                fontWeight: `${s(ch30?.weight)}`,
+                                color: `${s(ch84?.col)}`,
+                                fontWeight: `${s(ch84?.weight)}`,
                                 cursor: 'pointer',
                               }}
                             >
@@ -4687,10 +12193,10 @@ export default function VideoPrototypeView(v) {
                                   fontVariantNumeric: 'tabular-nums',
                                 }}
                               >
-                                {t(ch30?.t)}
+                                {t(ch84?.t)}
                               </span>
-                              <span style={{ flex: '1' }}>{t(ch30?.label)}</span>
-                              <DS.Glyph name={ch30?.icon} size="16" />
+                              <span style={{ flex: '1' }}>{t(ch84?.label)}</span>
+                              <DS.Glyph name={ch84?.icon} size="16" />
                             </button>
                           </Fragment>
                         ))}
@@ -5068,6 +12574,7 @@ export default function VideoPrototypeView(v) {
                         </span>
                       </div>
                       <div
+                        className="lt-ui"
                         style={{
                           position: 'absolute',
                           zIndex: '5',
@@ -5101,6 +12608,29 @@ export default function VideoPrototypeView(v) {
                           </svg>
                         </button>
                         <span style={{ flex: '1' }} />
+                        {v.isDeskDev ? (
+                          <>
+                            <button
+                              onClick={v.toggleFs}
+                              aria-label="Plein écran"
+                              title="Plein écran (Échap pour quitter)"
+                              style={{
+                                width: '44px',
+                                height: '44px',
+                                border: '0',
+                                borderRadius: '9999px',
+                                background: 'transparent',
+                                color: 'var(--content-static-light)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <DS.Glyph name="Expand" size="22" />
+                            </button>
+                          </>
+                        ) : null}
                         <button
                           onClick={v.toggleMute}
                           aria-label={v.muteLabel}
@@ -5223,9 +12753,9 @@ export default function VideoPrototypeView(v) {
                                 maskImage: 'linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent)',
                               }}
                             >
-                              {(v.cats || []).map((c31, i31) => (
-                                <Fragment key={i31}>
-                                  {c31?.newDay ? (
+                              {(v.cats || []).map((c85, i85) => (
+                                <Fragment key={i85}>
+                                  {c85?.newDay ? (
                                     <>
                                       <span
                                         style={{
@@ -5241,15 +12771,15 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.7',
                                         }}
                                       >
-                                        {t(c31?.dayLabel)}
+                                        {t(c85?.dayLabel)}
                                       </span>
                                     </>
                                   ) : null}
                                   <button
-                                    onClick={c31?.pick}
-                                    aria-label={c31?.aria}
-                                    aria-current={c31?.current}
-                                    title={c31?.name}
+                                    onClick={c85?.pick}
+                                    aria-label={c85?.aria}
+                                    aria-current={c85?.current}
+                                    title={c85?.name}
                                     style={{
                                       flex: 'none',
                                       display: 'flex',
@@ -5268,28 +12798,28 @@ export default function VideoPrototypeView(v) {
                                       style={{
                                         flex: 'none',
                                         display: 'block',
-                                        width: `${s(c31?.tw)}`,
-                                        height: `${s(c31?.th)}`,
+                                        width: `${s(c85?.tw)}`,
+                                        height: `${s(c85?.th)}`,
                                         borderRadius: '2px',
-                                        background: `${s(c31?.tc)}`,
+                                        background: `${s(c85?.tc)}`,
                                         transition: 'height .2s ease',
                                       }}
                                     />
                                     <span
                                       style={{
-                                        fontSize: `${s(c31?.fs)}`,
+                                        fontSize: `${s(c85?.fs)}`,
                                         lineHeight: '18px',
-                                        fontWeight: `${s(c31?.fw)}`,
+                                        fontWeight: `${s(c85?.fw)}`,
                                         letterSpacing: '.04em',
-                                        color: `${s(c31?.fg)}`,
-                                        background: `${s(c31?.bg)}`,
+                                        color: `${s(c85?.fg)}`,
+                                        background: `${s(c85?.bg)}`,
                                         borderRadius: '11px',
-                                        padding: `${s(c31?.pad)}`,
+                                        padding: `${s(c85?.pad)}`,
                                         transition: 'all .2s ease',
                                         whiteSpace: 'nowrap',
                                       }}
                                     >
-                                      {t(c31?.time)}
+                                      {t(c85?.time)}
                                     </span>
                                   </button>
                                 </Fragment>
@@ -5304,6 +12834,7 @@ export default function VideoPrototypeView(v) {
                 {v.isHorizLand ? (
                   <>
                     <div
+                      data-hzroot="1"
                       onPointerDown={v.onDown}
                       onPointerUp={v.onUp}
                       onWheel={v.onWheel}
@@ -5512,6 +13043,7 @@ export default function VideoPrototypeView(v) {
                       {v.hz?.hasSub ? (
                         <>
                           <span
+                            data-hzsub="1"
                             style={{
                               position: 'absolute',
                               left: '50%',
@@ -5533,6 +13065,7 @@ export default function VideoPrototypeView(v) {
                         </>
                       ) : null}
                       <div
+                        className="lt-ui"
                         style={{
                           position: 'absolute',
                           right: '8px',
@@ -5585,6 +13118,7 @@ export default function VideoPrototypeView(v) {
                         </button>
                       </div>
                       <div
+                        className="lt-ui"
                         style={{
                           position: 'absolute',
                           left: '56px',
@@ -5614,6 +13148,7 @@ export default function VideoPrototypeView(v) {
                         </span>
                       </div>
                       <div
+                        className="lt-ui"
                         style={{
                           position: 'absolute',
                           left: '56px',
@@ -5683,6 +13218,7 @@ export default function VideoPrototypeView(v) {
                         </span>
                       </div>
                       <div
+                        className="lt-ui"
                         style={{
                           position: 'absolute',
                           zIndex: '5',
@@ -5716,6 +13252,29 @@ export default function VideoPrototypeView(v) {
                           </svg>
                         </button>
                         <span style={{ flex: '1' }} />
+                        {v.isDeskDev ? (
+                          <>
+                            <button
+                              onClick={v.toggleFs}
+                              aria-label="Plein écran"
+                              title="Plein écran (Échap pour quitter)"
+                              style={{
+                                width: '44px',
+                                height: '44px',
+                                border: '0',
+                                borderRadius: '9999px',
+                                background: 'transparent',
+                                color: 'var(--content-static-light)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <DS.Glyph name="Expand" size="22" />
+                            </button>
+                          </>
+                        ) : null}
                         <button
                           onClick={v.toggleMute}
                           aria-label={v.muteLabel}
@@ -5838,9 +13397,9 @@ export default function VideoPrototypeView(v) {
                                 maskImage: 'linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent)',
                               }}
                             >
-                              {(v.cats || []).map((c32, i32) => (
-                                <Fragment key={i32}>
-                                  {c32?.newDay ? (
+                              {(v.cats || []).map((c86, i86) => (
+                                <Fragment key={i86}>
+                                  {c86?.newDay ? (
                                     <>
                                       <span
                                         style={{
@@ -5856,15 +13415,15 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.7',
                                         }}
                                       >
-                                        {t(c32?.dayLabel)}
+                                        {t(c86?.dayLabel)}
                                       </span>
                                     </>
                                   ) : null}
                                   <button
-                                    onClick={c32?.pick}
-                                    aria-label={c32?.aria}
-                                    aria-current={c32?.current}
-                                    title={c32?.name}
+                                    onClick={c86?.pick}
+                                    aria-label={c86?.aria}
+                                    aria-current={c86?.current}
+                                    title={c86?.name}
                                     style={{
                                       flex: 'none',
                                       display: 'flex',
@@ -5883,28 +13442,28 @@ export default function VideoPrototypeView(v) {
                                       style={{
                                         flex: 'none',
                                         display: 'block',
-                                        width: `${s(c32?.tw)}`,
-                                        height: `${s(c32?.th)}`,
+                                        width: `${s(c86?.tw)}`,
+                                        height: `${s(c86?.th)}`,
                                         borderRadius: '2px',
-                                        background: `${s(c32?.tc)}`,
+                                        background: `${s(c86?.tc)}`,
                                         transition: 'height .2s ease',
                                       }}
                                     />
                                     <span
                                       style={{
-                                        fontSize: `${s(c32?.fs)}`,
+                                        fontSize: `${s(c86?.fs)}`,
                                         lineHeight: '18px',
-                                        fontWeight: `${s(c32?.fw)}`,
+                                        fontWeight: `${s(c86?.fw)}`,
                                         letterSpacing: '.04em',
-                                        color: `${s(c32?.fg)}`,
-                                        background: `${s(c32?.bg)}`,
+                                        color: `${s(c86?.fg)}`,
+                                        background: `${s(c86?.bg)}`,
                                         borderRadius: '11px',
-                                        padding: `${s(c32?.pad)}`,
+                                        padding: `${s(c86?.pad)}`,
                                         transition: 'all .2s ease',
                                         whiteSpace: 'nowrap',
                                       }}
                                     >
-                                      {t(c32?.time)}
+                                      {t(c86?.time)}
                                     </span>
                                   </button>
                                 </Fragment>
@@ -5914,358 +13473,638 @@ export default function VideoPrototypeView(v) {
                         </>
                       ) : null}
                     </div>
+                    {v.hzArrows ? (
+                      <>
+                        <div
+                          style={{
+                            position: 'absolute',
+                            zIndex: '51',
+                            left: 'calc(50% + 548px)',
+                            top: '320px',
+                            transform: 'translateY(-50%)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '12px',
+                          }}
+                        >
+                          <button
+                            onClick={v.goPrev}
+                            aria-label="Vidéo précédente"
+                            title="Vidéo précédente (↑)"
+                            style={{
+                              width: '52px',
+                              height: '52px',
+                              border: '0',
+                              borderRadius: '9999px',
+                              background: 'color-mix(in srgb, var(--content-static-light) 16%, transparent)',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <DS.Glyph name="ArrowUp" size="22" />
+                          </button>
+                          <button
+                            onClick={v.goNext}
+                            aria-label="Vidéo suivante"
+                            title="Vidéo suivante (↓)"
+                            style={{
+                              width: '52px',
+                              height: '52px',
+                              border: '0',
+                              borderRadius: '9999px',
+                              background: 'color-mix(in srgb, var(--content-static-light) 16%, transparent)',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <DS.Glyph name="ArrowDown" size="22" />
+                          </button>
+                        </div>
+                      </>
+                    ) : null}
                   </>
                 ) : null}
                 {v.isLongLandscape ? (
                   <>
                     <div
+                      data-longwrap="1"
                       style={{
                         position: 'relative',
                         flex: '1',
-                        background: 'var(--background-static-dark-raised)',
-                        overflow: 'hidden',
+                        minHeight: '0',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        overflowY: `${s(v.longOv)}`,
+                        scrollbarWidth: 'none',
+                        background: `${s(v.longBg)}`,
                       }}
                     >
-                      <img
-                        src={v.long?.img}
-                        alt=""
-                        className="lt-kb"
-                        style={{ position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover' }}
-                      />
-                      {v.longHasClip ? (
+                      {v.longSide ? (
                         <>
-                          <video
-                            data-hz="1"
-                            src={v.longClip}
-                            autoPlay
-                            loop
-                            playsInline
-                            muted
-                            preload="auto"
-                            style={{
-                              position: 'absolute',
-                              inset: '0',
-                              width: '100%',
-                              height: '100%',
-                              objectFit: 'cover',
-                              background: 'var(--background-static-dark-raised)',
-                            }}
-                          />
+                          <div style={{ flex: 'none', width: '1040px', margin: '20px auto 12px' }}>
+                            <button
+                              onClick={v.backFromLong}
+                              style={{
+                                height: '36px',
+                                padding: '0 14px 0 8px',
+                                border: '0',
+                                borderRadius: '9999px',
+                                background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
+                                color: 'var(--content-static-light)',
+                                fontFamily: 'var(--font-sans)',
+                                fontSize: 'var(--text-sm-font-size)',
+                                fontWeight: '500',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <DS.Glyph name="ChevronLeft" size="18" />
+                              Retour
+                            </button>
+                          </div>
                         </>
                       ) : null}
                       <div
-                        aria-hidden="true"
+                        data-longroot="1"
                         style={{
-                          position: 'absolute',
-                          inset: '0',
-                          background:
-                            'linear-gradient(180deg, color-mix(in srgb, var(--background-static-dark-raised) 60%, transparent) 0%, transparent 30%, transparent 60%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
-                        }}
-                      />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          right: '8px',
-                          top: '50%',
-                          transform: 'translateY(-50%)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          gap: '12px',
-                          color: 'var(--content-static-light)',
+                          position: 'relative',
+                          flex: '1',
+                          background: 'var(--background-static-dark-raised)',
+                          overflow: 'hidden',
                         }}
                       >
-                        <button
-                          aria-label="Partager"
-                          title="Partager"
+                        <img
+                          src={v.long?.img}
+                          alt=""
+                          className="lt-kb"
                           style={{
-                            width: '44px',
-                            height: '44px',
-                            padding: '0',
-                            border: '0',
-                            borderRadius: '9999px',
-                            background: 'transparent',
-                            color: 'var(--content-static-light)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            cursor: 'pointer',
+                            position: 'absolute',
+                            inset: '0',
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
                           }}
-                        >
-                          <DS.Glyph name="Share" size="24" />
-                        </button>
-                        <button
-                          aria-label="Regarder plus tard"
-                          title="Regarder plus tard"
-                          style={{
-                            width: '44px',
-                            height: '44px',
-                            padding: '0',
-                            border: '0',
-                            borderRadius: '9999px',
-                            background: 'transparent',
-                            color: 'var(--content-static-light)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            cursor: 'pointer',
-                          }}
-                        >
-                          <DS.Glyph name="Save" size="24" />
-                        </button>
-                      </div>
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: '56px',
-                          right: '56px',
-                          top: '16px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          color: 'var(--content-static-light)',
-                        }}
-                      >
-                        <div style={{ flex: '1', display: 'flex', flexDirection: 'column' }}>
-                          <span
-                            style={{
-                              fontSize: 'var(--text-xs-font-size)',
-                              lineHeight: 'var(--text-xs-line-height)',
-                              fontWeight: '600',
-                              letterSpacing: '.04em',
-                            }}
-                          >
-                            GRAND FORMAT · {t(v.long?.rub)}
-                          </span>
-                          <span
-                            style={{
-                              fontFamily: 'var(--font-serif)',
-                              fontSize: 'var(--text-xl-font-size)',
-                              lineHeight: 'var(--text-xl-line-height)',
-                              fontWeight: '500',
-                            }}
-                          >
-                            {t(v.long?.title)}
-                          </span>
-                        </div>
-                        <div style={{ display: 'flex', gap: '8px' }}>
-                          <button
-                            onClick={v.longReadArt}
-                            style={{
-                              height: '36px',
-                              padding: '0 14px',
-                              border: '0',
-                              borderRadius: '9999px',
-                              background: 'var(--background-base-enable)',
-                              color: 'var(--content-base-enable)',
-                              fontFamily: 'var(--font-sans)',
-                              fontSize: 'var(--text-sm-font-size)',
-                              fontWeight: '500',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            Lire l’article
-                          </button>
-                          <button
-                            data-unrot="1"
-                            onClick={v.unrotate}
-                            style={{
-                              height: '36px',
-                              padding: '0 14px',
-                              border: '0',
-                              borderRadius: '9999px',
-                              background: 'var(--background-scrim)',
-                              color: 'var(--content-static-light)',
-                              fontFamily: 'var(--font-sans)',
-                              fontSize: 'var(--text-sm-font-size)',
-                              fontWeight: '500',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            Revenir en portrait
-                          </button>
-                        </div>
-                      </div>
-                      {v.longHasSub ? (
-                        <>
-                          <span
-                            style={{
-                              position: 'absolute',
-                              left: '50%',
-                              transform: 'translateX(-50%)',
-                              bottom: '76px',
-                              padding: '4px 12px',
-                              borderRadius: '4px',
-                              background: 'var(--background-scrim)',
-                              color: 'var(--content-static-light)',
-                              fontSize: 'var(--text-lg-font-size)',
-                              lineHeight: 'var(--text-lg-line-height)',
-                              fontWeight: '500',
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            {t(v.longSub)}
-                          </span>
-                        </>
-                      ) : null}
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: '56px',
-                          right: '56px',
-                          bottom: '16px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '12px',
-                          color: 'var(--content-static-light)',
-                        }}
-                      >
-                        <button
-                          aria-label="Pause"
-                          style={{
-                            width: '44px',
-                            height: '44px',
-                            border: '0',
-                            background: 'transparent',
-                            color: 'var(--content-static-light)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          <DS.Glyph name="Pause" size="24" />
-                        </button>
-                        <span style={{ fontSize: 'var(--text-xs-font-size)', fontWeight: '500', width: '40px' }}>
-                          {t(v.longElapsed)}
-                        </span>
+                        />
+                        {v.longHasClip ? (
+                          <>
+                            <video
+                              data-hz="1"
+                              src={v.longClip}
+                              autoPlay
+                              loop
+                              playsInline
+                              muted
+                              preload="auto"
+                              style={{
+                                position: 'absolute',
+                                inset: '0',
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                background: 'var(--background-static-dark-raised)',
+                              }}
+                            />
+                          </>
+                        ) : null}
                         <div
-                          data-scrub="1"
-                          data-long="1"
-                          role="slider"
-                          aria-label="Progression du grand format"
-                          className="lt-segbar"
+                          aria-hidden="true"
                           style={{
-                            position: 'relative',
-                            flex: '1',
-                            height: '36px',
+                            position: 'absolute',
+                            inset: '0',
+                            background:
+                              'linear-gradient(180deg, color-mix(in srgb, var(--background-static-dark-raised) 60%, transparent) 0%, transparent 30%, transparent 60%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
+                          }}
+                        />
+                        <div
+                          className="lt-ui"
+                          style={{
+                            position: 'absolute',
+                            right: '8px',
+                            top: '50%',
+                            transform: 'translateY(-50%)',
                             display: 'flex',
-                            gap: '3px',
+                            flexDirection: 'column',
                             alignItems: 'center',
+                            gap: '12px',
+                            color: 'var(--content-static-light)',
                           }}
                         >
-                          <span
-                            aria-hidden="true"
+                          <button
+                            aria-label="Partager"
+                            title="Partager"
                             style={{
-                              position: 'absolute',
-                              zIndex: '2',
-                              top: '50%',
-                              left: `${s(v.longPct)}`,
-                              width: '16px',
-                              height: '16px',
-                              margin: '-8px 0 0 -8px',
-                              borderRadius: '50%',
-                              background: 'var(--content-static-light)',
-                              boxShadow:
-                                '0 1px 3px color-mix(in srgb, var(--background-static-dark-raised) 40%, transparent)',
-                              pointerEvents: 'none',
-                            }}
-                          />
-                          <span
-                            style={{
-                              position: 'absolute',
-                              left: '0',
-                              bottom: '30px',
-                              fontSize: 'var(--text-sm-font-size)',
-                              fontWeight: '500',
-                              whiteSpace: 'nowrap',
+                              width: '44px',
+                              height: '44px',
+                              padding: '0',
+                              border: '0',
+                              borderRadius: '9999px',
+                              background: 'transparent',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
                             }}
                           >
-                            {t(v.longCurCh)}
-                          </span>
-                          {(v.longChaps || []).map((ch33, i33) => (
-                            <Fragment key={i33}>
-                              <button
-                                onClick={ch33?.go}
-                                aria-label={ch33?.aria}
-                                title={ch33?.label}
-                                style={{
-                                  flex: `${s(ch33?.grow)} 1 0`,
-                                  height: '24px',
-                                  padding: '0',
-                                  border: '0',
-                                  background: 'transparent',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  cursor: 'pointer',
-                                }}
-                              >
-                                <span
-                                  className="lt-seg"
+                            <DS.Glyph name="Share" size="24" />
+                          </button>
+                          <button
+                            aria-label="Regarder plus tard"
+                            title="Regarder plus tard"
+                            style={{
+                              width: '44px',
+                              height: '44px',
+                              padding: '0',
+                              border: '0',
+                              borderRadius: '9999px',
+                              background: 'transparent',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <DS.Glyph name="Save" size="24" />
+                          </button>
+                        </div>
+                        <div
+                          className="lt-ui lt-longtop"
+                          style={{
+                            position: 'absolute',
+                            left: '16px',
+                            right: '56px',
+                            top: '16px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            color: 'var(--content-static-light)',
+                          }}
+                        >
+                          <button
+                            data-lback="1"
+                            onClick={v.backFromLong}
+                            aria-label="Retour"
+                            style={{
+                              flex: 'none',
+                              width: '44px',
+                              height: '44px',
+                              border: '0',
+                              borderRadius: '9999px',
+                              background: 'var(--background-scrim)',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <DS.Glyph name="ArrowLeft" size="22" />
+                          </button>
+                          <div className="lt-longtitle" style={{ flex: '1', display: 'flex', flexDirection: 'column' }}>
+                            <span
+                              style={{
+                                fontSize: 'var(--text-xs-font-size)',
+                                lineHeight: 'var(--text-xs-line-height)',
+                                fontWeight: '600',
+                                letterSpacing: '.04em',
+                              }}
+                            >
+                              GRAND FORMAT · {t(v.long?.rub)}
+                            </span>
+                            <span
+                              style={{
+                                fontFamily: 'var(--font-serif)',
+                                fontSize: 'var(--text-xl-font-size)',
+                                lineHeight: 'var(--text-xl-line-height)',
+                                fontWeight: '500',
+                              }}
+                            >
+                              {t(v.long?.title)}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                            {v.isDeskDev ? (
+                              <>
+                                <button
+                                  onClick={v.toggleFs}
+                                  aria-label="Plein écran"
+                                  title="Plein écran (Échap pour quitter)"
                                   style={{
-                                    display: 'block',
-                                    width: '100%',
-                                    borderRadius: '3px',
-                                    overflow: 'hidden',
-                                    background: 'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
+                                    width: '44px',
+                                    height: '44px',
+                                    border: '0',
+                                    borderRadius: '9999px',
+                                    background: 'transparent',
+                                    color: 'var(--content-static-light)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  <DS.Glyph name="Expand" size="22" />
+                                </button>
+                              </>
+                            ) : null}
+                            <button
+                              data-lra="1"
+                              onClick={v.longReadArt}
+                              style={{
+                                height: '36px',
+                                padding: '0 14px',
+                                border: '0',
+                                borderRadius: '9999px',
+                                background: 'var(--background-base-enable)',
+                                color: 'var(--content-base-enable)',
+                                fontFamily: 'var(--font-sans)',
+                                fontSize: 'var(--text-sm-font-size)',
+                                fontWeight: '500',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Lire l’article
+                            </button>
+                            <button
+                              data-unrot="1"
+                              onClick={v.unrotate}
+                              style={{
+                                height: '36px',
+                                padding: '0 14px',
+                                border: '0',
+                                borderRadius: '9999px',
+                                background: 'var(--background-scrim)',
+                                color: 'var(--content-static-light)',
+                                fontFamily: 'var(--font-sans)',
+                                fontSize: 'var(--text-sm-font-size)',
+                                fontWeight: '500',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Revenir en portrait
+                            </button>
+                          </div>
+                        </div>
+                        {v.longHasSub ? (
+                          <>
+                            <span
+                              style={{
+                                position: 'absolute',
+                                left: '50%',
+                                transform: 'translateX(-50%)',
+                                bottom: '76px',
+                                padding: '4px 12px',
+                                borderRadius: '4px',
+                                background: 'var(--background-scrim)',
+                                color: 'var(--content-static-light)',
+                                fontSize: 'var(--text-lg-font-size)',
+                                lineHeight: 'var(--text-lg-line-height)',
+                                fontWeight: '500',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              {t(v.longSub)}
+                            </span>
+                          </>
+                        ) : null}
+                        <div
+                          className="lt-ui"
+                          style={{
+                            position: 'absolute',
+                            left: '56px',
+                            right: '56px',
+                            bottom: '16px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '12px',
+                            color: 'var(--content-static-light)',
+                          }}
+                        >
+                          <button
+                            aria-label="Pause"
+                            style={{
+                              width: '44px',
+                              height: '44px',
+                              border: '0',
+                              background: 'transparent',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                            }}
+                          >
+                            <DS.Glyph name="Pause" size="24" />
+                          </button>
+                          <span style={{ fontSize: 'var(--text-xs-font-size)', fontWeight: '500', width: '40px' }}>
+                            {t(v.longElapsed)}
+                          </span>
+                          <div
+                            data-scrub="1"
+                            data-long="1"
+                            role="slider"
+                            aria-label="Progression du grand format"
+                            className="lt-segbar"
+                            style={{
+                              position: 'relative',
+                              flex: '1',
+                              height: '36px',
+                              display: 'flex',
+                              gap: '3px',
+                              alignItems: 'center',
+                            }}
+                          >
+                            <span
+                              aria-hidden="true"
+                              style={{
+                                position: 'absolute',
+                                zIndex: '2',
+                                top: '50%',
+                                left: `${s(v.longPct)}`,
+                                width: '16px',
+                                height: '16px',
+                                margin: '-8px 0 0 -8px',
+                                borderRadius: '50%',
+                                background: 'var(--content-static-light)',
+                                boxShadow:
+                                  '0 1px 3px color-mix(in srgb, var(--background-static-dark-raised) 40%, transparent)',
+                                pointerEvents: 'none',
+                              }}
+                            />
+                            <span
+                              style={{
+                                position: 'absolute',
+                                left: '0',
+                                bottom: '30px',
+                                fontSize: 'var(--text-sm-font-size)',
+                                fontWeight: '500',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              {t(v.longCurCh)}
+                            </span>
+                            {(v.longChaps || []).map((ch87, i87) => (
+                              <Fragment key={i87}>
+                                <button
+                                  onClick={ch87?.go}
+                                  aria-label={ch87?.aria}
+                                  title={ch87?.label}
+                                  style={{
+                                    flex: `${s(ch87?.grow)} 1 0`,
+                                    height: '24px',
+                                    padding: '0',
+                                    border: '0',
+                                    background: 'transparent',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    cursor: 'pointer',
                                   }}
                                 >
                                   <span
+                                    className="lt-seg"
                                     style={{
                                       display: 'block',
-                                      height: '100%',
-                                      width: `${s(ch33?.fill)}`,
-                                      background: 'var(--content-static-light)',
+                                      width: '100%',
+                                      borderRadius: '3px',
+                                      overflow: 'hidden',
+                                      background: 'color-mix(in srgb, var(--content-static-light) 30%, transparent)',
                                     }}
-                                  />
-                                </span>
-                              </button>
-                            </Fragment>
-                          ))}
+                                  >
+                                    <span
+                                      style={{
+                                        display: 'block',
+                                        height: '100%',
+                                        width: `${s(ch87?.fill)}`,
+                                        background: 'var(--content-static-light)',
+                                      }}
+                                    />
+                                  </span>
+                                </button>
+                              </Fragment>
+                            ))}
+                          </div>
+                          <span style={{ fontSize: 'var(--text-xs-font-size)', fontWeight: '500' }}>
+                            {t(v.long?.total)}
+                          </span>
+                          <button
+                            onClick={v.toggleMute}
+                            aria-label={v.muteLabel}
+                            style={{
+                              width: '44px',
+                              height: '44px',
+                              border: '0',
+                              background: 'transparent',
+                              color: 'var(--content-static-light)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {v.muted ? (
+                              <>
+                                <DS.Glyph name="Mute" size="24" />
+                              </>
+                            ) : null}
+                            {v.unmuted ? (
+                              <>
+                                <DS.Glyph name="Volume" size="24" />
+                              </>
+                            ) : null}
+                          </button>
+                          <span
+                            style={{
+                              height: '24px',
+                              padding: '0 6px',
+                              border: '1.5px solid currentColor',
+                              borderRadius: '4px',
+                              fontSize: 'var(--text-xs-font-size)',
+                              fontWeight: '600',
+                              display: 'flex',
+                              alignItems: 'center',
+                            }}
+                          >
+                            CC
+                          </span>
                         </div>
-                        <span style={{ fontSize: 'var(--text-xs-font-size)', fontWeight: '500' }}>
-                          {t(v.long?.total)}
-                        </span>
-                        <button
-                          onClick={v.toggleMute}
-                          aria-label={v.muteLabel}
-                          style={{
-                            width: '44px',
-                            height: '44px',
-                            border: '0',
-                            background: 'transparent',
-                            color: 'var(--content-static-light)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            cursor: 'pointer',
-                          }}
-                        >
-                          {v.muted ? (
-                            <>
-                              <DS.Glyph name="Mute" size="24" />
-                            </>
-                          ) : null}
-                          {v.unmuted ? (
-                            <>
-                              <DS.Glyph name="Volume" size="24" />
-                            </>
-                          ) : null}
-                        </button>
-                        <span
-                          style={{
-                            height: '24px',
-                            padding: '0 6px',
-                            border: '1.5px solid currentColor',
-                            borderRadius: '4px',
-                            fontSize: 'var(--text-xs-font-size)',
-                            fontWeight: '600',
-                            display: 'flex',
-                            alignItems: 'center',
-                          }}
-                        >
-                          CC
-                        </span>
                       </div>
+                      {v.longSide ? (
+                        <>
+                          <div
+                            style={{
+                              flex: 'none',
+                              width: '1040px',
+                              margin: '24px auto 56px',
+                              display: 'grid',
+                              gridTemplateColumns: 'minmax(0,1fr) 316px',
+                              gap: '32px',
+                              alignItems: 'start',
+                              color: 'var(--content-static-light)',
+                            }}
+                          >
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                              <span
+                                style={{
+                                  fontFamily: 'var(--font-sans)',
+                                  fontSize: 'var(--text-xs-font-size)',
+                                  lineHeight: 'var(--text-xs-line-height)',
+                                  fontWeight: '600',
+                                  letterSpacing: '.04em',
+                                  opacity: '.8',
+                                }}
+                              >
+                                GRAND FORMAT · {t(v.long?.rub)} · {t(v.long?.dur)}
+                              </span>
+                              <h1
+                                style={{
+                                  margin: '0',
+                                  fontFamily: 'var(--font-heading)',
+                                  fontSize: 'var(--text-3xl-font-size)',
+                                  lineHeight: 'var(--text-3xl-line-height)',
+                                  fontWeight: '500',
+                                }}
+                              >
+                                {t(v.long?.title)}
+                              </h1>
+                              <p
+                                style={{
+                                  margin: '0',
+                                  fontFamily: 'var(--font-serif)',
+                                  fontSize: 'var(--text-lg-font-size)',
+                                  lineHeight: 'var(--text-lg-line-height)',
+                                  opacity: '.85',
+                                }}
+                              >
+                                {t(v.long?.desc)}
+                              </p>
+                              <div style={{ display: 'flex', paddingTop: '6px' }}>
+                                <span className="lt-lightbtn" style={{ display: 'flex' }}>
+                                  <DS.Button variant="secondary" size="sm" onClick={v.longReadArt}>
+                                    Lire l’article
+                                  </DS.Button>
+                                </span>
+                              </div>
+                            </div>
+                            <aside
+                              aria-label="Chapitres"
+                              style={{
+                                borderRadius: '8px',
+                                background: 'var(--background-static-dark-raised)',
+                                fontFamily: 'var(--font-sans)',
+                                overflow: 'hidden',
+                              }}
+                            >
+                              <div
+                                style={{
+                                  padding: '14px 16px 8px',
+                                  display: 'flex',
+                                  alignItems: 'baseline',
+                                  justifyContent: 'space-between',
+                                }}
+                              >
+                                <span style={{ fontSize: 'var(--text-md-font-size)', fontWeight: '600' }}>
+                                  Chapitres
+                                </span>
+                                <span style={{ fontSize: 'var(--text-xs-font-size)', opacity: '.7' }}>
+                                  {t(v.long?.total)}
+                                </span>
+                              </div>
+                              {(v.longChaps || []).map((ch88, i88) => (
+                                <Fragment key={i88}>
+                                  <button
+                                    onClick={ch88?.go}
+                                    aria-label={ch88?.aria}
+                                    aria-current={ch88?.on}
+                                    style={{
+                                      width: '100%',
+                                      display: 'flex',
+                                      gap: '12px',
+                                      alignItems: 'center',
+                                      padding: '12px 16px',
+                                      border: '0',
+                                      borderLeft: `3px solid ${s(ch88?.mark)}`,
+                                      background: `${s(ch88?.bgD)}`,
+                                      color: 'var(--content-static-light)',
+                                      fontFamily: 'var(--font-sans)',
+                                      textAlign: 'left',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    <span
+                                      style={{
+                                        width: '44px',
+                                        fontSize: 'var(--text-xs-font-size)',
+                                        opacity: '.7',
+                                        fontVariantNumeric: 'tabular-nums',
+                                      }}
+                                    >
+                                      {t(ch88?.t)}
+                                    </span>
+                                    <span
+                                      style={{
+                                        flex: '1',
+                                        fontSize: 'var(--text-sm-font-size)',
+                                        lineHeight: 'var(--text-sm-line-height)',
+                                        fontWeight: `${s(ch88?.weight)}`,
+                                      }}
+                                    >
+                                      {t(ch88?.label)}
+                                    </span>
+                                    <DS.Glyph name={ch88?.icon} size="16" />
+                                  </button>
+                                </Fragment>
+                              ))}
+                            </aside>
+                          </div>
+                        </>
+                      ) : null}
                     </div>
                   </>
                 ) : null}
@@ -6322,8 +14161,8 @@ export default function VideoPrototypeView(v) {
                       >
                         Classées par format
                       </p>
-                      {(v.catalog || []).map((sec34, i34) => (
-                        <Fragment key={i34}>
+                      {(v.catalog || []).map((sec89, i89) => (
+                        <Fragment key={i89}>
                           <section
                             style={{ display: 'flex', flexDirection: 'column', gap: '12px', padding: '16px 0 8px' }}
                           >
@@ -6345,7 +14184,7 @@ export default function VideoPrototypeView(v) {
                                   fontWeight: '500',
                                 }}
                               >
-                                {t(sec34?.name)}
+                                {t(sec89?.name)}
                               </h2>
                               <span
                                 style={{
@@ -6354,7 +14193,7 @@ export default function VideoPrototypeView(v) {
                                   color: 'var(--content-secondary-enable)',
                                 }}
                               >
-                                {t(sec34?.hint)}
+                                {t(sec89?.hint)}
                               </span>
                             </div>
                             <div
@@ -6366,13 +14205,13 @@ export default function VideoPrototypeView(v) {
                                 scrollbarWidth: 'none',
                               }}
                             >
-                              {(sec34?.items || []).map((it35, i35) => (
-                                <Fragment key={i35}>
+                              {(sec89?.items || []).map((it90, i90) => (
+                                <Fragment key={i90}>
                                   <button
-                                    onClick={it35?.open}
+                                    onClick={it90?.open}
                                     style={{
                                       flex: 'none',
-                                      width: `${s(sec34?.w)}px`,
+                                      width: `${s(sec89?.w)}px`,
                                       padding: '0',
                                       border: '0',
                                       background: 'transparent',
@@ -6388,14 +14227,14 @@ export default function VideoPrototypeView(v) {
                                       style={{
                                         position: 'relative',
                                         display: 'block',
-                                        width: `${s(sec34?.w)}px`,
-                                        height: `${s(sec34?.h)}px`,
+                                        width: `${s(sec89?.w)}px`,
+                                        height: `${s(sec89?.h)}px`,
                                         borderRadius: '6px',
                                         overflow: 'hidden',
                                       }}
                                     >
                                       <img
-                                        src={it35?.img}
+                                        src={it90?.img}
                                         alt=""
                                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                       />
@@ -6418,7 +14257,7 @@ export default function VideoPrototypeView(v) {
                                         }}
                                       >
                                         <DS.Glyph name="Play" size="14" />
-                                        {t(it35?.dur)}
+                                        {t(it90?.dur)}
                                       </span>
                                     </span>
                                     <span
@@ -6429,7 +14268,7 @@ export default function VideoPrototypeView(v) {
                                         fontWeight: '500',
                                       }}
                                     >
-                                      {t(it35?.title)}
+                                      {t(it90?.title)}
                                     </span>
                                   </button>
                                 </Fragment>
@@ -6464,161 +14303,809 @@ export default function VideoPrototypeView(v) {
                           filter: 'blur(2px) brightness(.8)',
                         }}
                       />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: '0',
-                          right: '0',
-                          top: '96px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          color: 'var(--content-static-light)',
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontSize: 'var(--text-lg-font-size)',
-                            lineHeight: 'var(--text-lg-line-height)',
-                            fontWeight: '500',
-                          }}
-                        >
-                          mardi 17 novembre
-                        </span>
-                        <span style={{ fontSize: '88px', lineHeight: '92px', fontWeight: '600' }}>16:04</span>
-                      </div>
-                      <button
-                        onClick={v.openPush}
-                        aria-label="Ouvrir la notification vidéo du Temps"
-                        style={{
-                          position: 'absolute',
-                          left: '10px',
-                          right: '10px',
-                          top: '300px',
-                          padding: '14px',
-                          border: '0',
-                          borderRadius: '24px',
-                          background: 'var(--background-overlay-white)',
-                          backdropFilter: 'blur(24px)',
-                          WebkitBackdropFilter: 'blur(24px)',
-                          textAlign: 'left',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '10px',
-                          cursor: 'pointer',
-                          color: 'var(--content-base-enable)',
-                          fontFamily: 'var(--font-sans)',
-                        }}
-                      >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%' }}>
-                          <span
+                      {v.iosLock ? (
+                        <>
+                          <div
                             style={{
-                              width: '22px',
-                              height: '22px',
-                              borderRadius: '6px',
-                              background: 'var(--background-primary-enable)',
+                              position: 'absolute',
+                              left: '0',
+                              right: '0',
+                              top: '96px',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'center',
                               color: 'var(--content-static-light)',
-                              fontFamily: 'var(--font-serif)',
-                              fontSize: 'var(--text-md-font-size)',
-                              fontWeight: '700',
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontSize: 'var(--text-lg-font-size)',
+                                lineHeight: 'var(--text-lg-line-height)',
+                                fontWeight: '500',
+                              }}
+                            >
+                              mardi 17 novembre
+                            </span>
+                            <span style={{ fontSize: '88px', lineHeight: '92px', fontWeight: '600' }}>16:04</span>
+                          </div>
+                        </>
+                      ) : null}
+                      {v.andLock ? (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              position: 'absolute',
+                              zIndex: '5',
+                              left: '50%',
+                              top: '12px',
+                              width: '14px',
+                              height: '14px',
+                              marginLeft: '-7px',
+                              borderRadius: '50%',
+                              background: 'var(--background-static-dark)',
+                            }}
+                          />
+                          <div
+                            aria-hidden="true"
+                            style={{
+                              position: 'absolute',
+                              zIndex: '4',
+                              left: '0',
+                              right: '0',
+                              top: '0',
+                              height: '38px',
+                              padding: '0 22px',
                               display: 'flex',
                               alignItems: 'center',
-                              justifyContent: 'center',
+                              justifyContent: 'space-between',
+                              color: 'var(--content-static-light)',
+                              fontFamily: 'var(--font-sans)',
+                              fontSize: 'var(--text-sm-font-size)',
+                              fontWeight: '500',
                             }}
                           >
-                            T
-                          </span>
+                            <span>16:04</span>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                              <span style={{ display: 'flex', alignItems: 'flex-end', gap: '2px', height: '12px' }}>
+                                <i style={{ width: '3px', height: '4px', background: 'currentColor' }} />
+                                <i style={{ width: '3px', height: '7px', background: 'currentColor' }} />
+                                <i style={{ width: '3px', height: '10px', background: 'currentColor' }} />
+                                <i
+                                  style={{ width: '3px', height: '12px', background: 'currentColor', opacity: '.4' }}
+                                />
+                              </span>
+                              <span
+                                style={{
+                                  width: '20px',
+                                  height: '10px',
+                                  border: '1.5px solid currentColor',
+                                  borderRadius: '3px',
+                                  padding: '1px',
+                                }}
+                              >
+                                <span
+                                  style={{
+                                    display: 'block',
+                                    width: '70%',
+                                    height: '100%',
+                                    background: 'currentColor',
+                                    borderRadius: '1px',
+                                  }}
+                                />
+                              </span>
+                              82 %
+                            </span>
+                          </div>
+                          <div
+                            style={{
+                              position: 'absolute',
+                              left: '28px',
+                              right: '28px',
+                              top: '70px',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'flex-start',
+                              color: 'var(--content-static-light)',
+                              fontFamily: 'var(--font-sans)',
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontSize: '108px',
+                                lineHeight: '96px',
+                                fontWeight: '400',
+                                letterSpacing: '-2px',
+                              }}
+                            >
+                              16
+                            </span>
+                            <span
+                              style={{
+                                fontSize: '108px',
+                                lineHeight: '96px',
+                                fontWeight: '400',
+                                letterSpacing: '-2px',
+                                opacity: '.85',
+                              }}
+                            >
+                              04
+                            </span>
+                            <span
+                              style={{
+                                marginTop: '10px',
+                                fontSize: 'var(--text-md-font-size)',
+                                lineHeight: 'var(--text-md-line-height)',
+                                fontWeight: '500',
+                              }}
+                            >
+                              Mar. 17 nov. · 8°C
+                            </span>
+                          </div>
+                          <div
+                            aria-hidden="true"
+                            style={{
+                              position: 'absolute',
+                              left: '0',
+                              right: '0',
+                              bottom: '24px',
+                              padding: '0 36px',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              color: 'var(--content-static-light)',
+                            }}
+                          >
+                            <span
+                              style={{
+                                width: '44px',
+                                height: '44px',
+                                borderRadius: '50%',
+                                background: 'color-mix(in srgb, var(--background-static-dark) 45%, transparent)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                              }}
+                            >
+                              <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                              </svg>
+                            </span>
+                            <span
+                              style={{
+                                width: '44px',
+                                height: '44px',
+                                borderRadius: '50%',
+                                background: 'color-mix(in srgb, var(--background-static-dark) 45%, transparent)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                              }}
+                            >
+                              <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                                <circle cx="12" cy="13" r="3.5" />
+                              </svg>
+                            </span>
+                          </div>
+                        </>
+                      ) : null}
+                      {v.pu?.iosCol ? (
+                        <>
+                          <div
+                            role="button"
+                            tabIndex="0"
+                            onPointerDown={v.pu?.down}
+                            onPointerUp={v.pu?.up}
+                            onPointerLeave={v.pu?.cancel}
+                            aria-label="Notification vidéo du Temps. Touchez pour ouvrir, appui long pour voir la vidéo"
+                            style={{
+                              position: 'absolute',
+                              left: '10px',
+                              right: '10px',
+                              top: '300px',
+                              padding: '14px',
+                              borderRadius: '24px',
+                              background: 'var(--background-overlay-white)',
+                              backdropFilter: 'blur(24px)',
+                              WebkitBackdropFilter: 'blur(24px)',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '8px',
+                              cursor: 'pointer',
+                              color: 'var(--content-base-enable)',
+                              fontFamily: 'var(--font-sans)',
+                              userSelect: 'none',
+                            }}
+                          >
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%' }}>
+                              <span
+                                style={{
+                                  width: '22px',
+                                  height: '22px',
+                                  borderRadius: '6px',
+                                  background: 'var(--background-primary-enable)',
+                                  color: 'var(--content-static-light)',
+                                  fontFamily: 'var(--font-serif)',
+                                  fontSize: 'var(--text-md-font-size)',
+                                  fontWeight: '700',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                }}
+                              >
+                                T
+                              </span>
+                              <span
+                                style={{
+                                  flex: '1',
+                                  fontSize: 'var(--text-xs-font-size)',
+                                  fontWeight: '600',
+                                  letterSpacing: '.04em',
+                                }}
+                              >
+                                LE TEMPS
+                              </span>
+                              <span
+                                style={{
+                                  fontSize: 'var(--text-xs-font-size)',
+                                  color: 'var(--content-secondary-enable)',
+                                }}
+                              >
+                                maintenant
+                              </span>
+                            </span>
+                            <span style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                              <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '0' }}>
+                                <span
+                                  style={{
+                                    fontSize: 'var(--text-md-font-size)',
+                                    lineHeight: 'var(--text-md-line-height)',
+                                    fontWeight: '600',
+                                  }}
+                                >
+                                  {t(v.pu?.title)}
+                                </span>
+                                <span
+                                  style={{
+                                    fontSize: 'var(--text-sm-font-size)',
+                                    lineHeight: 'var(--text-sm-line-height)',
+                                  }}
+                                >
+                                  {t(v.pu?.body)}
+                                </span>
+                              </span>
+                              <span
+                                style={{
+                                  position: 'relative',
+                                  flex: 'none',
+                                  width: '52px',
+                                  height: '52px',
+                                  borderRadius: '8px',
+                                  overflow: 'hidden',
+                                  background: 'var(--background-static-dark-raised)',
+                                }}
+                              >
+                                <img
+                                  src={v.pu?.still}
+                                  alt=""
+                                  draggable="false"
+                                  style={{
+                                    position: 'absolute',
+                                    inset: '0',
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'cover',
+                                  }}
+                                />
+                                <span
+                                  style={{
+                                    position: 'absolute',
+                                    inset: '0',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    color: 'var(--content-static-light)',
+                                  }}
+                                >
+                                  <DS.Glyph name="Play" size="16" />
+                                </span>
+                              </span>
+                            </span>
+                          </div>
                           <span
                             style={{
-                              flex: '1',
-                              fontSize: 'var(--text-xs-font-size)',
-                              fontWeight: '600',
-                              letterSpacing: '.04em',
+                              position: 'absolute',
+                              left: '24px',
+                              right: '24px',
+                              bottom: '40px',
+                              textAlign: 'center',
+                              fontSize: 'var(--text-sm-font-size)',
+                              lineHeight: 'var(--text-sm-line-height)',
+                              fontWeight: '500',
+                              color: 'var(--content-static-light)',
                             }}
                           >
-                            LE TEMPS
+                            Appui long : la vidéo se lance dans la notification
+                            <br />
+                            Touchez : ouvre le fil vidéo
                           </span>
-                          <span
-                            style={{ fontSize: 'var(--text-xs-font-size)', color: 'var(--content-secondary-enable)' }}
-                          >
-                            maintenant
-                          </span>
-                        </span>
-                        <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          <span
-                            style={{
-                              fontSize: 'var(--text-md-font-size)',
-                              lineHeight: 'var(--text-md-line-height)',
-                              fontWeight: '600',
-                            }}
-                          >
-                            Vidéo · Genève internationale
-                          </span>
-                          <span
-                            style={{ fontSize: 'var(--text-sm-font-size)', lineHeight: 'var(--text-sm-line-height)' }}
-                          >
-                            Budgets en baisse : comment les organisations internationales se réorganisent. En 1 minute,
-                            sous-titrée.
-                          </span>
-                        </span>
-                        <span
-                          style={{
-                            position: 'relative',
-                            display: 'block',
-                            width: '100%',
-                            aspectRatio: '16 / 9',
-                            borderRadius: '12px',
-                            overflow: 'hidden',
-                          }}
-                        >
-                          <img
-                            src="media/fab4ded07030c93dc6efd6ef2bfded0a.jpg"
-                            alt=""
-                            className="lt-kb"
+                        </>
+                      ) : null}
+                      {v.pu?.iosExp ? (
+                        <>
+                          <button
+                            onClick={v.pu?.close}
+                            aria-label="Fermer l’aperçu"
                             style={{
                               position: 'absolute',
                               inset: '0',
-                              width: '100%',
-                              height: '100%',
-                              objectFit: 'cover',
+                              border: '0',
+                              padding: '0',
+                              background: 'color-mix(in srgb, var(--background-static-dark-raised) 45%, transparent)',
+                              backdropFilter: 'blur(18px)',
+                              WebkitBackdropFilter: 'blur(18px)',
+                              cursor: 'default',
                             }}
                           />
+                          <div
+                            className="lt-sheet-in"
+                            style={{
+                              position: 'absolute',
+                              left: '10px',
+                              right: '10px',
+                              top: '110px',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '10px',
+                              fontFamily: 'var(--font-sans)',
+                            }}
+                          >
+                            <div
+                              style={{
+                                borderRadius: '24px',
+                                overflow: 'hidden',
+                                background: 'var(--background-overlay-white)',
+                                backdropFilter: 'blur(24px)',
+                                WebkitBackdropFilter: 'blur(24px)',
+                                color: 'var(--content-base-enable)',
+                              }}
+                            >
+                              <div
+                                onClick={v.pu?.watch}
+                                style={{
+                                  position: 'relative',
+                                  width: '100%',
+                                  aspectRatio: '16 / 9',
+                                  background: 'var(--background-static-dark-raised)',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                <img
+                                  src={v.pu?.still}
+                                  alt=""
+                                  style={{
+                                    position: 'absolute',
+                                    inset: '0',
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'cover',
+                                  }}
+                                />
+                                <video
+                                  data-hz="1"
+                                  src={v.pu?.clip}
+                                  autoPlay
+                                  loop
+                                  playsInline
+                                  muted
+                                  preload="auto"
+                                  style={{
+                                    position: 'absolute',
+                                    inset: '0',
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'cover',
+                                  }}
+                                />
+                                <span
+                                  style={{
+                                    position: 'absolute',
+                                    left: '10px',
+                                    right: '10px',
+                                    bottom: '10px',
+                                    textAlign: 'center',
+                                    pointerEvents: 'none',
+                                  }}
+                                >
+                                  <span
+                                    style={{
+                                      padding: '2px 8px',
+                                      borderRadius: '4px',
+                                      background: 'var(--background-scrim)',
+                                      color: 'var(--content-static-light)',
+                                      fontSize: 'var(--text-sm-font-size)',
+                                      lineHeight: 'var(--text-sm-line-height)',
+                                      fontWeight: '600',
+                                      boxDecorationBreak: 'clone',
+                                      WebkitBoxDecorationBreak: 'clone',
+                                    }}
+                                  >
+                                    {t(v.pu?.sub)}
+                                  </span>
+                                </span>
+                              </div>
+                              <div
+                                style={{
+                                  padding: '12px 14px 14px',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '8px',
+                                }}
+                              >
+                                <span style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%' }}>
+                                  <span
+                                    style={{
+                                      width: '22px',
+                                      height: '22px',
+                                      borderRadius: '6px',
+                                      background: 'var(--background-primary-enable)',
+                                      color: 'var(--content-static-light)',
+                                      fontFamily: 'var(--font-serif)',
+                                      fontSize: 'var(--text-md-font-size)',
+                                      fontWeight: '700',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                    }}
+                                  >
+                                    T
+                                  </span>
+                                  <span
+                                    style={{
+                                      flex: '1',
+                                      fontSize: 'var(--text-xs-font-size)',
+                                      fontWeight: '600',
+                                      letterSpacing: '.04em',
+                                    }}
+                                  >
+                                    LE TEMPS
+                                  </span>
+                                  <span
+                                    style={{
+                                      fontSize: 'var(--text-xs-font-size)',
+                                      color: 'var(--content-secondary-enable)',
+                                    }}
+                                  >
+                                    maintenant
+                                  </span>
+                                </span>
+                                <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '0' }}>
+                                  <span
+                                    style={{
+                                      fontSize: 'var(--text-md-font-size)',
+                                      lineHeight: 'var(--text-md-line-height)',
+                                      fontWeight: '600',
+                                    }}
+                                  >
+                                    {t(v.pu?.title)}
+                                  </span>
+                                  <span
+                                    style={{
+                                      fontSize: 'var(--text-sm-font-size)',
+                                      lineHeight: 'var(--text-sm-line-height)',
+                                    }}
+                                  >
+                                    {t(v.pu?.body)}
+                                  </span>
+                                </span>
+                              </div>
+                            </div>
+                            <div
+                              style={{
+                                borderRadius: '16px',
+                                overflow: 'hidden',
+                                background: 'var(--background-overlay-white)',
+                                backdropFilter: 'blur(24px)',
+                                WebkitBackdropFilter: 'blur(24px)',
+                              }}
+                            >
+                              <button
+                                onClick={v.pu?.watch}
+                                style={{
+                                  width: '100%',
+                                  height: '48px',
+                                  padding: '0 16px',
+                                  border: '0',
+                                  borderBottom: '1px solid var(--border-secondary-enable)',
+                                  background: 'transparent',
+                                  color: 'var(--content-base-enable)',
+                                  fontFamily: 'var(--font-sans)',
+                                  fontSize: 'var(--text-md-font-size)',
+                                  textAlign: 'left',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                Regarder la vidéo
+                              </button>
+                              <button
+                                onClick={v.pu?.read}
+                                style={{
+                                  width: '100%',
+                                  height: '48px',
+                                  padding: '0 16px',
+                                  border: '0',
+                                  borderBottom: '1px solid var(--border-secondary-enable)',
+                                  background: 'transparent',
+                                  color: 'var(--content-base-enable)',
+                                  fontFamily: 'var(--font-sans)',
+                                  fontSize: 'var(--text-md-font-size)',
+                                  textAlign: 'left',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                Lire l’article
+                              </button>
+                              <button
+                                onClick={v.pu?.close}
+                                style={{
+                                  width: '100%',
+                                  height: '48px',
+                                  padding: '0 16px',
+                                  border: '0',
+                                  background: 'transparent',
+                                  color: 'var(--content-base-enable)',
+                                  fontFamily: 'var(--font-sans)',
+                                  fontSize: 'var(--text-md-font-size)',
+                                  textAlign: 'left',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                Plus tard
+                              </button>
+                            </div>
+                            <span
+                              style={{
+                                textAlign: 'center',
+                                fontSize: 'var(--text-xs-font-size)',
+                                lineHeight: 'var(--text-xs-line-height)',
+                                color: 'var(--content-static-light)',
+                                opacity: '.85',
+                              }}
+                            >
+                              iOS : clip MP4 muet (≤ 5 Mo conseillé), sous-titres incrustés, lu dans la notification
+                              dépliée
+                            </span>
+                          </div>
+                        </>
+                      ) : null}
+                      {v.pu?.android ? (
+                        <>
+                          <div
+                            className="lt-sheet-in"
+                            style={{
+                              position: 'absolute',
+                              left: '10px',
+                              right: '10px',
+                              top: '330px',
+                              padding: '14px 16px',
+                              borderRadius: '28px',
+                              background: 'var(--background-base-enable)',
+                              color: 'var(--content-base-enable)',
+                              fontFamily: 'var(--font-sans)',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '10px',
+                              boxShadow: 'var(--shadow-2xl)',
+                            }}
+                          >
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <span
+                                style={{
+                                  width: '20px',
+                                  height: '20px',
+                                  borderRadius: '50%',
+                                  background: 'var(--background-primary-enable)',
+                                  color: 'var(--content-static-light)',
+                                  fontFamily: 'var(--font-serif)',
+                                  fontSize: 'var(--text-xs-font-size)',
+                                  fontWeight: '700',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                }}
+                              >
+                                T
+                              </span>
+                              <span
+                                style={{
+                                  flex: '1',
+                                  fontSize: 'var(--text-xs-font-size)',
+                                  color: 'var(--content-secondary-enable)',
+                                }}
+                              >
+                                Le Temps · maintenant
+                              </span>
+                              <button
+                                onClick={v.pu?.toggle}
+                                aria-label={v.pu?.toggleLabel}
+                                style={{
+                                  width: '32px',
+                                  height: '32px',
+                                  border: '0',
+                                  borderRadius: '9999px',
+                                  background: 'var(--background-secondary-enable)',
+                                  color: 'var(--content-base-enable)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                <DS.Glyph name={v.pu?.chev} size="16" />
+                              </button>
+                            </span>
+                            <div
+                              onClick={v.pu?.watch}
+                              style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', cursor: 'pointer' }}
+                            >
+                              <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: '0' }}>
+                                <span
+                                  style={{
+                                    fontSize: 'var(--text-md-font-size)',
+                                    lineHeight: 'var(--text-md-line-height)',
+                                    fontWeight: '600',
+                                  }}
+                                >
+                                  {t(v.pu?.title)}
+                                </span>
+                                <span
+                                  style={{
+                                    fontSize: 'var(--text-sm-font-size)',
+                                    lineHeight: 'var(--text-sm-line-height)',
+                                  }}
+                                >
+                                  {t(v.pu?.body)}
+                                </span>
+                              </span>
+                              {v.pu?.andCol ? (
+                                <>
+                                  <img
+                                    src={v.pu?.still}
+                                    alt=""
+                                    style={{
+                                      flex: 'none',
+                                      width: '48px',
+                                      height: '48px',
+                                      borderRadius: '8px',
+                                      objectFit: 'cover',
+                                    }}
+                                  />
+                                </>
+                              ) : null}
+                            </div>
+                            {v.pu?.andExp ? (
+                              <>
+                                <div
+                                  onClick={v.pu?.watch}
+                                  style={{
+                                    position: 'relative',
+                                    width: '100%',
+                                    aspectRatio: '2 / 1',
+                                    borderRadius: '16px',
+                                    overflow: 'hidden',
+                                    background: 'var(--background-static-dark-raised)',
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  <img
+                                    src={v.pu?.still}
+                                    alt=""
+                                    className={v.pu?.gifCls}
+                                    style={{
+                                      position: 'absolute',
+                                      inset: '0',
+                                      width: '100%',
+                                      height: '100%',
+                                      objectFit: 'cover',
+                                    }}
+                                  />
+                                  <span
+                                    style={{
+                                      position: 'absolute',
+                                      left: '8px',
+                                      top: '8px',
+                                      height: '22px',
+                                      padding: '0 8px',
+                                      borderRadius: '4px',
+                                      background: 'var(--background-scrim)',
+                                      color: 'var(--content-static-light)',
+                                      fontSize: 'var(--text-xs-font-size)',
+                                      lineHeight: '22px',
+                                      fontWeight: '600',
+                                    }}
+                                  >
+                                    {t(v.pu?.andBadge)}
+                                  </span>
+                                </div>
+                                <div style={{ display: 'flex', gap: '20px', padding: '2px 4px' }}>
+                                  <button
+                                    onClick={v.pu?.watch}
+                                    style={{
+                                      border: '0',
+                                      padding: '0',
+                                      background: 'transparent',
+                                      color: 'var(--content-primary-enable)',
+                                      fontFamily: 'var(--font-sans)',
+                                      fontSize: 'var(--text-sm-font-size)',
+                                      fontWeight: '600',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    Regarder
+                                  </button>
+                                  <button
+                                    onClick={v.pu?.read}
+                                    style={{
+                                      border: '0',
+                                      padding: '0',
+                                      background: 'transparent',
+                                      color: 'var(--content-primary-enable)',
+                                      fontFamily: 'var(--font-sans)',
+                                      fontSize: 'var(--text-sm-font-size)',
+                                      fontWeight: '600',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    Lire l’article
+                                  </button>
+                                </div>
+                              </>
+                            ) : null}
+                          </div>
                           <span
                             style={{
                               position: 'absolute',
-                              left: '8px',
-                              bottom: '8px',
-                              height: '26px',
-                              padding: '0 10px 0 6px',
-                              borderRadius: '9999px',
-                              background: 'var(--background-scrim)',
-                              color: 'var(--content-static-light)',
+                              left: '24px',
+                              right: '24px',
+                              bottom: '88px',
+                              textAlign: 'center',
                               fontSize: 'var(--text-xs-font-size)',
+                              lineHeight: 'var(--text-xs-line-height)',
                               fontWeight: '500',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '4px',
+                              color: 'var(--content-static-light)',
                             }}
                           >
-                            <DS.Glyph name="Play" size="16" />
-                            1:04
+                            {t(v.pu?.andHint)}
                           </span>
-                        </span>
-                      </button>
-                      <span
-                        style={{
-                          position: 'absolute',
-                          left: '0',
-                          right: '0',
-                          bottom: '40px',
-                          textAlign: 'center',
-                          fontSize: 'var(--text-sm-font-size)',
-                          fontWeight: '500',
-                          color: 'var(--content-static-light)',
-                        }}
-                      >
-                        Touchez la notification pour ouvrir la vidéo
-                      </span>
+                        </>
+                      ) : null}
                     </div>
                   </>
                 ) : null}
@@ -6636,11 +15123,11 @@ export default function VideoPrototypeView(v) {
                     }}
                   >
                     <div style={{ display: 'flex', padding: '2px 0' }}>
-                      {(v.tabs || []).map((t36, i36) => (
-                        <Fragment key={i36}>
+                      {(v.tabs || []).map((t91, i91) => (
+                        <Fragment key={i91}>
                           <button
-                            onClick={t36?.go}
-                            aria-current={t36?.current}
+                            onClick={t91?.go}
+                            aria-current={t91?.current}
                             style={{
                               flex: '1',
                               border: '0',
@@ -6655,8 +15142,8 @@ export default function VideoPrototypeView(v) {
                               fontFamily: 'var(--font-sans)',
                             }}
                           >
-                            <span style={css(t36?.pill)}>
-                              {t36?.isVideo ? (
+                            <span style={css(t91?.pill)}>
+                              {t91?.isVideo ? (
                                 <>
                                   <svg
                                     aria-hidden="true"
@@ -6669,13 +15156,13 @@ export default function VideoPrototypeView(v) {
                                   </svg>
                                 </>
                               ) : null}
-                              {t36?.isGlyph ? (
+                              {t91?.isGlyph ? (
                                 <>
-                                  <DS.Glyph name={t36?.icon} size="24" />
+                                  <DS.Glyph name={t91?.icon} size="24" />
                                 </>
                               ) : null}
                             </span>
-                            <span style={css(t36?.labelStyle)}>{t(t36?.label)}</span>
+                            <span style={css(t91?.labelStyle)}>{t(t91?.label)}</span>
                           </button>
                         </Fragment>
                       ))}
