@@ -1,6 +1,6 @@
 // Generated from the design canvas (ArticleAugmente.dc.html): state and behaviour for ArticleAugmente.
 import React from 'react';
-import { DCLogic } from '../../lib/dc';
+import { DCLogic } from '../../../lib/dc';
 import ArticleAugmenteView from './ArticleAugmente.view';
 import styles from './ArticleAugmente.css?inline';
 

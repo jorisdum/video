@@ -4,12 +4,15 @@
 // values its view needs; the view is a plain function of those values.
 import React from 'react';
 
+const addedStyles = new Set();
+
 export class DCLogic extends React.Component {
   constructor(props) {
     super(props);
     // Page-level styles are added when the screen opens, so screens never share a page's styles.
     const css = this.constructor.styles;
-    if (css && !document.querySelector(`style[data-screen="${this.constructor.name}"]`)) {
+    if (css && !addedStyles.has(css)) {
+      addedStyles.add(css);
       const el = document.createElement('style');
       el.dataset.screen = this.constructor.name;
       el.textContent = css;

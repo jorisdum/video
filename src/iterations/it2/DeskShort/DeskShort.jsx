@@ -1,6 +1,6 @@
 // Generated from the design canvas (DeskShort.dc.html): state and behaviour for DeskShort.
 import React from 'react';
-import { DCLogic } from '../../lib/dc';
+import { DCLogic } from '../../../lib/dc';
 import DeskShortView from './DeskShort.view';
 import styles from './DeskShort.css?inline';
 

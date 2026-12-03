@@ -1,6 +1,6 @@
 // Generated from the design canvas (Main.dc.html): state and behaviour for VideoPrototype.
 import React from 'react';
-import { DCLogic } from '../../lib/dc';
+import { DCLogic } from '../../../lib/dc';
 import VideoPrototypeView from './VideoPrototype.view';
 import styles from './VideoPrototype.css?inline';
 
@@ -173,6 +173,10 @@ export default class VideoPrototype extends DCLogic {
       return VideoPrototype._base;
     }
     return 'ds/' + NS;
+  }
+  // Vidéos sans article associé (formats nativement vidéo) : pas de bouton « Lire l’article ».
+  static hasArt(v) {
+    return !!v && ['muse', 'pogo', 'ladyo'].indexOf(v.key) < 0;
   }
   static fixSrc(src) {
     if (!src || typeof src !== 'string') return null;
@@ -2729,7 +2733,7 @@ export default class VideoPrototype extends DCLogic {
     {
       const tvv = feed.querySelector('video[data-hv="top"]');
       if (tvv) {
-        const on = act === 'top2';
+        const on = act === 'top2' || (!!this.state.multi && this.mVis(tvv, sr));
         hvProg(tvv, on);
         tvv.muted = !(on && this.hvSnd === 'top');
         if (on && tvv.paused) {
@@ -2742,7 +2746,7 @@ export default class VideoPrototype extends DCLogic {
     Array.prototype.slice.call(feed.querySelectorAll('[data-vid^="vb_"], [data-home-vids]')).forEach((box) => {
       if (box.hasAttribute('data-home-vids')) {
         Array.prototype.slice.call(box.querySelectorAll('video[data-hv]')).forEach((x) => {
-          const on = act === 'v' + x.getAttribute('data-hv');
+          const on = act === 'v' + x.getAttribute('data-hv') || (!!this.state.multi && this.mVis(x, sr));
           hvProg(x, on);
           x.muted = !(on && this.hvSnd === x.getAttribute('data-hv'));
           if (on && x.paused) {
@@ -2757,11 +2761,53 @@ export default class VideoPrototype extends DCLogic {
       const img = box.querySelector('img');
       if (img) img.classList.toggle('lt-vcplay', act === key);
     });
+    {
+      const multi = !!this.state.multi && this.state.screen === 'home';
+      Array.prototype.slice.call(feed.querySelectorAll('.lt-gifbox, .lt-mont[data-rg]')).forEach((box) => {
+        const mine = box.getAttribute('data-mloop') === '1';
+        const want = multi && this.mVis(box, sr);
+        if (want && !mine && !box.classList.contains('lt-play')) {
+          const h = box.closest('[data-gif]');
+          const it = h && this.d().VB.__all[h.getAttribute('data-gif')];
+          const src = box.getAttribute('data-gv') || (it && it.gif);
+          if (!src) return;
+          box.setAttribute('data-mloop', '1');
+          box.classList.add('lt-play');
+          box.classList.remove('lt-frozen');
+          const v = document.createElement('video');
+          v.setAttribute('data-tvid', '1');
+          v.setAttribute('data-mv', '1');
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.autoplay = true;
+          v.src = (window.__ltRes && window.__ltRes(src)) || src;
+          v.style.cssText =
+            'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none';
+          box.insertBefore(v, box.querySelector(':scope > .lt-vplay'));
+          const pr = v.play();
+          if (pr && pr.catch) pr.catch(() => {});
+        } else if (!want && mine) {
+          box.removeAttribute('data-mloop');
+          box.classList.remove('lt-play');
+          box.classList.add('lt-frozen');
+          const v = box.querySelector(':scope > video[data-mv]');
+          if (v) v.remove();
+        }
+      });
+    }
     const js = JSON.stringify(ov);
     if (js !== this.ovJs) {
       this.ovJs = js;
       this.setState({ ov });
     }
+  }
+  mVis(el, sr) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const vw = Math.max(0, Math.min(r.right, sr.right) - Math.max(r.left, sr.left));
+    const vh = Math.max(0, Math.min(r.bottom, sr.bottom) - Math.max(r.top, sr.top));
+    return (vw * vh) / (r.width * r.height) > 0.25;
   }
   openReader(idx, fromTab, list) {
     const fromCat = list === 'page';
@@ -2961,11 +3007,7 @@ export default class VideoPrototype extends DCLogic {
             ? this.go({ screen: 'home', deskPush: Date.now(), searching: false })
             : this.go({ screen: 'push', pushOS: 'ios', pushExp: false }),
       ],
-    ].concat(
-      (this.props.device || 'phone') === 'phone'
-        ? [['Push Android', 'pushA', () => this.go({ screen: 'push', pushOS: 'android', pushExp: true })]]
-        : [],
-    );
+    ];
     const VSCR = ['reader', 'horiz', 'long', 'mosaic', 'catalog', 'videos'];
     const cur =
       (this.props.device || 'phone') === 'desktop' && s.deskPush && s.screen === 'home'
@@ -3058,6 +3100,7 @@ export default class VideoPrototype extends DCLogic {
         hasLong: !!L,
         longTitle: L ? L.title : '',
         longDur: L ? L.dur.toLowerCase() : '',
+        hasArt: VideoPrototype.hasArt(v),
         openLong: () => this.openLong(v.long, 'reader'),
         readArt: (() => {
           const im = VideoPrototype.fixSrc(v.himg || v.thumb || v.img) || v.himg || v.thumb || v.img;
@@ -3116,6 +3159,7 @@ export default class VideoPrototype extends DCLogic {
       hasSub: !!(HC.subs && HC.subs.length) && !(s.adShow && s.adShow.kind === 'video' && s.screen === 'horiz'),
       sub: HC.subs && HC.subs.length ? HC.subs[s.tick % HC.subs.length] : '',
       hasLong: !!HL,
+      hasArt: VideoPrototype.hasArt(HC),
       openLong: () => this.openLong(HC.long, 'horiz'),
       readArt: (() => {
         const im = VideoPrototype.fixSrc(HC.himg || HC.thumb || HC.img) || HC.himg || HC.thumb || HC.img;
@@ -3581,6 +3625,7 @@ export default class VideoPrototype extends DCLogic {
           title: v.title || '',
           rub: v.tag2 || v.rub || 'Vidéo',
           dur: v.dur || '',
+          hasArt: VideoPrototype.hasArt(v),
           readArt: () =>
             this.openArticle({ title: v.title, img: im, dur: v.dur, shots: [im, im, im], fx: 'lt-fx-none' }),
         };
@@ -4569,6 +4614,14 @@ export default class VideoPrototype extends DCLogic {
           go: () => this.setState({ vpMode: k }, () => this.openVideoPage()),
         };
       }),
+      multiBtn: {
+        isOn: !!s.multi,
+        on: s.multi ? 'true' : 'false',
+        label: s.multi ? 'Lecture simultanée : activée' : 'Lecture simultanée : désactivée',
+        bg: s.multi ? 'var(--background-invert-enable)' : 'var(--background-base-enable)',
+        fg: s.multi ? 'var(--content-invert-enable)' : 'var(--content-base-enable)',
+        go: () => this.setState({ multi: !s.multi }, () => this.measureKiev()),
+      },
       revueBtn: {
         on: s.screen === 'revue' ? 'true' : 'false',
         bg: s.screen === 'revue' ? 'var(--background-invert-enable)' : 'var(--background-base-enable)',
@@ -4579,6 +4632,9 @@ export default class VideoPrototype extends DCLogic {
       onVideoPage,
       onHomePage: cur === 'home',
       onFmt: ['reader', 'horiz', 'long'].indexOf(s.screen) >= 0,
+      get fmtShown() {
+        return (this.fmtModes || []).filter((m) => m.dis !== 'true');
+      },
       fmtModes: (() => {
         const it = HC || {};
         const any = !!(it.clipV || it.clipH);
@@ -4660,7 +4716,123 @@ export default class VideoPrototype extends DCLogic {
           },
         };
       }),
-      mosShowSub: isDesk,
+      mosSecs: (() => {
+        if (!isDesk) return [];
+        const { IMG: IM } = this.d();
+        const B = (u) => VideoPrototype.fixSrc(u) || u;
+        const real = (cat, n) =>
+          (cat ? cat.items : []).slice(0, n).map((v, i) => ({
+            img: v.vimg || B(v.img),
+            title: v.title,
+            dur: v.dur || '',
+            hasClip: !!(v.clipV || v.clipH),
+            clip: v.clipV || v.clipH || '',
+            meta: [v.tag2 || v.rub, v.ago].filter(Boolean).join(' · '),
+            kb: '',
+            aria: 'Regarder : ' + v.title,
+            fake: '0',
+            cur: 'pointer',
+            hasBadge: false,
+            badge: '',
+            badgeBg: '',
+            open: () => {
+              this.setState({ cat: cat.id, mosIn: false });
+              this.state.cat = cat.id;
+              this.openReader(i, false, 'page');
+            },
+          }));
+        const fake = (rows, badgeFn) =>
+          rows.map(([img, title, dur, meta, b]) => ({
+            img: IM[img],
+            title,
+            dur,
+            hasClip: false,
+            clip: '',
+            meta,
+            kb: '',
+            aria: title,
+            fake: '1',
+            cur: 'default',
+            hasBadge: !!b,
+            badge: b || '',
+            badgeBg: b === '● EN DIRECT' ? 'var(--background-primary-enable)' : 'var(--background-scrim)',
+            open: () => {},
+          }));
+        const ca = CATS.find((c) => c.name === 'Actualité');
+        const act = real(ca, 4)
+          .concat(
+            fake([
+              ['pylons', 'Énergie : la Suisse se prépare à un hiver électrique tendu', '2:12', 'Énergie · il y a 1 j'],
+              [
+                'vines',
+                'Lavaux : des vendanges précoces, signe d’un climat qui change',
+                '1:48',
+                'Environnement · il y a 2 j',
+              ],
+            ]),
+          )
+          .slice(0, 4);
+        return [
+          { name: 'Les dernières vidéos', tiles: real(CATS[0], 8) },
+          { name: 'L’actualité', tiles: act },
+          {
+            name: 'Lives et webinaires',
+            tiles: fake([
+              [
+                'finance',
+                'Débat : faut-il relever la TVA pour financer l’AVS ?',
+                '1:02:14',
+                'Live · jeudi 18 h 30',
+                '● EN DIRECT',
+              ],
+              ['lights', 'Forum : l’intelligence artificielle au travail', '58:40', 'Live · il y a 3 j', 'REDIFFUSION'],
+              [
+                'lake',
+                'Les rendez-vous économiques : l’immobilier romand',
+                '47:05',
+                'Live · il y a 1 sem.',
+                'REDIFFUSION',
+              ],
+              [
+                'port',
+                'Commerce mondial : la Suisse face aux nouveaux droits de douane',
+                '52:30',
+                'Live · il y a 2 sem.',
+                'REDIFFUSION',
+              ],
+              [
+                'glacier',
+                'Préparer sa retraite anticipée : les bonnes questions',
+                '45:00',
+                'Webinaire abonnés · 9 déc.',
+                'À VENIR',
+              ],
+              [
+                'lights',
+                'Investir durable en 2027 : ce qui change',
+                '42:18',
+                'Webinaire abonnés · il y a 1 sem.',
+                'REPLAY',
+              ],
+              [
+                'train',
+                'Mobilité : à quoi ressemblera le rail suisse en 2035 ?',
+                '39:52',
+                'Webinaire abonnés · il y a 3 sem.',
+                'REPLAY',
+              ],
+              [
+                'vines',
+                'Immobilier : acheter ou louer en Suisse romande ?',
+                '44:10',
+                'Webinaire abonnés · il y a 1 mois',
+                'REPLAY',
+              ],
+            ]),
+          },
+        ];
+      })(),
+      mosShowSub: false,
       mosCols: isDesk ? 'repeat(4, minmax(0, 1fr))' : '1fr 1fr',
       mosGap: isDesk ? '20px 16px' : '8px',
       mosMax: isDesk ? '1040px' : 'none',
@@ -4726,7 +4898,7 @@ export default class VideoPrototype extends DCLogic {
               newDay,
               dayLabel,
               time,
-              aria: dayLabel + ', ' + time + ' : ' + v.title + (cur ? ' (en cours)' : ''),
+              aria: dayLabel + ' : ' + v.title + (cur ? ' (en cours)' : ''),
               tw: cur ? '4px' : '3px',
               th: cur ? '40px' : '18px',
               tc: cur
@@ -4736,9 +4908,10 @@ export default class VideoPrototype extends DCLogic {
                 ? 'var(--content-base-enable)'
                 : 'color-mix(in srgb, var(--content-static-light) 62%, transparent)',
               bg: cur ? 'var(--background-base-enable)' : 'transparent',
-              fs: cur ? 'var(--text-md-font-size)' : 'var(--text-sm-font-size)',
+              fs: cur ? 'var(--text-sm-font-size)' : 'var(--text-xs-font-size)',
               fw: cur ? '700' : '500',
-              pad: cur ? '5px 12px' : '4px 0',
+              pad: cur ? '5px 10px' : '2px 0',
+              mh: cur ? '46px' : '40px',
               row:
                 'display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 6px 10px 6px 6px; border: 0; border-radius: 16px; text-align: left; cursor: pointer; font-family: var(--font-sans); color: var(--content-base-enable); ' +
                 (cur
@@ -4752,8 +4925,8 @@ export default class VideoPrototype extends DCLogic {
           });
       })(),
       rtextL: rdWide ? 'calc(50% + ' + (colW / 2 + 28) + 'px)' : (s.sheet && s.screen === 'reader' ? 164 : 16) + 'px',
-      railTop: s.screen === 'horiz' && s.landscape ? 56 : 100,
-      railBot: s.screen === 'horiz' && s.landscape ? 72 : 140,
+      railTop: isDesk ? 16 : s.screen === 'horiz' && s.landscape ? 16 : isTab ? 40 : 58,
+      railBot: isDesk ? 8 : s.screen === 'horiz' && s.landscape ? 12 : isTab ? 24 : 34,
       vSearch: () => this.go({ screen: 'home', sheet: false, searching: true }),
       seekL: !!(s.seekFx && s.seekFx.side === 'l'),
       seekR: !!(s.seekFx && s.seekFx.side === 'r'),

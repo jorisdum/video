@@ -1,6 +1,6 @@
 // Generated from the design canvas (PlaceVideo.dc.html): state and behaviour for PlaceVideo.
 import React from 'react';
-import { DCLogic } from '../../lib/dc';
+import { DCLogic } from '../../../lib/dc';
 import PlaceVideoView from './PlaceVideo.view';
 import styles from './PlaceVideo.css?inline';
 

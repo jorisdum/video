@@ -1,5 +1,3 @@
-import type { ComponentType } from 'react';
-
 export type ScreenId = 'iphone' | 'ipad' | 'desktop' | 'article-augmente' | 'place-video' | 'desk-short';
 
 export interface Screen {
@@ -13,12 +11,8 @@ export interface Screen {
   selfFit?: boolean;
   /** Artboard file name in the design canvas, used by links between screens. */
   board: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  load: () => Promise<{ default: ComponentType<any> }>;
   props?: Record<string, unknown>;
 }
-
-const videoPrototype = () => import('./screens/VideoPrototype/VideoPrototype.jsx');
 
 export const SCREENS: Screen[] = [
   {
@@ -29,7 +23,6 @@ export const SCREENS: Screen[] = [
     height: 960,
     selfFit: true,
     board: 'Main.dc.html',
-    load: videoPrototype,
     props: { device: 'phone' },
   },
   {
@@ -40,7 +33,6 @@ export const SCREENS: Screen[] = [
     height: 1320,
     selfFit: true,
     board: 'Tablet.dc.html',
-    load: videoPrototype,
     props: { device: 'tablet' },
   },
   {
@@ -51,7 +43,6 @@ export const SCREENS: Screen[] = [
     height: 1060,
     selfFit: true,
     board: 'Desktop.dc.html',
-    load: videoPrototype,
     props: { device: 'desktop' },
   },
   {
@@ -61,7 +52,6 @@ export const SCREENS: Screen[] = [
     width: 1680,
     height: 960,
     board: 'ArticleAugmente.dc.html',
-    load: () => import('./screens/ArticleAugmente/ArticleAugmente.jsx'),
   },
   {
     id: 'place-video',
@@ -70,7 +60,6 @@ export const SCREENS: Screen[] = [
     width: 1180,
     height: 960,
     board: 'PlaceVideo.dc.html',
-    load: () => import('./screens/PlaceVideo/PlaceVideo.jsx'),
   },
   {
     id: 'desk-short',
@@ -79,9 +68,9 @@ export const SCREENS: Screen[] = [
     width: 1680,
     height: 900,
     board: 'DeskShort.dc.html',
-    load: () => import('./screens/DeskShort/DeskShort.jsx'),
   },
 ];
 
-export const screenById = (id: string | null) => SCREENS.find((s) => s.id === id) ?? null;
 export const screenByBoard = (board: string) => SCREENS.find((s) => s.board === board) ?? null;
+
+export const screenById = (id: string | null) => SCREENS.find((s) => s.id === id) ?? null;

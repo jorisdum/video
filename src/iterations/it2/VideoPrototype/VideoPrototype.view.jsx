@@ -1,8 +1,8 @@
 // Generated from the design canvas (Main.dc.html): markup for VideoPrototype.
 // The state/behaviour lives in ./VideoPrototype.jsx; `v` is what its renderVals() returns.
 import { Fragment } from 'react';
-import { DS } from '../../design-system/ds';
-import { css, hostStyle, s, t } from '../../lib/dc';
+import { DS } from '../../../design-system/ds';
+import { css, hostStyle, s, t } from '../../../lib/dc';
 
 const DEVICE_FRAME_CLASS = { tablet: 'lt-wide lt-tab', desktop: 'lt-wide lt-desk' };
 const SELF_BOARD = { tablet: 'Tablet.dc.html', desktop: 'Desktop.dc.html' };

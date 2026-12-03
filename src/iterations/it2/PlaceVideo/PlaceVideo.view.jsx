@@ -1,8 +1,8 @@
 // Generated from the design canvas (PlaceVideo.dc.html): markup for PlaceVideo.
 // The state/behaviour lives in ./PlaceVideo.jsx; `v` is what its renderVals() returns.
 import { Fragment } from 'react';
-import { DS } from '../../design-system/ds';
-import { css, hostStyle, s, t } from '../../lib/dc';
+import { DS } from '../../../design-system/ds';
+import { css, hostStyle, s, t } from '../../../lib/dc';
 
 export default function PlaceVideoView(v) {
   return (

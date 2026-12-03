@@ -16,11 +16,19 @@ The app opens on the iPhone prototype; other screens are at `?screen=<id>` (also
 | `place-video` | Place de la vidéo |
 | `desk-short` | Miniature vidéo · outil du desk |
 
+## Iterations
+
+The whole prototype is kept once per iteration in `src/iterations/itN/`, frozen as it was shown, so
+earlier iterations stay viewable. The menu at the top right switches between them and lists what
+changed in each (`src/iterations.ts`). `?it=N&screen=…` opens a given iteration; without `it`, the
+latest opens. To start a new iteration, generate a new `src/iterations/itN/` from the design and add
+it, with its list of changes, at the end of `ITERATIONS`.
+
 ## Layout
 
-- `src/screens/<Screen>/<Screen>.jsx`: state and behaviour (a class component; `renderVals()` returns what the view needs).
-- `src/screens/<Screen>/<Screen>.view.jsx`: the markup, a function of those values.
-- `src/screens/<Screen>/<Screen>.css`: page-level styles and animations.
+- `src/iterations/itN/<Screen>/<Screen>.jsx`: state and behaviour (a class component; `renderVals()` returns what the view needs).
+- `src/iterations/itN/<Screen>/<Screen>.view.jsx`: the markup, a function of those values.
+- `src/iterations/itN/<Screen>/<Screen>.css`: page-level styles and animations.
 - `src/lib/dc.js`: the small base class and style helpers the screens share.
 - `src/design-system/ds.ts`: loads the Le Temps design system bundle and exposes its components as `DS.Button`, `DS.Glyph`, …
 - `public/ds/letempsdesignsystem_96fa2c/`: the design system (tokens, fonts, component bundle, sample images).

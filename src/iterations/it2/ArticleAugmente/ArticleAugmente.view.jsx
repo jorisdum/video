@@ -1,8 +1,8 @@
 // Generated from the design canvas (ArticleAugmente.dc.html): markup for ArticleAugmente.
 // The state/behaviour lives in ./ArticleAugmente.jsx; `v` is what its renderVals() returns.
 import { Fragment } from 'react';
-import { DS } from '../../design-system/ds';
-import { css, hostStyle, s, t } from '../../lib/dc';
+import { DS } from '../../../design-system/ds';
+import { css, hostStyle, s, t } from '../../../lib/dc';
 
 export default function ArticleAugmenteView(v) {
   return (
